@@ -60,7 +60,7 @@ export const metadata: Metadata = {
 }
 
 /**
- * Empat lini layanan (sama dengan Footer & Portofolio). Warna ikonnya
+ * Empat lini layanan (sama dengan `lib/service-lines.ts`). Warna ikonnya
  * mengikuti tinta cetak CMYK: cyan, magenta, kuning, dan hitam/putih.
  */
 const DIVISIONS: {
@@ -188,7 +188,7 @@ export default function KontakPage() {
 
   return (
     // Class `dark` memakai token warna mode gelap (seperti halaman
-    // Portofolio) agar teks putih Navbar kaca tetap terbaca. `isolate` +
+    // Produk) agar teks putih Navbar kaca tetap terbaca. `isolate` +
     // `overflow-clip` menahan cahaya dekoratif tetap di dalam halaman.
     // Sengaja `clip`, bukan `hidden`: elemen `overflow-hidden` masih bisa
     // ter-scroll oleh browser (mis. saat lompat ke #lokasi), sehingga isi

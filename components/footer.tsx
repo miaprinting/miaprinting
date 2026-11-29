@@ -12,10 +12,8 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import { CONTACT, formatAddress } from "@/lib/contact"
 import { NAV_ITEMS } from "@/lib/navigation"
 import { summarizeOpeningHours } from "@/lib/opening-hours"
+import { SERVICE_LINES } from "@/lib/service-lines"
 import { cn } from "@/lib/utils"
-
-/** Empat lini layanan; semuanya mengarah ke halaman Layanan. */
-const SERVICES = ["Digital Printing", "Offset", "Sablon", "Reklame"]
 
 /**
  * Data kontak yang tampil di kolom Kontak.
@@ -119,10 +117,11 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
             <div>
               <h2 className="text-sm font-semibold">Layanan</h2>
               <ul className="mt-4 flex flex-col gap-3 text-sm">
-                {SERVICES.map((service) => (
-                  <li key={service}>
-                    <Link href="/layanan" className={linkClass}>
-                      {service}
+                {/* Tiap lini membuka bagiannya di halaman Produk. */}
+                {SERVICE_LINES.map((line) => (
+                  <li key={line.id}>
+                    <Link href={`/produk#${line.id}`} className={linkClass}>
+                      {line.name}
                     </Link>
                   </li>
                 ))}

@@ -72,11 +72,11 @@ export function Hero({ className, ...props }: ComponentProps<"section">) {
             className="transition-transform group-hover/button:translate-x-0.5"
           />
         </Button>
-        {/* CTA sekunder: link ke halaman Layanan dengan tampilan tombol
+        {/* CTA sekunder: link ke halaman Produk dengan tampilan tombol
             `ghost`. `cn()` agar class di sini menimpa class bawaan
             `buttonVariants` yang bentrok (mis. `rounded-lg`, `text-sm`). */}
         <Link
-          href="/layanan"
+          href="/produk"
           className={cn(
             buttonVariants({
               variant: "ghost",
@@ -85,7 +85,7 @@ export function Hero({ className, ...props }: ComponentProps<"section">) {
             })
           )}
         >
-          Lihat Layanan
+          Lihat Produk
           <ArrowRight
             data-icon="inline-end"
             className="transition-transform group-hover/button:translate-x-0.5"

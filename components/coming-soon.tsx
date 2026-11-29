@@ -1,9 +1,9 @@
 /**
  * Isi sementara untuk halaman yang kontennya belum dibuat ("segera hadir").
  *
- * Dipakai oleh `/tentang` dan `/layanan` agar link di Navbar tidak berujung
- * ke halaman 404. Saat konten halaman sudah siap, ganti
- * pemakaian komponen ini di `page.tsx` halaman tersebut.
+ * Saat ini dipakai oleh `/tentang` agar link di Navbar tidak berujung ke
+ * halaman 404. Saat konten halaman sudah siap, ganti pemakaian komponen ini
+ * di `page.tsx` halaman tersebut.
  */
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
@@ -28,7 +28,7 @@ export function ComingSoon({
   title: string
 }) {
   return (
-    // Latar gelap (class `dark`) seperti halaman Portofolio, agar teks putih
+    // Latar gelap (class `dark`) seperti halaman Produk, agar teks putih
     // Navbar kaca tetap terbaca.
     <main className="dark flex flex-1 flex-col bg-background text-foreground">
       {/* `flex-1` + `justify-center`: isi berada di tengah layar secara
@@ -41,14 +41,14 @@ export function ComingSoon({
           {title}
         </h1>
         <p className="mt-5 max-w-xl text-lg text-pretty text-muted-foreground">
-          Halaman ini sedang kami siapkan. Sementara itu, lihat contoh hasil
-          cetak kami di halaman Portofolio.
+          Halaman ini sedang kami siapkan. Sementara itu, lihat apa saja yang
+          bisa kami cetak di halaman Produk.
         </p>
         {/* Tombol kaca, sama dengan tombol "Pesan Sekarang" di Hero.
             `cn()` diperlukan agar class di sini menimpa class bawaan
             `buttonVariants` yang bentrok (mis. `rounded-lg`, `text-sm`). */}
         <Link
-          href="/portofolio"
+          href="/produk"
           className={cn(
             buttonVariants({
               className:
@@ -56,7 +56,7 @@ export function ComingSoon({
             })
           )}
         >
-          Lihat Portofolio
+          Lihat Produk
           <ArrowRight
             data-icon="inline-end"
             className="transition-transform group-hover/button:translate-x-0.5"
