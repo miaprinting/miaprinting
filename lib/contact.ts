@@ -77,11 +77,14 @@ export type ContactInfo = {
   /** Info parkir. Contoh: "Parkir motor & mobil di depan toko". */
   parking: string | null
   maps: {
-    /** Link "Bagikan" dari Google Maps / Google Business Profile, untuk tombol rute. */
+    /** Link profil Google toko (share.google / maps.app.goo.gl): tombol "Lihat lokasi di Google". */
     url: string | null
-    /** Nilai `src` dari Google Maps "Bagikan → Sematkan peta", untuk peta interaktif. */
+    /**
+     * Nilai `src` dari Google Maps "Bagikan → Sematkan peta": peta interaktif
+     * di halaman Kontak. Selama kosong, yang tampil ilustrasi peta.
+     */
     embedUrl: string | null
-    /** Koordinat toko, untuk data terstruktur (schema.org). */
+    /** Koordinat toko: tombol "Rute di Google Maps" dan data terstruktur (schema.org). */
     geo: { latitude: number; longitude: number } | null
   }
   /** Perkiraan waktu balas chat pada jam kerja. Contoh: "15 menit". */
@@ -95,9 +98,8 @@ export type ContactInfo = {
 /**
  * Data kontak Mia Printing.
  *
- * TODO: yang masih kosong — Instagram, patokan, info parkir, link & embed
- * Google Maps, koordinat, perkiraan waktu balas, dan rating Google. Selama
- * `maps.url` kosong, tombol rute mencari alamat ini di Google Maps.
+ * TODO: yang masih kosong — Instagram, patokan, info parkir, perkiraan
+ * waktu balas, dan rating Google.
  */
 export const CONTACT: ContactInfo = {
   name: "Mia Printing",
@@ -115,7 +117,19 @@ export const CONTACT: ContactInfo = {
   },
   landmark: null,
   parking: null,
-  maps: { url: null, embedUrl: null, geo: null },
+  maps: {
+    // Profil bisnis Mia Printing di Google (dibagikan lewat share.google).
+    url: "https://share.google/69lr2DJaUUt1S82oX",
+    // Dari kode Google Maps "Bagikan → Sematkan peta". Kode aslinya dalam
+    // mode rute (muncul formulir "dari – ke" tanpa penanda toko), jadi
+    // diubah ke mode lokasi dengan ID tempat yang sama
+    // (0x2e69ff9befde5293:0xe274137c9358dea3) agar penanda & kartu
+    // Mia Printing tampil. `!5e1` = tampilan satelit, `!5e0` = peta biasa.
+    embedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1983.1!2d106.5718121!3d-6.1736699!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69ff9befde5293%3A0xe274137c9358dea3!2sMia%20Printing!5e1!3m2!1sid!2sid!4v1795935095741!5m2!1sid!2sid",
+    // Titik toko, diambil dari kode sematan peta di atas.
+    geo: { latitude: -6.1736699, longitude: 106.5718121 },
+  },
   responseTime: null,
   googleRating: null,
   // Senin–Sabtu 08.00–20.00 WIB, Minggu tutup.
@@ -168,15 +182,15 @@ export function instagramHref(username: string): string {
 }
 
 /**
- * Link rute di Google Maps.
+ * Link petunjuk arah Google Maps menuju koordinat toko (di HP langsung
+ * membuka aplikasi Google Maps).
  *
- * Memakai `maps.url` bila sudah diisi; bila belum, mencari berdasarkan nama
- * dan alamat toko. Bernilai `null` bila alamat pun belum diisi.
+ * Sengaja hanya memakai koordinat (`maps.geo`), bukan nama/alamat:
+ * pencarian "Mia Printing + alamat" di Google Maps terbukti bisa menunjuk
+ * usaha lain di dekatnya. Bernilai `null` selama koordinat belum diisi.
  */
-export function mapsHref(): string | null {
-  if (CONTACT.maps.url) return CONTACT.maps.url
-  if (!CONTACT.address) return null
-
-  const query = `${CONTACT.name}, ${formatAddress(CONTACT.address)}`
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+export function directionsHref(): string | null {
+  const { geo } = CONTACT.maps
+  if (!geo) return null
+  return `https://www.google.com/maps/dir/?api=1&destination=${geo.latitude},${geo.longitude}`
 }

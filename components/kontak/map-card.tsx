@@ -1,36 +1,39 @@
 "use client"
 
 /**
- * Kartu lokasi toko (diambil dari Konsep C): peta, alamat, patokan, dan
- * tombol rute.
+ * Kartu lokasi toko (diambil dari Konsep C): peta Google Maps, alamat,
+ * patokan, dan tombol rute.
  *
- * Embed Google Maps cukup berat untuk dimuat di awal (bisa menambah ratusan
- * KB), jadi yang tampil pertama adalah ilustrasi peta ringan. Peta asli baru
- * dimuat saat pengunjung menekan "Muat peta interaktif", dan tombol itu hanya
- * muncul bila `CONTACT.maps.embedUrl` sudah diisi.
+ * Peta Google Maps (dari `CONTACT.maps.embedUrl`) disematkan dengan
+ * `loading="lazy"`, jadi browser baru memuatnya saat pengunjung menggulir
+ * mendekati bagian ini — awal halaman tetap ringan. Rincian alamat diletakkan
+ * di bawah peta (tidak menutupinya) agar logo Google, tombol zoom, dan
+ * atribusi peta tetap terlihat.
  *
- * Client Component karena menyimpan state peta dan status "alamat tersalin".
+ * Selama kode sematan peta belum diisi, yang tampil ilustrasi peta ringan.
+ *
+ * Client Component karena menyimpan status "alamat tersalin".
  */
 import { useState } from "react"
-import { Check, Copy, Map as MapIcon, Navigation } from "lucide-react"
+import { Check, Copy, ExternalLink, Navigation } from "lucide-react"
 
 import {
   ghostButtonClass,
   glassButtonClass,
 } from "@/components/kontak/button-styles"
-import { CONTACT, formatAddress, mapsHref } from "@/lib/contact"
+import { CONTACT, directionsHref, formatAddress } from "@/lib/contact"
 import { cn } from "@/lib/utils"
 
 /**
  * @param className - Class tambahan untuk kartu.
  */
 export function MapCard({ className }: { className?: string }) {
-  const [mapLoaded, setMapLoaded] = useState(false)
   const [copied, setCopied] = useState(false)
 
   const { name, landmark, parking, maps } = CONTACT
   const address = CONTACT.address ? formatAddress(CONTACT.address) : null
-  const routeHref = mapsHref()
+  const embedSrc = maps.embedUrl
+  const routeHref = directionsHref()
   const notes = [
     landmark && `Patokan: ${landmark}`,
     parking && `Parkir: ${parking}`,
@@ -54,54 +57,44 @@ export function MapCard({ className }: { className?: string }) {
   return (
     <article
       className={cn(
-        // `isolate`: peta/ilustrasi ber-z-index negatif tetap di dalam kartu.
-        // `overflow-clip` (bukan `hidden`) agar ilustrasi yang melebar tidak
-        // bisa membuat kartu ter-scroll ke samping.
-        "relative isolate flex min-h-[26rem] flex-col justify-end overflow-clip rounded-3xl border border-white/10 p-3 sm:min-h-[30rem] sm:p-4",
+        "flex flex-col rounded-3xl border border-white/10 bg-white/5 p-3 backdrop-blur-md",
         className
       )}
     >
-      {mapLoaded && maps.embedUrl ? (
-        <iframe
-          src={maps.embedUrl}
-          title={`Peta lokasi ${name}`}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          allowFullScreen
-          className="absolute inset-0 -z-10 size-full border-0"
-        />
-      ) : (
-        <MapIllustration label={name} />
-      )}
-
-      {maps.embedUrl && !mapLoaded && (
-        <button
-          type="button"
-          onClick={() => setMapLoaded(true)}
-          className={cn(
-            glassButtonClass,
-            "absolute top-4 right-4 h-10 bg-black/40 text-sm hover:bg-black/60"
-          )}
-        >
-          <MapIcon aria-hidden />
-          Muat peta interaktif
-        </button>
-      )}
-
-      {/* Kartu kaca berisi alamat, di atas peta. */}
-      <div className="rounded-2xl border border-white/10 bg-background/85 p-5 backdrop-blur-md sm:max-w-xl">
-        <h3 className="font-heading text-xl font-bold">{name}</h3>
-        <p className="mt-2 font-medium text-pretty">
-          {address ?? "Alamat belum diisi"}
-        </p>
-        {notes && (
-          <p className="mt-1 text-sm text-pretty text-muted-foreground">
-            {notes}
-          </p>
+      {/* Area peta. `isolate` + `overflow-clip`: ilustrasi ber-z-index
+          negatif tetap di dalam kotak dan tidak membuatnya ter-scroll. */}
+      <div className="relative isolate h-72 overflow-clip rounded-2xl bg-[#0f1112] sm:h-80 lg:h-96">
+        {embedSrc ? (
+          <iframe
+            src={embedSrc}
+            title={`Peta lokasi ${name} di Google Maps`}
+            loading="lazy"
+            // Sama dengan kode sematan bawaan Google Maps.
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            className="absolute inset-0 size-full border-0"
+          />
+        ) : (
+          <MapIllustration label={name} />
         )}
+      </div>
 
-        {(routeHref || address) && (
-          <div className="mt-4 flex flex-wrap gap-2">
+      {/* Rincian alamat & tombol, di bawah peta. */}
+      <div className="flex flex-col gap-4 px-3 pt-5 pb-3 sm:px-4">
+        <div>
+          <h3 className="font-heading text-xl font-bold">{name}</h3>
+          <p className="mt-2 font-medium text-pretty">
+            {address ?? "Alamat belum diisi"}
+          </p>
+          {notes && (
+            <p className="mt-1 text-sm text-pretty text-muted-foreground">
+              {notes}
+            </p>
+          )}
+        </div>
+
+        {(routeHref || maps.url || address) && (
+          <div className="flex flex-wrap gap-2">
             {routeHref && (
               <a
                 href={routeHref}
@@ -111,6 +104,18 @@ export function MapCard({ className }: { className?: string }) {
               >
                 <Navigation aria-hidden />
                 Rute di Google Maps
+              </a>
+            )}
+            {maps.url && (
+              <a
+                href={maps.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                // Jadi tombol utama selama tombol rute belum tersedia.
+                className={routeHref ? ghostButtonClass : glassButtonClass}
+              >
+                <ExternalLink aria-hidden />
+                Lihat lokasi di Google
               </a>
             )}
             {address && (
@@ -136,14 +141,14 @@ export function MapCard({ className }: { className?: string }) {
 }
 
 /**
- * Ilustrasi peta ringan (dekoratif) yang tampil sebelum peta asli dimuat:
- * kisi jalan, taman, dan penanda lokasi berlabel nama toko.
+ * Ilustrasi peta ringan (dekoratif), dipakai selama kode sematan Google Maps
+ * belum diisi: kisi jalan, taman, dan penanda lokasi berlabel nama toko.
  */
 function MapIllustration({ label }: { label: string }) {
   return (
     <div
       aria-hidden
-      className="absolute inset-0 -z-10 bg-[#0f1112]"
+      className="absolute inset-0 -z-10"
       style={{
         backgroundImage:
           "linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px)",
@@ -155,12 +160,12 @@ function MapIllustration({ label }: { label: string }) {
       <span className="absolute -top-[10%] left-[16%] h-[120%] w-1.5 rotate-[8deg] rounded bg-[#1d2022]" />
       <span className="absolute -top-[10%] left-[80%] h-[120%] w-2 -rotate-[4deg] rounded bg-[#1d2022]" />
       {/* Jalan besar */}
-      <span className="absolute top-[42%] -left-[5%] h-4 w-[110%] -rotate-[5deg] rounded bg-[#2a2d2f]" />
+      <span className="absolute top-[58%] -left-[5%] h-4 w-[110%] -rotate-[5deg] rounded bg-[#2a2d2f]" />
       <span className="absolute -top-[10%] left-[52%] h-[120%] w-3.5 rotate-[12deg] rounded bg-[#2a2d2f]" />
       {/* Taman */}
       <span className="absolute top-[8%] left-[62%] h-24 w-44 rounded-[2.5rem] border border-green-400/15 bg-green-400/10" />
       {/* Penanda lokasi */}
-      <span className="absolute top-[34%] left-1/2 flex -translate-x-1/2 -translate-y-full flex-col items-center gap-1.5">
+      <span className="absolute top-[52%] left-1/2 flex -translate-x-1/2 -translate-y-full flex-col items-center gap-1.5">
         <span className="rounded-full bg-white px-3 py-1 text-[0.8125rem] font-semibold whitespace-nowrap text-neutral-950 shadow-lg shadow-black/40">
           {label}
         </span>
