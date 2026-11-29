@@ -9,7 +9,9 @@ import type { ComponentProps } from "react"
 import Link from "next/link"
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 
+import { CONTACT, formatAddress } from "@/lib/contact"
 import { NAV_ITEMS } from "@/lib/navigation"
+import { summarizeOpeningHours } from "@/lib/opening-hours"
 import { cn } from "@/lib/utils"
 
 /** Empat lini layanan; semuanya mengarah ke halaman Layanan. */
@@ -18,14 +20,31 @@ const SERVICES = ["Digital Printing", "Offset", "Sablon", "Reklame"]
 /**
  * Data kontak yang tampil di kolom Kontak.
  *
- * TODO: masih placeholder — isi `value` dengan alamat, nomor WhatsApp,
- * email, dan jam buka Mia Printing yang sebenarnya.
+ * Diambil dari `lib/contact.ts`, sumber yang sama dengan halaman Kontak,
+ * agar alamat, nomor, dan jam buka selalu identik di seluruh situs. Data
+ * yang belum diisi di sana tampil sebagai "... belum diisi".
  */
 const CONTACTS = [
-  { icon: MapPin, label: "Alamat", value: "Alamat belum diisi" },
-  { icon: Phone, label: "WhatsApp", value: "Nomor WhatsApp belum diisi" },
-  { icon: Mail, label: "Email", value: "Email belum diisi" },
-  { icon: Clock, label: "Jam buka", value: "Jam buka belum diisi" },
+  {
+    icon: MapPin,
+    label: "Alamat",
+    value: CONTACT.address
+      ? formatAddress(CONTACT.address)
+      : "Alamat belum diisi",
+  },
+  {
+    icon: Phone,
+    label: "WhatsApp",
+    value: CONTACT.whatsapp?.display ?? "Nomor WhatsApp belum diisi",
+  },
+  { icon: Mail, label: "Email", value: CONTACT.email ?? "Email belum diisi" },
+  {
+    icon: Clock,
+    label: "Jam buka",
+    value: CONTACT.openingHours
+      ? summarizeOpeningHours(CONTACT.openingHours.days)
+      : "Jam buka belum diisi",
+  },
 ]
 
 /** Gaya link di footer: abu-abu, menjadi putih saat di-hover. */

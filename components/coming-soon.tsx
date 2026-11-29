@@ -1,8 +1,8 @@
 /**
  * Isi sementara untuk halaman yang kontennya belum dibuat ("segera hadir").
  *
- * Dipakai oleh `/tentang`, `/layanan`, dan `/kontak` agar link di Navbar
- * tidak berujung ke halaman 404. Saat konten halaman sudah siap, ganti
+ * Dipakai oleh `/tentang` dan `/layanan` agar link di Navbar tidak berujung
+ * ke halaman 404. Saat konten halaman sudah siap, ganti
  * pemakaian komponen ini di `page.tsx` halaman tersebut.
  */
 import Link from "next/link"
