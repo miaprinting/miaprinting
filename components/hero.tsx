@@ -9,11 +9,20 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
-import { Button, buttonVariants } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
+import { WhatsAppIcon } from "@/components/whatsapp-icon"
+import { CONTACT, whatsappHref } from "@/lib/contact"
 import { cn } from "@/lib/utils"
 // Import statis: Next.js otomatis membaca ukuran gambar dan membuat
 // placeholder blur, sehingga `width`/`height` tidak perlu ditulis manual.
 import heroBackground from "@/public/hero-background.webp"
+
+/**
+ * Pesan pembuka WhatsApp untuk tombol "Pesan Sekarang". Baris isian di
+ * bawahnya membantu admin langsung mendapat data pesanan (produk, jumlah,
+ * tanggal) tanpa perlu bertanya ulang.
+ */
+const ORDER_MESSAGE = `Halo ${CONTACT.name}, saya mau pesan cetak.\n\nProduk:\nJumlah:\nDibutuhkan tanggal:`
 
 /**
  * Komponen Hero.
@@ -60,18 +69,33 @@ export function Hero({ className, ...props }: ComponentProps<"section">) {
       </p>
       {/* Tombol CTA: bertumpuk vertikal di mobile, sejajar mulai breakpoint `sm`. */}
       <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
-        {/* CTA utama (efek kaca/backdrop-blur).
-            TODO: belum ada aksi — sambungkan ke form pemesanan atau WhatsApp. */}
-        <Button className="h-12 rounded-full border-white/15 bg-white/10 px-6 text-base text-white backdrop-blur-sm hover:bg-white/20 has-data-[icon=inline-end]:pr-5">
+        {/* CTA utama (efek kaca/backdrop-blur): membuka chat WhatsApp di tab
+            baru dengan templat pesanan. Berupa link `<a>` bertampilan tombol
+            dari `buttonVariants`, sama seperti CTA sekunder di sebelahnya.
+            Ikon WhatsApp memberi tahu pengunjung ke mana tombol ini membawa,
+            senada dengan tombol chat lain di situs. */}
+        <a
+          href={whatsappHref(ORDER_MESSAGE)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            buttonVariants({
+              className:
+                "h-12 gap-2 rounded-full border-white/15 bg-white/10 px-6 text-base text-white backdrop-blur-sm hover:bg-white/20 has-data-[icon=inline-end]:pr-5",
+            })
+          )}
+        >
+          <WhatsAppIcon className="size-5 text-[#25D366]" />
           Pesan Sekarang
-          {/* `data-icon="inline-end"` dibaca oleh Button untuk merapikan
-              padding kanan. Ikon bergeser sedikit saat tombol di-hover
-              (`group-hover/button` berasal dari class `group/button` di Button). */}
+          {/* `data-icon="inline-end"` dibaca oleh `buttonVariants` untuk
+              merapikan padding kanan. Ikon bergeser sedikit saat tombol
+              di-hover (`group-hover/button` berasal dari class `group/button`
+              di `buttonVariants`). */}
           <ArrowRight
             data-icon="inline-end"
             className="transition-transform group-hover/button:translate-x-0.5"
           />
-        </Button>
+        </a>
         {/* CTA sekunder: link ke halaman Produk dengan tampilan tombol
             `ghost`. `cn()` agar class di sini menimpa class bawaan
             `buttonVariants` yang bentrok (mis. `rounded-lg`, `text-sm`). */}
