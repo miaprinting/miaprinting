@@ -7,7 +7,7 @@
  * `<body>`.
  */
 import type { Metadata } from "next";
-import { Comfortaa, Geist, Geist_Mono } from "next/font/google";
+import { Comfortaa, Geist } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next"
 import { Footer } from "@/components/footer"
@@ -17,17 +17,12 @@ import { WhatsAppButton } from "@/components/whatsapp-button"
 // Font dimuat lewat `next/font/google` agar di-host sendiri oleh Next.js
 // (tanpa request ke Google saat runtime). Opsi `variable` mendaftarkan font
 // sebagai CSS variable yang kemudian dipetakan ke utility Tailwind di
-// `globals.css` (`font-sans`, `font-mono`, `font-heading`).
+// `globals.css` (`font-sans`, `font-heading`). Font di root layout di-preload
+// di SEMUA halaman, jadi daftarkan hanya font yang benar-benar dipakai.
 
 /** Font utama untuk teks isi → `--font-geist-sans` → class `font-sans`. */
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-/** Font monospace (kode/angka) → `--font-geist-mono` → class `font-mono`. */
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -60,9 +55,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       // Bahasa Indonesia: membantu mesin pencari & screen reader membaca konten dengan benar.
       lang="id"
-      // Daftarkan ketiga CSS variable font di elemen <html> supaya bisa
+      // Daftarkan kedua CSS variable font di elemen <html> supaya bisa
       // dipakai di seluruh dokumen.
-      className={`${geistSans.variable} ${geistMono.variable} ${comfortaa.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${comfortaa.variable} h-full antialiased`}
     >
       {/* `flex flex-col` + `min-h-full` agar <main> di halaman bisa memakai
           `flex-1` untuk mengisi sisa tinggi layar. */}

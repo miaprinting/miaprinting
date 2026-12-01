@@ -13,5 +13,4 @@ export default function Home() {
       <Hero />
     </main>
   );
-  //test
 }

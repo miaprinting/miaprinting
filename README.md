@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mia Printing — Situs Web
 
-## Getting Started
+Situs profil usaha **Mia Printing**: digital printing, offset, sablon, dan
+reklame untuk perusahaan maupun personal. Pengunjung diarahkan untuk memesan
+dan bertanya lewat WhatsApp.
 
-First, run the development server:
+Dibangun dengan Next.js 16 (App Router), React 19, Tailwind CSS v4, komponen
+shadcn/ui (berbasis Base UI), ikon lucide-react, dan Vercel Web Analytics.
+
+## Menjalankan di komputer lokal
+
+Butuh Node.js versi 20.9 atau lebih baru.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Lalu buka <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Perintah        | Fungsi                                     |
+| --------------- | ------------------------------------------ |
+| `npm run dev`   | Server pengembangan dengan pembaruan otomatis |
+| `npm run build` | Build untuk produksi                       |
+| `npm run start` | Menjalankan hasil build                    |
+| `npm run lint`  | Pemeriksaan kode dengan ESLint             |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Struktur folder
 
-## Learn More
+| Folder        | Isi                                                                                       |
+| ------------- | ----------------------------------------------------------------------------------------- |
+| `app/`        | Halaman: beranda, `produk/`, `kontak/`, `tentang/`, halaman 404 (`not-found.tsx`), dan root layout |
+| `components/` | Komponen UI. `ui/` dibuat oleh CLI shadcn; `kontak/` khusus halaman Kontak                |
+| `lib/`        | Data dan fungsi bantu yang dipakai bersama                                                |
+| `hooks/`      | React hooks                                                                               |
+| `public/`     | Gambar statis: foto Hero dan foto produk di `public/produk/`                              |
 
-To learn more about Next.js, take a look at the following resources:
+## Mengubah isi situs
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Setiap jenis data disimpan di satu tempat, sehingga perubahan otomatis tampil
+di semua halaman yang memakainya:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Kontak** (WhatsApp, telepon, email, alamat, peta, jam buka): `lib/contact.ts`.
+  Data yang masih `null` otomatis disembunyikan atau tampil "belum diisi".
+- **Menu navigasi** (Navbar dan Footer): `lib/navigation.ts`.
+- **Lini layanan** (halaman Produk dan Footer): `lib/service-lines.ts`.
+- **Daftar produk**: `PRODUCTS` di `components/product-gallery.tsx`.
+- **Foto produk**: timpa file di `public/produk/` dengan nama yang sama. Foto
+  yang ada sekarang masih placeholder bertuliskan "CONTOH" beserta saran
+  rasionya.
 
-## Deploy on Vercel
+Alamat lama `/portofolio` dan `/layanan` dialihkan permanen ke `/produk`
+(lihat `next.config.ts`).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Catatan untuk pengembang
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16 punya banyak perubahan dibanding versi sebelumnya. Dokumentasi
+yang sesuai dengan versi terpasang ada di `node_modules/next/dist/docs/`
+(lihat juga `AGENTS.md`).
