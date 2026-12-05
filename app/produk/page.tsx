@@ -6,18 +6,22 @@
  * Portofolio dan Layanan; alamat lamanya dialihkan ke sini lewat
  * `redirects()` di `next.config.ts`.
  */
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { ProductGallery } from "@/components/product-gallery"
 import { SERVICE_LINES } from "@/lib/service-lines"
+import { pageMetadata } from "@/lib/site"
 
-/** Menimpa metadata default dari `app/layout.tsx` untuk halaman ini. */
-export const metadata: Metadata = {
-  title: "Produk | Mia Printing",
+/**
+ * Menimpa metadata default dari `app/layout.tsx` untuk halaman ini. Judul
+ * memuat nama produk yang paling sering dicari, bukan hanya "Produk".
+ */
+export const metadata = pageMetadata({
+  title: "Cetak Spanduk, Brosur, Kartu Nama & Sablon Kaos",
   description:
-    "Produk cetak Mia Printing: spanduk, stiker, brosur, kartu nama, kalender, kemasan, sablon kaos, hingga neon box dan papan nama.",
-}
+    "Produk cetak Mia Printing di Tangerang: spanduk, stiker, brosur, kartu nama, kalender, kemasan, sablon kaos, hingga neon box dan papan nama.",
+  path: "/produk",
+})
 
 export default function ProdukPage() {
   return (

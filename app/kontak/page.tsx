@@ -12,7 +12,6 @@
  * Semua data kontak dibaca dari `lib/contact.ts`. Selama datanya masih
  * kosong, bagian terkait disembunyikan atau tampil "belum diisi".
  */
-import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -46,18 +45,15 @@ import {
   phoneHref,
   whatsappHref,
 } from "@/lib/contact"
-import { groupOpeningHours, SCHEMA_ORG_DAYS } from "@/lib/opening-hours"
+import { pageMetadata } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
-/** Deskripsi singkat usaha, untuk data terstruktur (schema.org). */
-const BUSINESS_DESCRIPTION =
-  "Digital printing, offset, sablon, hingga reklame untuk perusahaan maupun personal."
-
-export const metadata: Metadata = {
-  title: "Kontak | Mia Printing",
+export const metadata = pageMetadata({
+  title: "Kontak & Lokasi di Pasar Kemis, Tangerang",
   description:
-    "Hubungi Mia Printing lewat WhatsApp, telepon, atau email, atau datang langsung ke toko. Minta harga, konsultasi desain, dan cek status pesanan cetak Anda.",
-}
+    "Hubungi Mia Printing lewat WhatsApp, telepon, atau email, atau datang langsung ke toko di Pasar Kemis, Tangerang. Minta harga, konsultasi desain, dan cek pesanan.",
+  path: "/kontak",
+})
 
 /**
  * Empat lini layanan (sama dengan `lib/service-lines.ts`). Warna ikonnya
@@ -127,64 +123,9 @@ const FAQ: { question: string; answer: ReactNode }[] = [
   },
 ]
 
-/**
- * Data terstruktur LocalBusiness (schema.org) agar mesin pencari memahami
- * nama, alamat, telepon, dan jam buka toko.
- *
- * Hanya dibuat bila alamat sudah diisi, karena Google mensyaratkan nama +
- * alamat. Rating Google sengaja tidak dimasukkan: ulasan dari pihak ketiga
- * tidak boleh ditandai sebagai rating milik sendiri.
- */
-function getLocalBusinessJsonLd() {
-  const { name, address, phone, whatsapp, email, instagram, maps, openingHours } =
-    CONTACT
-  if (!address) return null
-
-  const telephone = phone ?? whatsapp
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name,
-    description: BUSINESS_DESCRIPTION,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: address.street,
-      addressLocality: address.city,
-      addressRegion: address.region,
-      postalCode: address.postalCode,
-      addressCountry: "ID",
-    },
-    ...(telephone ? { telephone: `+${telephone.number}` } : {}),
-    ...(email ? { email } : {}),
-    ...(maps.url ? { hasMap: maps.url } : {}),
-    ...(maps.geo ? { geo: { "@type": "GeoCoordinates", ...maps.geo } } : {}),
-    ...(instagram ? { sameAs: [instagramHref(instagram)] } : {}),
-    ...(openingHours
-      ? {
-          openingHoursSpecification: groupOpeningHours(
-            openingHours.days
-          ).flatMap(({ days, hours }) =>
-            hours
-              ? [
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: days.map((day) => SCHEMA_ORG_DAYS[day]),
-                    opens: hours.open,
-                    closes: hours.close,
-                  },
-                ]
-              : []
-          ),
-        }
-      : {}),
-  }
-}
-
 export default function KontakPage() {
   const { phone, email, instagram, googleRating, openingHours, responseTime } =
     CONTACT
-  const jsonLd = getLocalBusinessJsonLd()
 
   return (
     // Class `dark` memakai token warna mode gelap (seperti halaman
@@ -441,17 +382,6 @@ export default function KontakPage() {
           </div>
         </section>
       </div>
-
-      {/* Data terstruktur untuk SEO lokal. `<` di-escape agar aman dari XSS
-          (rekomendasi panduan JSON-LD Next.js). */}
-      {jsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-      )}
     </main>
   )
 }
