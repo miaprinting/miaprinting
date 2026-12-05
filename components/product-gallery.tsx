@@ -15,10 +15,11 @@ import Image, { type StaticImageData } from "next/image"
 import type { ServiceLineId } from "@/lib/service-lines"
 import { cn } from "@/lib/utils"
 
-// Gambar di `public/produk/` saat ini masih placeholder (bertuliskan
-// "CONTOH · rasio"). Untuk menggantinya dengan foto asli, cukup timpa file
-// dengan nama yang sama. Rasio di placeholder adalah saran rasio foto
-// pengganti agar susunan masonry tetap seimbang.
+// Sebagian gambar di `public/produk/` masih placeholder (bertuliskan
+// "CONTOH · rasio"); `neon-box.webp` sudah foto asli. Untuk mengganti
+// placeholder dengan foto asli, cukup timpa file dengan nama yang sama
+// (lebar 1200px). Rasio di placeholder adalah saran rasio foto pengganti
+// agar susunan masonry tetap seimbang.
 import brosurFlyer from "@/public/produk/brosur-flyer.webp"
 import bukuCompanyProfile from "@/public/produk/buku-company-profile.webp"
 import kalender from "@/public/produk/kalender.webp"
