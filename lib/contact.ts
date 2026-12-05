@@ -72,6 +72,11 @@ export type ContactInfo = {
   instagram: string | null
   /** Alamat toko. */
   address: Address | null
+  /**
+   * Lokasi singkat yang mudah dikenali, untuk teks seperti "Mia Printing di
+   * Pasar Kemis, Tangerang". Contoh: "Pasar Kemis, Tangerang".
+   */
+  area: string | null
   /** Patokan yang mudah dikenali. Contoh: "Seberang masjid besar, sebelah apotek". */
   landmark: string | null
   /** Info parkir. Contoh: "Parkir motor & mobil di depan toko". */
@@ -115,6 +120,7 @@ export const CONTACT: ContactInfo = {
     region: "Banten",
     postalCode: "15560",
   },
+  area: "Pasar Kemis, Tangerang",
   landmark: null,
   parking: null,
   maps: {

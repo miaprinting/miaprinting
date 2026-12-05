@@ -1,8 +1,8 @@
 /**
  * Data terstruktur (schema.org, format JSON-LD) untuk mesin pencari.
  *
- * Dirender sekali di root layout lewat `<JsonLd>`, sehingga ada di SEMUA
- * halaman. Isinya dua entitas:
+ * `getSiteJsonLd()` dirender sekali di root layout lewat `<JsonLd>`,
+ * sehingga ada di SEMUA halaman. Isinya dua entitas:
  *   - `WebSite`: membantu Google menampilkan nama situs "Mia Printing" di
  *     hasil pencarian.
  *   - `LocalBusiness`: nama, alamat, telepon, koordinat, dan jam buka toko,
@@ -11,6 +11,7 @@
  * Semua data dibaca dari `lib/contact.ts` dan `lib/site.ts`. Hasilnya bisa
  * dicek di https://search.google.com/test/rich-results.
  */
+import { articlePath, toDateTime, type Article } from "@/lib/articles"
 import { CONTACT, instagramHref } from "@/lib/contact"
 import { groupOpeningHours, SCHEMA_ORG_DAYS } from "@/lib/opening-hours"
 import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
@@ -94,5 +95,69 @@ export function getSiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": business ? [getWebSite(), business] : [getWebSite()],
+  }
+}
+
+/** URL absolut dari alamat relatif, mis. `/artikel/x` → `https://.../artikel/x`. */
+function absoluteUrl(path: string): string {
+  return `${SITE_URL}${path}`
+}
+
+/**
+ * Data terstruktur satu halaman artikel, dirender di halaman artikel di
+ * samping data situs dari root layout. Isinya dua entitas:
+ *   - `BlogPosting`: judul, gambar, tanggal, dan penulis artikel, agar
+ *     Google memahami halaman sebagai artikel.
+ *   - `BreadcrumbList`: jalur Beranda › Artikel › judul, yang bisa tampil
+ *     di hasil pencarian menggantikan URL.
+ *
+ * Penulis & penerbit merujuk ke entitas `LocalBusiness` di data situs
+ * (lewat `@id`), jadi artikel tercatat sebagai karya Mia Printing.
+ */
+export function getArticleJsonLd(article: Article) {
+  const url = absoluteUrl(articlePath(article.slug))
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#artikel`,
+        headline: article.title,
+        description: article.description,
+        url,
+        mainEntityOfPage: url,
+        // Dua rasio (16:9 dan 1,91:1) agar Google bisa memilih yang pas.
+        image: [
+          absoluteUrl(article.cover.image.src),
+          absoluteUrl(article.ogImage),
+        ],
+        datePublished: toDateTime(article.publishedAt),
+        dateModified: toDateTime(article.updatedAt ?? article.publishedAt),
+        inLanguage: "id-ID",
+        articleSection: article.category,
+        author: {
+          "@type": "Organization",
+          "@id": BUSINESS_ID,
+          name: SITE_NAME,
+          url: SITE_URL,
+        },
+        publisher: { "@id": BUSINESS_ID },
+        isPartOf: { "@id": WEBSITE_ID },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { name: "Beranda", url: SITE_URL },
+          { name: "Artikel", url: absoluteUrl("/artikel") },
+          { name: article.seoTitle, url },
+        ].map(({ name, url: item }, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name,
+          item,
+        })),
+      },
+    ],
   }
 }

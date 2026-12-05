@@ -29,11 +29,12 @@ Lalu buka <http://localhost:3000>.
 
 | Folder        | Isi                                                                                       |
 | ------------- | ----------------------------------------------------------------------------------------- |
-| `app/`        | Halaman: beranda, `produk/`, `kontak/`, `tentang/`, halaman 404 (`not-found.tsx`), dan root layout |
-| `components/` | Komponen UI. `ui/` dibuat oleh CLI shadcn; `kontak/` khusus halaman Kontak                |
+| `app/`        | Halaman: beranda, `produk/`, `artikel/`, `kontak/`, `tentang/`, halaman 404 (`not-found.tsx`), dan root layout |
+| `components/` | Komponen UI. `ui/` dibuat oleh CLI shadcn; `kontak/` khusus halaman Kontak; `artikel/` blok penyusun artikel |
+| `content/`    | Isi artikel, satu file per artikel di `content/artikel/`                                  |
 | `lib/`        | Data dan fungsi bantu yang dipakai bersama                                                |
 | `hooks/`      | React hooks                                                                               |
-| `public/`     | Gambar statis: foto Hero dan foto produk di `public/produk/`                              |
+| `public/`     | Gambar statis: foto Hero, foto produk di `public/produk/`, dan foto artikel di `public/artikel/` |
 
 ## Mengubah isi situs
 
@@ -49,6 +50,13 @@ di semua halaman yang memakainya:
   dengan nama yang sama (lebar 1200px). Selain `kaos.webp`, `stiker.webp`,
   `neon-box.webp`, dan `huruf-timbul.webp`, fotonya masih placeholder
   bertuliskan "CONTOH" beserta saran rasionya.
+
+- **Artikel**: satu file per artikel di `content/artikel/<slug>.tsx` (data
+  SEO + isi), didaftarkan di `ARTICLES` pada `lib/articles.ts`. Fotonya di
+  `public/artikel/<slug>/`, ditambah `og.jpg` 1200×630 untuk pratinjau saat
+  link dibagikan. Halaman, sitemap, dan data terstruktur (schema.org)
+  artikel baru dibuat otomatis. Langkah lengkapnya ada di komentar
+  `lib/articles.ts`.
 
 Alamat lama `/portofolio` dan `/layanan` dialihkan permanen ke `/produk`
 (lihat `next.config.ts`).

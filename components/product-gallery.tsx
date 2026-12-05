@@ -11,7 +11,10 @@
  */
 import type { ComponentProps } from "react"
 import Image, { type StaticImageData } from "next/image"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 
+import { articlePath, getArticle } from "@/lib/articles"
 import type { ServiceLineId } from "@/lib/service-lines"
 import { cn } from "@/lib/utils"
 
@@ -55,6 +58,11 @@ type Product = {
   title: string
   /** Deskripsi singkat satu kalimat. */
   description: string
+  /**
+   * Slug artikel tentang produk ini di `lib/articles.ts` (opsional). Bila
+   * ada, kartu menampilkan link ke artikelnya.
+   */
+  article?: string
 }
 
 /**
@@ -196,6 +204,7 @@ const PRODUCTS: Product[] = [
     line: "reklame",
     title: "Huruf Timbul",
     description: "Huruf tiga dimensi untuk nama usaha di fasad dan lobi.",
+    article: "jasa-huruf-timbul-led-tangerang",
   },
   {
     image: papanNama,
@@ -230,36 +239,57 @@ export function ProductGallery({
       className={cn("columns-1 gap-4 sm:columns-2", className)}
       {...props}
     >
-      {products.map((product) => (
-        <figure
-          key={product.title}
-          // `break-inside-avoid` mencegah satu kartu terpotong ke dua kolom.
-          // `group` dipakai untuk efek hover pada gambar di dalamnya.
-          className="group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-card"
-        >
-          <Image
-            src={product.image}
-            alt={product.title}
-            placeholder="blur"
-            // Lebar tampil tiap kolom: ±360px di `lg` (galeri mengisi 2/3
-            // kontainer), setengah layar di `sm`, dan selebar layar di mobile.
-            sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-            // `h-auto` menjaga rasio asli gambar, kunci tampilan masonry.
-            className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
-          />
+      {products.map((product) => {
+        // Artikel terkait (bila ada), ditampilkan sebagai link di pojok foto.
+        const article = product.article
+          ? getArticle(product.article)
+          : undefined
 
-          {/* Keterangan di bawah gambar. Gradasi hitam agar teks putih
-              tetap terbaca di atas foto apa pun. */}
-          <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/50 to-transparent p-5 pt-16">
-            <h3 className="font-heading text-lg font-bold text-white">
-              {product.title}
-            </h3>
-            <p className="mt-1 text-sm text-pretty text-white/75">
-              {product.description}
-            </p>
-          </figcaption>
-        </figure>
-      ))}
+        return (
+          <figure
+            key={product.title}
+            // `break-inside-avoid` mencegah satu kartu terpotong ke dua kolom.
+            // `group` dipakai untuk efek hover pada gambar di dalamnya.
+            className="group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-card"
+          >
+            <Image
+              src={product.image}
+              alt={product.title}
+              placeholder="blur"
+              // Lebar tampil tiap kolom: ±360px di `lg` (galeri mengisi 2/3
+              // kontainer), setengah layar di `sm`, dan selebar layar di mobile.
+              sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+              // `h-auto` menjaga rasio asli gambar, kunci tampilan masonry.
+              className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
+            />
+
+            {/* Link ke artikel terkait, sebagai pil kaca di pojok kanan
+                atas agar foto (yang bisa pendek, mis. 16:9) tidak makin
+                tertutup keterangan. */}
+            {article && (
+              <Link
+                href={articlePath(article.slug)}
+                aria-label={`Selengkapnya tentang ${product.title}: ${article.title}`}
+                className="absolute top-3 right-3 z-10 inline-flex h-9 items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-3.5 text-sm font-medium text-white backdrop-blur-md transition-colors outline-none hover:bg-black/65 focus-visible:ring-3 focus-visible:ring-white/50"
+              >
+                Selengkapnya
+                <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            )}
+
+            {/* Keterangan di bawah gambar. Gradasi hitam agar teks putih
+                tetap terbaca di atas foto apa pun. */}
+            <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/50 to-transparent p-5 pt-16">
+              <h3 className="font-heading text-lg font-bold text-white">
+                {product.title}
+              </h3>
+              <p className="mt-1 text-sm text-pretty text-white/75">
+                {product.description}
+              </p>
+            </figcaption>
+          </figure>
+        )
+      })}
     </div>
   )
 }

@@ -8,5 +8,6 @@ export const NAV_ITEMS: { label: string; href: string }[] = [
   { label: "Beranda", href: "/" },
   { label: "Tentang", href: "/tentang" },
   { label: "Produk", href: "/produk" },
+  { label: "Artikel", href: "/artikel" },
   { label: "Kontak", href: "/kontak" },
 ]
