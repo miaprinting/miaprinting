@@ -15,21 +15,31 @@ import Image, { type StaticImageData } from "next/image"
 import type { ServiceLineId } from "@/lib/service-lines"
 import { cn } from "@/lib/utils"
 
-// Sebagian gambar di `public/produk/` masih placeholder (bertuliskan
+// Satu file gambar per produk. Sebagian besar masih placeholder (bertuliskan
 // "CONTOH · rasio"); `neon-box.webp` sudah foto asli. Untuk mengganti
 // placeholder dengan foto asli, cukup timpa file dengan nama yang sama
 // (lebar 1200px). Rasio di placeholder adalah saran rasio foto pengganti
 // agar susunan masonry tetap seimbang.
-import brosurFlyer from "@/public/produk/brosur-flyer.webp"
-import bukuCompanyProfile from "@/public/produk/buku-company-profile.webp"
+import baliho from "@/public/produk/baliho.webp"
+import billboard from "@/public/produk/billboard.webp"
+import brosur from "@/public/produk/brosur.webp"
+import buku from "@/public/produk/buku.webp"
+import companyProfile from "@/public/produk/company-profile.webp"
+import flyer from "@/public/produk/flyer.webp"
+import hurufTimbul from "@/public/produk/huruf-timbul.webp"
 import kalender from "@/public/produk/kalender.webp"
-import kaosSeragam from "@/public/produk/kaos-seragam.webp"
+import kaos from "@/public/produk/kaos.webp"
 import kartuNama from "@/public/produk/kartu-nama.webp"
 import kemasan from "@/public/produk/kemasan.webp"
+import label from "@/public/produk/label.webp"
+import merchandise from "@/public/produk/merchandise.webp"
 import neonBox from "@/public/produk/neon-box.webp"
 import papanNama from "@/public/produk/papan-nama.webp"
-import spandukBaliho from "@/public/produk/spanduk-baliho.webp"
-import stikerLabel from "@/public/produk/stiker-label.webp"
+import paperBag from "@/public/produk/paper-bag.webp"
+import rollUpBanner from "@/public/produk/roll-up-banner.webp"
+import seragam from "@/public/produk/seragam.webp"
+import spanduk from "@/public/produk/spanduk.webp"
+import stiker from "@/public/produk/stiker.webp"
 import totebag from "@/public/produk/totebag.webp"
 import xBanner from "@/public/produk/x-banner.webp"
 
@@ -51,35 +61,55 @@ type Product = {
  * rasio gambarnya diatur agar tinggi kedua kolom kurang lebih seimbang.
  */
 const PRODUCTS: Product[] = [
+  // Digital printing. Kolom kiri: 4:3 + 4:5 + 2:3; kanan: 2:3 + 1:1 + 1:1.
   {
-    image: spandukBaliho,
+    image: spanduk,
     line: "digital-printing",
-    title: "Spanduk & Baliho",
+    title: "Spanduk",
     description: "Promosi acara, toko, dan kampanye dalam ukuran besar.",
   },
   {
-    image: stikerLabel,
+    image: baliho,
     line: "digital-printing",
-    title: "Stiker & Label",
-    description: "Stiker vinyl dan label produk, dipotong sesuai bentuk.",
+    title: "Baliho",
+    description: "Cetak ukuran besar untuk kampanye dan reklame di jalan.",
   },
   {
     image: xBanner,
     line: "digital-printing",
-    title: "X-Banner & Roll Up",
-    description: "Media promosi portabel untuk pameran dan depan toko.",
+    title: "X-Banner",
+    description: "Banner portabel berangka X untuk pameran dan depan toko.",
   },
   {
-    image: brosurFlyer,
-    line: "offset",
-    title: "Brosur & Flyer",
-    description: "Materi promosi cetak dalam jumlah besar.",
+    image: rollUpBanner,
+    line: "digital-printing",
+    title: "Roll Up Banner",
+    description: "Banner gulung yang praktis dibawa dan cepat dipasang.",
   },
   {
-    image: kemasan,
+    image: stiker,
+    line: "digital-printing",
+    title: "Stiker",
+    description: "Stiker vinyl yang dipotong sesuai bentuk desain.",
+  },
+  {
+    image: label,
+    line: "digital-printing",
+    title: "Label",
+    description: "Label produk untuk kemasan, botol, dan toples.",
+  },
+  // Offset. Kolom kiri: 3:4 + 4:5 + 3:2 + 4:5; kanan: 1:1 + 2:3 + 3:2 + 3:4.
+  {
+    image: brosur,
     line: "offset",
-    title: "Kemasan & Paper Bag",
-    description: "Box produk dan tas kertas dengan logo brand.",
+    title: "Brosur",
+    description: "Brosur lipat untuk memperkenalkan produk dan layanan.",
+  },
+  {
+    image: flyer,
+    line: "offset",
+    title: "Flyer",
+    description: "Selebaran promosi untuk dibagikan dalam jumlah besar.",
   },
   {
     image: kartuNama,
@@ -94,34 +124,78 @@ const PRODUCTS: Product[] = [
     description: "Kalender dinding dan meja untuk hadiah klien.",
   },
   {
-    image: bukuCompanyProfile,
+    image: kemasan,
     line: "offset",
-    title: "Buku & Company Profile",
-    description: "Buku, katalog, dan company profile perusahaan.",
+    title: "Kemasan",
+    description: "Box produk dengan logo dan desain brand Anda.",
   },
   {
-    image: kaosSeragam,
+    image: paperBag,
+    line: "offset",
+    title: "Paper Bag",
+    description: "Tas kertas berlogo untuk toko dan acara.",
+  },
+  {
+    image: buku,
+    line: "offset",
+    title: "Buku",
+    description: "Buku dan katalog dengan hasil cetak yang rapi.",
+  },
+  {
+    image: companyProfile,
+    line: "offset",
+    title: "Company Profile",
+    description: "Company profile untuk memperkenalkan perusahaan Anda.",
+  },
+  // Sablon. Kolom kiri: 4:5 + 1:1; kanan: 4:3 + 2:3.
+  {
+    image: kaos,
     line: "sablon",
-    title: "Kaos & Seragam",
-    description: "Sablon kaos komunitas, acara, dan seragam kantor.",
+    title: "Kaos",
+    description: "Sablon kaos untuk komunitas dan acara.",
+  },
+  {
+    image: seragam,
+    line: "sablon",
+    title: "Seragam",
+    description: "Seragam kantor dan komunitas dengan logo Anda.",
   },
   {
     image: totebag,
     line: "sablon",
-    title: "Totebag & Merchandise",
-    description: "Totebag dan merchandise untuk souvenir acara.",
+    title: "Totebag",
+    description: "Totebag kain dengan sablon desain Anda sendiri.",
   },
+  {
+    image: merchandise,
+    line: "sablon",
+    title: "Merchandise",
+    description: "Souvenir berlogo untuk acara dan hadiah klien.",
+  },
+  // Reklame. Kolom kiri: foto Neon Box (±11:8) + 4:5; kanan: 4:5 + 4:3.
   {
     image: neonBox,
     line: "reklame",
-    title: "Neon Box & Huruf Timbul",
-    description: "Signage menyala untuk fasad toko dan kantor.",
+    title: "Neon Box",
+    description: "Papan nama menyala yang tetap terlihat di malam hari.",
+  },
+  {
+    image: hurufTimbul,
+    line: "reklame",
+    title: "Huruf Timbul",
+    description: "Huruf tiga dimensi untuk nama usaha di fasad dan lobi.",
   },
   {
     image: papanNama,
     line: "reklame",
-    title: "Papan Nama & Billboard",
-    description: "Papan nama usaha hingga reklame luar ruang.",
+    title: "Papan Nama",
+    description: "Papan nama usaha untuk depan toko dan kantor.",
+  },
+  {
+    image: billboard,
+    line: "reklame",
+    title: "Billboard",
+    description: "Reklame luar ruang berukuran besar di pinggir jalan.",
   },
 ]
 

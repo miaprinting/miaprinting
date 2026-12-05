@@ -45,9 +45,9 @@ di semua halaman yang memakainya:
 - **Menu navigasi** (Navbar dan Footer): `lib/navigation.ts`.
 - **Lini layanan** (halaman Produk dan Footer): `lib/service-lines.ts`.
 - **Daftar produk**: `PRODUCTS` di `components/product-gallery.tsx`.
-- **Foto produk**: timpa file di `public/produk/` dengan nama yang sama. Foto
-  yang ada sekarang masih placeholder bertuliskan "CONTOH" beserta saran
-  rasionya.
+- **Foto produk**: satu file per produk di `public/produk/`; timpa file
+  dengan nama yang sama (lebar 1200px). Selain `neon-box.webp`, fotonya masih
+  placeholder bertuliskan "CONTOH" beserta saran rasionya.
 
 Alamat lama `/portofolio` dan `/layanan` dialihkan permanen ke `/produk`
 (lihat `next.config.ts`).
