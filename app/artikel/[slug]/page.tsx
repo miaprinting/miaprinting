@@ -216,7 +216,7 @@ export default async function ArtikelDetailPage(
                 <WhatsAppIcon className="size-8 shrink-0 text-[#25D366]" />
                 <span className="flex flex-col">
                   <span className="font-medium text-foreground">
-                    Tanya harga
+                    {article.cta.button ?? "Tanya harga"}
                   </span>
                   <span className="text-sm text-muted-foreground">
                     Chat admin lewat WhatsApp
@@ -378,7 +378,7 @@ function TableOfContents({
  * dan link rute Google Maps.
  */
 function ArticleCta({ article }: { article: Article }) {
-  const { title, text, whatsappMessage } = article.cta
+  const { title, text, whatsappMessage, button, note } = article.cta
   const routeHref = directionsHref()
 
   return (
@@ -405,7 +405,7 @@ function ArticleCta({ article }: { article: Article }) {
           className={whatsappButtonClass}
         >
           <WhatsAppIcon className="size-5" />
-          Chat WhatsApp
+          {button ?? "Chat WhatsApp"}
         </a>
         <Link
           href={`/produk#${article.line}`}
@@ -415,6 +415,7 @@ function ArticleCta({ article }: { article: Article }) {
           <ArrowRight aria-hidden />
         </Link>
       </div>
+      {note && <p className="mt-3 text-sm text-muted-foreground">{note}</p>}
       {CONTACT.area && (
         <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-white/10 pt-5 text-sm text-muted-foreground">
           <MapPin aria-hidden className="size-4 shrink-0 text-fuchsia-300" />

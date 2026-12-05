@@ -2,31 +2,52 @@
  * Artikel layanan: jasa pembuatan & pemasangan huruf timbul LED oleh
  * Mia Printing di Pasar Kemis, Tangerang.
  *
- * Pesan utamanya: Mia Printing membuat huruf timbul LED sampai memasangnya
- * untuk perusahaan, dengan harga terjangkau, dan lokasinya di Pasar Kemis,
- * Tangerang. Proyek PT Global Inti Solusindo dipakai sebagai contoh hasil
- * kerja nyata (foto-fotonya).
+ * Pesan utama: Mia Printing membuat huruf timbul LED sampai memasangnya
+ * untuk perusahaan Anda, dengan harga terjangkau, dan tokonya dekat di
+ * Pasar Kemis, Tangerang.
  *
- * Isi artikel hanya memuat hal yang pasti benar. Angka harga, lama
- * pengerjaan, dan jenis bahan sengaja tidak ditulis karena belum
- * diketahui; bila sudah ada, tambahkan ke `KeyFacts` dan bagian harga,
- * lalu isi `updatedAt`. Alamat, peta, dan jam buka dibaca dari
- * `lib/contact.ts`.
+ * Pembaca yang dituju:
+ *   - Pemilik usaha yang ingin kantornya tampak lebih mapan, sadar
+ *     anggaran, dan membandingkan dengan huruf satuan yang dijual online.
+ *   - Staf General Affairs / office manager yang ditugasi memasang logo di
+ *     kantor: ingin satu vendor yang beres, hasil rapi, dan dokumen resmi
+ *     (penawaran & invoice) untuk atasan.
+ *
+ * Pedoman copy (agar artikel berikutnya senada):
+ *   - Jawaban dulu: apa, di mana, siapa yang memasang, dan soal harga
+ *     sudah terjawab di paragraf pembuka.
+ *   - Spesifik dan berbukti: proses nyata dari foto (kertas pola, kabel
+ *     dirapikan, uji nyala), alamat asli, nomor asli. Hindari kata kosong
+ *     seperti "terbaik" atau "berkualitas tinggi".
+ *   - Judul bagian membawa pesan, jadi pembaca yang hanya memindai judul
+ *     tetap menangkap intinya.
+ *   - Jawab keberatan pembaca: harga, kerapian, repot koordinasi, jarak,
+ *     dan dokumen perusahaan.
+ *   - Satu ajakan yang jelas (minta penawaran lewat WhatsApp), diulang.
+ *   - Sapaan "Anda", hangat tetapi tetap profesional.
+ *
+ * Isi hanya memuat hal yang pasti benar. Angka harga, lama pengerjaan,
+ * jenis bahan, dan garansi sengaja tidak ditulis karena belum diketahui;
+ * bila sudah ada, tambahkan ke `KeyFacts` dan bagian harga, lalu isi
+ * `updatedAt`. Alamat, peta, jam buka, email, dan nomor WhatsApp dibaca
+ * dari `lib/contact.ts`.
  */
 import type { Article } from "@/lib/articles"
 import {
   Checklist,
+  Comparison,
   Faq,
   FeatureList,
   FigureGrid,
   H2,
+  Highlight,
   KeyFacts,
   P,
   ShopLocation,
   Step,
   Steps,
 } from "@/components/artikel/article-blocks"
-import { CONTACT, formatAddress } from "@/lib/contact"
+import { CONTACT, emailHref, formatAddress } from "@/lib/contact"
 
 import hasilMenyala from "@/public/artikel/jasa-huruf-timbul-led-tangerang/huruf-timbul-led-menyala.webp"
 import pemasangan from "@/public/artikel/jasa-huruf-timbul-led-tangerang/pemasangan-huruf-timbul.webp"
@@ -34,164 +55,161 @@ import polaPosisi from "@/public/artikel/jasa-huruf-timbul-led-tangerang/pola-po
 
 /** Pesan WhatsApp untuk semua tombol chat di artikel ini. */
 const WHATSAPP_MESSAGE =
-  "Halo Mia Printing, saya mau tanya harga huruf timbul LED untuk perusahaan saya.\n\nUkuran dinding:\nLokasi pemasangan:"
+  "Halo Mia Printing, saya mau minta penawaran huruf timbul LED untuk perusahaan saya.\n\nNama perusahaan:\nUkuran dinding:\nLokasi pemasangan:"
 
 export const article: Article = {
   slug: "jasa-huruf-timbul-led-tangerang",
   title:
-    "Jasa Huruf Timbul LED di Tangerang: Dibuat dan Dipasang dengan Harga Terjangkau",
+    "Jasa Huruf Timbul LED Tangerang: Kami Buat, Kami Pasang, Logo Kantor Anda Menyala",
   seoTitle: "Jasa Huruf Timbul LED Tangerang, Harga Terjangkau",
   description:
-    "Buat dan pasang huruf timbul LED untuk logo perusahaan Anda di Mia Printing, Pasar Kemis, Tangerang. Harga terjangkau, tanya harga lewat WhatsApp.",
+    "Logo kantor menyala dengan huruf timbul LED. Mia Printing di Pasar Kemis, Tangerang membuat dan memasangnya untuk perusahaan Anda, harga terjangkau.",
   excerpt:
-    "Mia Printing di Pasar Kemis, Tangerang membuat huruf timbul LED untuk logo dan nama perusahaan Anda, lalu memasangnya langsung di lokasi. Satu tim mengerjakan semuanya, dengan harga yang tetap terjangkau.",
+    "Ingin logo perusahaan terpasang menyala di dinding kantor, tanpa repot mengurus banyak vendor? Mia Printing di Pasar Kemis, Tangerang membuat huruf timbul LED sesuai logo Anda, lalu tim kami memasangnya langsung di lokasi, dengan harga yang menyesuaikan anggaran.",
   category: "Layanan",
   line: "reklame",
   publishedAt: "2026-12-06",
-  readingMinutes: 5,
+  readingMinutes: 4,
   cover: {
     image: hasilMenyala,
     alt: "Huruf timbul LED hijau menyala berbentuk logo GIS dan tulisan PT. Global Inti Solusindo, hasil kerja Mia Printing",
     caption:
-      "Huruf timbul LED buatan Mia Printing di kantor PT Global Inti Solusindo.",
+      "Dari dinding polos menjadi logo yang menyala: huruf timbul LED buatan Mia Printing untuk kantor PT Global Inti Solusindo.",
   },
   ogImage: "/artikel/jasa-huruf-timbul-led-tangerang/og.jpg",
   // Senada dengan nyala hijau di foto utama.
   glow: "bg-green-500/20",
   cta: {
-    title: "Pasang huruf timbul LED di kantor Anda",
-    text: "Kirim file logo dan ukuran dinding lewat WhatsApp. Admin kami bantu menghitung penawaran yang pas dengan anggaran perusahaan Anda.",
+    title: "Siap membuat logo kantor Anda menyala?",
+    text: "Kirim file logo dan ukuran dinding lewat WhatsApp. Kami balas dengan saran ukuran dan penawaran harga yang sesuai anggaran perusahaan Anda.",
     whatsappMessage: WHATSAPP_MESSAGE,
+    button: "Minta penawaran",
+    note: "Bertanya dulu tidak mengikat.",
   },
   toc: [
-    { id: "huruf-timbul-led", title: "Huruf timbul LED untuk identitas perusahaan" },
-    { id: "pembuatan-sampai-pemasangan", title: "Dari pembuatan sampai pemasangan" },
-    { id: "harga-terjangkau", title: "Harga terjangkau, sesuai kebutuhan" },
-    { id: "contoh-hasil-kerja", title: "Contoh hasil kerja kami" },
-    { id: "lokasi-mia-printing", title: "Lokasi Mia Printing di Pasar Kemis, Tangerang" },
-    { id: "tanya-jawab", title: "Tanya jawab" },
+    { id: "kesan-pertama", title: "Kesan pertama dimulai dari dinding kantor" },
+    { id: "terima-beres", title: "Cukup kirim logo, sisanya kami urus" },
+    { id: "harga", title: "Berapa harga huruf timbul LED?" },
+    { id: "bukti-nyata", title: "Bukti nyata: kantor PT Global Inti Solusindo" },
+    { id: "lokasi", title: "Dekat dari kantor Anda: Pasar Kemis, Tangerang" },
+    { id: "tanya-jawab", title: "Pertanyaan yang sering ditanyakan" },
   ],
   Body,
 }
 
 function Body() {
+  const { whatsapp, email, address } = CONTACT
+
   return (
     <>
       <KeyFacts
-        title="Sekilas layanan"
+        title="Ringkasnya"
         items={[
           {
-            label: "Layanan",
-            value: "Pembuatan dan pemasangan huruf timbul LED",
-          },
-          {
-            label: "Cocok untuk",
-            value: "Logo dan nama perusahaan di kantor, lobi, dan fasad",
+            label: "Yang kami kerjakan",
+            value: "Membuat dan memasang huruf timbul LED sesuai logo Anda",
           },
           {
             label: "Pemasangan",
-            value: "Langsung di lokasi Anda oleh tim kami",
+            value: "Langsung di lokasi Anda, oleh tim kami sendiri",
           },
-          {
-            label: "Harga",
-            value: "Terjangkau, disesuaikan dengan ukuran dan kebutuhan",
-          },
+          { label: "Harga", value: "Terjangkau, menyesuaikan anggaran Anda" },
+          ...(email
+            ? [
+                {
+                  label: "Untuk perusahaan",
+                  value: "Penawaran resmi dan invoice tersedia",
+                },
+              ]
+            : []),
           {
             label: "Lokasi kami",
-            value: (
-              <a href="#lokasi-mia-printing">Pasar Kemis, Kabupaten Tangerang</a>
-            ),
+            value: <a href="#lokasi">Pasar Kemis, Kabupaten Tangerang</a>,
           },
-          {
-            label: "Tanya harga",
-            value: CONTACT.whatsapp
-              ? `WhatsApp ${CONTACT.whatsapp.display}`
-              : "Lewat WhatsApp",
-          },
+          ...(whatsapp
+            ? [{ label: "WhatsApp", value: whatsapp.display }]
+            : []),
         ]}
       />
 
-      <H2 id="huruf-timbul-led">Huruf timbul LED untuk identitas perusahaan</H2>
+      <H2 id="kesan-pertama">Kesan pertama dimulai dari dinding kantor Anda</H2>
       <P>
-        Huruf timbul adalah huruf atau logo tiga dimensi yang dipasang di
-        dinding maupun fasad gedung. Versi <strong>huruf timbul LED</strong>{" "}
-        dilengkapi lampu di dalam setiap hurufnya, sehingga logo dan nama
-        perusahaan bisa menyala dan tetap terlihat jelas, di dalam ruangan
-        maupun saat hari mulai gelap.
+        Tamu, calon klien, dan calon karyawan sudah menilai perusahaan Anda
+        sejak pertama kali melangkah masuk. Dinding polos terasa biasa saja.
+        Logo yang terpasang rapi dan menyala langsung menyampaikan pesan:
+        perusahaan ini serius.
       </P>
       <P>
-        Bagi perusahaan, huruf timbul LED lebih dari sekadar papan nama. Inilah
-        hal pertama yang dilihat tamu, calon klien, dan karyawan saat masuk ke
-        kantor Anda.
+        Itulah fungsi <strong>huruf timbul LED</strong>: huruf dan logo tiga
+        dimensi dengan lampu di dalam setiap hurufnya. Hasilnya bukan sekadar
+        papan nama, melainkan identitas perusahaan yang terlihat jelas, menyala,
+        dan mudah diingat.
       </P>
       <FeatureList
         items={[
           {
-            title: "Terlihat profesional",
-            text: "Logo tiga dimensi memberi kesan perusahaan yang mapan dan terawat sejak pandangan pertama.",
+            title: "Kantor terlihat lebih mapan",
+            text: "Logo tiga dimensi memberi kesan perusahaan yang serius dan terawat, bahkan sebelum percakapan dimulai.",
           },
           {
-            title: "Menjadi titik fokus",
-            text: "Cahaya LED membuat logo menonjol di ruangan dan lebih mudah diingat oleh tamu.",
+            title: "Menyala, jadi tidak terlewat",
+            text: "Lampu LED di dalam setiap huruf membuat logo menjadi titik paling terang di ruangan.",
           },
           {
-            title: "Latar foto yang menarik",
-            text: "Dinding berlogo menyala cocok untuk foto bersama, acara kantor, dan konten media sosial perusahaan.",
+            title: "Spot foto perusahaan",
+            text: "Latar yang pas untuk foto bersama, kunjungan klien, acara kantor, dan konten media sosial.",
           },
           {
-            title: "Mengikuti bentuk logo asli",
-            text: "Huruf dibuat mengikuti desain logo Anda, termasuk lengkungan dan detailnya, bukan hanya huruf standar.",
+            title: "Persis seperti logo Anda",
+            text: "Lengkungan, huruf yang bersilangan, sampai warna nyalanya dibuat mengikuti desain asli, bukan huruf standar.",
           },
         ]}
       />
 
-      <H2 id="pembuatan-sampai-pemasangan">
-        Dari pembuatan sampai pemasangan, semua ditangani tim kami
-      </H2>
+      <H2 id="terima-beres">Cukup kirim logo, sisanya kami yang urus</H2>
       <P>
-        Anda tidak perlu mencari vendor terpisah untuk membuat dan memasang
-        huruf timbul. Mia Printing menangani seluruh prosesnya, dari file logo
-        sampai logo perusahaan Anda menyala di dinding.
+        Memasang huruf timbul sering terbayang repot: mencari pembuat huruf,
+        mencari pemasang, lalu memastikan hasilnya rapi. Di Mia Printing,
+        semua itu dikerjakan oleh satu tim.
       </P>
       <Steps>
-        <Step number={1} title="Konsultasi dan penawaran harga">
+        <Step number={1} title="Kirim logo dan ukuran dinding">
           <p>
-            Kirim file logo, ukuran dinding, dan alamat pemasangan lewat
-            WhatsApp, atau datang langsung ke toko kami di Pasar Kemis. Admin
-            kami membantu menentukan ukuran huruf dan pilihan lampu, lalu
-            memberikan penawaran harga.
+            Lewat WhatsApp, atau datang langsung ke toko kami di Pasar Kemis.
+            Admin kami membantu menentukan ukuran huruf dan pilihan lampu, lalu
+            mengirimkan penawaran harga.
           </p>
         </Step>
-        <Step number={2} title="Pembuatan huruf sesuai logo">
+        <Step number={2} title="Huruf dibuat sesuai logo">
           <p>
-            Setiap huruf dibuat mengikuti bentuk logo dan nama perusahaan Anda,
-            lalu dilengkapi lampu LED di bagian dalamnya.
+            Setiap huruf dibentuk mengikuti logo dan nama perusahaan Anda, lalu
+            diberi lampu LED di bagian dalamnya.
           </p>
         </Step>
-        <Step number={3} title="Pemasangan langsung di lokasi Anda">
+        <Step number={3} title="Dipasang rapi di lokasi Anda">
           <p>
-            Tim kami datang ke kantor Anda. Posisi setiap huruf ditandai lebih
-            dulu dengan kertas pola agar barisnya lurus dan jaraknya rata.
-            Kabel dari setiap huruf kemudian dirapikan sehingga tidak terlihat
-            dari depan.
+            Tim kami datang ke kantor Anda. Posisi setiap huruf ditandai dulu
+            dengan kertas pola, agar barisnya lurus dan jaraknya rata. Kabelnya
+            dirapikan sampai tidak terlihat dari depan.
           </p>
         </Step>
-        <Step number={4} title="Uji nyala, siap dipakai" last>
+        <Step number={4} title="Diuji nyala, siap menyambut tamu" last>
           <p>
-            Setelah semua huruf terpasang, seluruh lampu diuji nyala. Logo
-            perusahaan Anda siap menyambut tamu.
+            Sebelum pekerjaan selesai, semua huruf dinyalakan untuk memastikan
+            lampunya menyala. Logo perusahaan Anda pun siap menyambut tamu.
           </p>
         </Step>
       </Steps>
+      <Highlight>
+        Satu tim, satu penawaran: dari file logo sampai logo Anda menyala di
+        dinding.
+      </Highlight>
 
-      <H2 id="harga-terjangkau">Harga terjangkau, sesuai kebutuhan</H2>
+      <H2 id="harga">Berapa harga huruf timbul LED?</H2>
       <P>
-        Huruf timbul LED sering dianggap mahal. Di Mia Printing, harganya kami
-        sesuaikan dengan kebutuhan dan anggaran perusahaan Anda. Karena
-        pembuatan dan pemasangan dikerjakan oleh satu tim, Anda juga tidak
-        perlu membayar vendor pemasangan terpisah.
+        Jawaban jujurnya: tergantung logo dan kebutuhan Anda. Ada empat hal
+        yang paling menentukan harga:
       </P>
-      <P>Harga akhir terutama ditentukan oleh:</P>
       <Checklist
         items={[
           <>
@@ -211,95 +229,136 @@ function Body() {
           </>,
         ]}
       />
-      <P>
-        Sampaikan anggaran Anda sejak awal. Admin kami akan membantu
-        menyesuaikan ukuran dan pilihan bahan agar hasilnya tetap maksimal
-        dengan biaya yang terjangkau. Supaya penawaran bisa dihitung lebih
-        cepat, siapkan juga:
-      </P>
+      <P>Ingin biayanya tetap ramah anggaran? Tiga hal ini membantu:</P>
       <Checklist
         items={[
           <>
-            <strong>File logo</strong>, sebaiknya format vektor (AI, CDR, atau
-            PDF). Bila hanya ada JPG atau PNG, kirim yang resolusinya paling
-            tinggi.
+            <strong>Pilih ukuran yang proporsional.</strong> Huruf yang terlalu
+            besar untuk dindingnya tidak selalu terlihat lebih bagus, tetapi
+            biayanya jelas lebih besar. Kirim foto dinding, kami bantu hitung
+            ukuran yang pas.
           </>,
           <>
-            <strong>Ukuran dan foto dinding</strong> tempat huruf akan
-            dipasang.
+            <strong>Mulai dari yang paling penting.</strong> Logo saja sudah
+            kuat sebagai identitas. Nama lengkap perusahaan bisa ditambahkan
+            bila anggaran memungkinkan.
           </>,
           <>
-            <strong>Letak sumber listrik terdekat</strong>, karena huruf
-            timbul LED membutuhkan aliran listrik.
-          </>,
-          <>
-            <strong>Alamat pemasangan</strong> dan perkiraan tanggal yang Anda
-            butuhkan.
+            <strong>Sebutkan anggaran sejak awal.</strong> Admin kami bisa
+            langsung menyarankan ukuran dan pilihan bahan yang paling sesuai.
           </>,
         ]}
       />
-
-      <H2 id="contoh-hasil-kerja">
-        Contoh hasil kerja: kantor PT Global Inti Solusindo
-      </H2>
       <P>
-        Salah satu proyek huruf timbul LED kami adalah logo <strong>GIS</strong>{" "}
-        dan nama <strong>PT. Global Inti Solusindo</strong> di dinding kantor
-        mereka. Logonya penuh lengkungan dengan huruf yang saling bersilangan,
-        dan tetap dibuat mengikuti desain aslinya.
+        Huruf timbul satuan memang banyak dijual secara online. Bedanya ada
+        pada urusan setelah hurufnya sampai:
+      </P>
+      <Comparison
+        before={{
+          title: "Beli huruf saja",
+          items: [
+            "Cari dan bayar pemasang sendiri",
+            "Pastikan sendiri posisi dan kerapian kabel",
+            "Huruf dan pemasangan dari pihak berbeda",
+          ],
+        }}
+        after={{
+          title: "Bersama Mia Printing",
+          items: [
+            "Dipasang oleh tim kami di lokasi Anda",
+            "Posisi ditandai dengan pola, kabel dirapikan",
+            "Pembuatan dan pemasangan dalam satu penawaran",
+          ],
+        }}
+      />
+      {email && (
+        <P>
+          Untuk keperluan administrasi perusahaan, penawaran resmi dan invoice
+          bisa dikirim lewat email <a href={emailHref(email)}>{email}</a>.
+        </P>
+      )}
+
+      <H2 id="bukti-nyata">Bukti nyata: kantor PT Global Inti Solusindo</H2>
+      <P>
+        Tantangannya: logo <strong>GIS</strong> yang penuh lengkungan dengan
+        huruf yang saling bersilangan, ditambah satu baris panjang nama
+        perusahaan, <strong>PT. Global Inti Solusindo</strong>, di dinding
+        putih kantor mereka. Kami membuat setiap hurufnya mengikuti desain
+        asli, lalu memasangnya langsung di lokasi.
       </P>
       <FigureGrid
         items={[
           {
             image: polaPosisi,
             alt: "Pemasang Mia Printing menempelkan huruf timbul mengikuti kertas pola biru di dinding kantor",
-            caption: "Posisi setiap huruf ditandai dengan kertas pola biru.",
+            caption:
+              "Langkah pertama: posisi setiap huruf ditandai dengan kertas pola biru.",
           },
           {
             image: pemasangan,
             alt: "Dua pemasang Mia Printing merapikan kabel huruf timbul PT. Global Inti Solusindo di dinding kantor",
-            caption: "Semua huruf terpasang, lalu kabelnya dirapikan satu per satu.",
+            caption:
+              "Semua huruf terpasang, lalu kabelnya dirapikan satu per satu.",
           },
         ]}
       />
       <P>
-        Hasil akhirnya seperti di foto paling atas: logo dan nama perusahaan
-        menyala hijau terang, tanpa kabel yang terlihat dari depan.
+        Hasilnya ada di foto paling atas: logo dan nama perusahaan menyala
+        hijau terang, lurus, rata, dan tanpa kabel yang terlihat dari depan.
       </P>
 
-      <H2 id="lokasi-mia-printing">
-        Lokasi Mia Printing di Pasar Kemis, Tangerang
+      <H2 id="lokasi">
+        Dekat dari kantor Anda: Mia Printing di Pasar Kemis, Tangerang
       </H2>
       <P>
         Mia Printing berlokasi di{" "}
-        <strong>Pasar Kemis, Kabupaten Tangerang, Banten</strong>. Datang
-        langsung ke toko kami untuk berkonsultasi dan melihat contoh bahan,
-        atau cukup hubungi kami lewat WhatsApp. Untuk perusahaan di Tangerang
-        dan sekitarnya, tim kami siap datang dan memasang huruf timbul langsung
-        di lokasi Anda.
+        <strong>Pasar Kemis, Kabupaten Tangerang, Banten</strong>. Bagi
+        perusahaan di Tangerang dan sekitarnya, artinya:
       </P>
+      <Checklist
+        items={[
+          <>
+            <strong>Bisa mampir langsung</strong> untuk konsultasi dan melihat
+            contoh bahan.
+          </>,
+          <>
+            <strong>Tim kami datang ke lokasi Anda</strong> untuk memasang
+            huruf timbulnya.
+          </>,
+          <>
+            <strong>Tidak sempat datang?</strong> Semuanya bisa diurus lewat
+            WhatsApp, dari kirim logo sampai mengatur jadwal pemasangan.
+          </>,
+        ]}
+      />
       <ShopLocation
         whatsappMessage={WHATSAPP_MESSAGE}
         remoteText="Kirim file logo dan ukuran dinding lewat WhatsApp. Tim kami yang datang ke lokasi Anda untuk memasang."
       />
 
-      <H2 id="tanya-jawab">Tanya jawab seputar huruf timbul LED</H2>
+      <H2 id="tanya-jawab">Pertanyaan yang sering ditanyakan</H2>
       <Faq
         items={[
           {
             question: "Berapa harga huruf timbul LED di Mia Printing?",
             answer:
-              "Harganya bergantung pada ukuran dan jumlah huruf, bahan, jenis lampu, serta lokasi pemasangan. Kami mengusahakan harga yang terjangkau dan menyesuaikannya dengan anggaran Anda. Kirim file logo dan ukuran dinding lewat WhatsApp untuk mendapatkan penawaran.",
+              "Tergantung ukuran dan jumlah huruf, bahan, jenis lampu, serta lokasi pemasangan. Kirim file logo dan ukuran dinding lewat WhatsApp, kami hitungkan penawaran yang sesuai anggaran Anda.",
           },
           {
-            question: "Apakah bisa sekaligus dipasang?",
+            question: "Bisa sekalian dipasang?",
             answer:
-              "Bisa. Pembuatan dan pemasangan ditangani tim kami sendiri. Sebutkan alamat pemasangan saat meminta penawaran agar biayanya dihitung sekaligus.",
+              "Bisa. Pembuatan dan pemasangan ditangani tim kami sendiri. Sebutkan alamat pemasangan saat meminta penawaran, agar biayanya dihitung sekaligus.",
+          },
+          {
+            question: "Bisa minta penawaran resmi dan invoice?",
+            answer: email
+              ? `Bisa. Sampaikan kebutuhan Anda lewat WhatsApp, atau kirim permintaan ke email ${email}.`
+              : "Bisa. Sampaikan kebutuhan Anda lewat WhatsApp.",
           },
           {
             question: "Di mana lokasi Mia Printing?",
-            answer: CONTACT.address
-              ? `Toko kami berada di ${formatAddress(CONTACT.address)}. Petunjuk arahnya ada di peta pada bagian Lokasi di atas.`
+            answer: address
+              ? `Toko kami berada di ${formatAddress(address)}. Petunjuk arahnya ada di peta pada bagian Lokasi di atas.`
               : "Toko kami berada di Pasar Kemis, Kabupaten Tangerang.",
           },
           {
@@ -315,10 +374,10 @@ function Body() {
           {
             question: "Logo saya bentuknya rumit. Bisa dibuat huruf timbul?",
             answer:
-              "Bisa. Seperti logo GIS di contoh proyek kami, huruf timbul dibuat mengikuti desain aslinya, termasuk lengkungan dan detailnya. Kirim file logo Anda agar kami bisa memeriksanya.",
+              "Bisa. Seperti logo GIS di proyek kami, huruf timbul dibuat mengikuti desain aslinya, termasuk lengkungan dan detailnya. Kirim file logo Anda agar kami bisa memeriksanya.",
           },
           {
-            question: "Apakah huruf timbul bisa dipasang di luar ruangan?",
+            question: "Bisa dipasang di luar ruangan?",
             answer:
               "Bisa. Huruf timbul juga lazim dipasang di fasad gedung dan depan toko. Untuk luar ruangan, bahan dan lampunya perlu dipilih yang tahan cuaca, jadi sebutkan lokasi pemasangannya saat bertanya.",
           },

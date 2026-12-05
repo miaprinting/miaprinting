@@ -62,9 +62,18 @@ export type Article = {
   glow?: string
   /**
    * Kotak ajakan di akhir artikel: judul, satu-dua kalimat, dan pesan
-   * WhatsApp yang otomatis terisi saat tombolnya ditekan.
+   * WhatsApp yang otomatis terisi saat tombolnya ditekan. `button` (teks
+   * tombol, bawaan "Chat WhatsApp") juga dipakai kartu WhatsApp di samping
+   * daftar isi; `note` adalah kalimat kecil penenang di bawah tombol, mis.
+   * "Bertanya dulu tidak mengikat."
    */
-  cta: { title: string; text: string; whatsappMessage: string }
+  cta: {
+    title: string
+    text: string
+    whatsappMessage: string
+    button?: string
+    note?: string
+  }
   /** Daftar isi: harus sama dengan `id` & judul setiap `<H2>` di isi artikel. */
   toc: TocItem[]
   /** Isi artikel. */

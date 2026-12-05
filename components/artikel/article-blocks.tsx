@@ -8,7 +8,7 @@
  */
 import type { ReactNode } from "react"
 import Image, { type StaticImageData } from "next/image"
-import { CircleCheck, ChevronDown, Clock } from "lucide-react"
+import { CircleCheck, CircleMinus, ChevronDown, Clock } from "lucide-react"
 
 import { MapCard } from "@/components/kontak/map-card"
 import { OpenStatus } from "@/components/kontak/open-status"
@@ -337,6 +337,70 @@ export function ShopLocation({
             {remoteText}
           </span>
         </a>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Kalimat sorotan: satu pesan kunci yang ditampilkan besar dengan garis
+ * aksen warna tinta cetak (cyan → magenta → kuning) di kirinya. Pakai
+ * secukupnya, satu atau dua kali per artikel, agar tetap menonjol.
+ */
+export function Highlight({ children }: { children: ReactNode }) {
+  return (
+    <p className="relative mt-10 pl-6 font-heading text-xl leading-snug font-bold text-balance text-foreground before:absolute before:inset-y-1 before:left-0 before:w-1 before:rounded-full before:bg-linear-to-b before:from-cyan-400 before:via-fuchsia-400 before:to-yellow-400 sm:text-2xl sm:leading-snug">
+      {children}
+    </p>
+  )
+}
+
+/**
+ * Perbandingan dua pilihan dalam dua kartu berdampingan (mulai `sm`):
+ * kartu kiri redup dengan ikon minus, kartu kanan (pilihan yang disarankan)
+ * menonjol dengan ikon centang. Butir kedua kartu dibaca berpasangan
+ * menurut urutannya, jadi buat jumlahnya sama.
+ */
+export function Comparison({
+  before,
+  after,
+}: {
+  before: { title: string; items: string[] }
+  after: { title: string; items: string[] }
+}) {
+  return (
+    <div className="mt-8 grid gap-4 sm:grid-cols-2">
+      <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+        <h3 className="font-heading text-lg font-bold text-muted-foreground">
+          {before.title}
+        </h3>
+        <ul className="mt-4 flex list-none flex-col gap-3 text-[0.9375rem] leading-6">
+          {before.items.map((item) => (
+            <li key={item} className="flex gap-3 text-muted-foreground">
+              <CircleMinus
+                aria-hidden
+                className="mt-0.5 size-5 shrink-0 text-white/30"
+              />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="rounded-3xl border border-[#25D366]/30 bg-[#25D366]/[0.07] p-6 shadow-lg shadow-[#25D366]/5">
+        <h3 className="font-heading text-lg font-bold text-foreground">
+          {after.title}
+        </h3>
+        <ul className="mt-4 flex list-none flex-col gap-3 text-[0.9375rem] leading-6">
+          {after.items.map((item) => (
+            <li key={item} className="flex gap-3 text-foreground">
+              <CircleCheck
+                aria-hidden
+                className="mt-0.5 size-5 shrink-0 text-[#25D366]"
+              />
+              {item}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   )
