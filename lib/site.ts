@@ -18,13 +18,24 @@ import { CONTACT } from "@/lib/contact"
  * alamat produksi, termasuk saat build untuk preview: mesin pencari harus
  * diarahkan ke situs utama, bukan ke alamat preview.
  *
- * TODO: pastikan sama dengan domain produksi yang terhubung di Vercel
- * (versi dengan atau tanpa `www`, pilih satu dan alihkan yang lain ke sana).
+ * Harus sama persis dengan domain utama di pengaturan domain Vercel. Saat
+ * ini domain utamanya versi `www`; `miaprinting.com` (tanpa `www`)
+ * dialihkan permanen ke sana. Bila pengaturan itu dibalik, ubah juga nilai
+ * ini: canonical dan sitemap yang menunjuk ke alamat yang dialihkan
+ * membingungkan Google.
  */
-export const SITE_URL = "https://miaprinting.com"
+export const SITE_URL = "https://www.miaprinting.com"
 
 /** Nama situs, sama dengan nama usaha di Google Business Profile. */
 export const SITE_NAME = CONTACT.name
+
+/**
+ * Logo lengkap Mia Printing (600px, latar putih) di `public/`, untuk data
+ * terstruktur. Ikon tab browser & hasil Google ada di `app/favicon.ico`,
+ * `app/icon.png`, dan `app/apple-icon.png` (hanya monogram "MP" agar tetap
+ * terbaca di ukuran kecil).
+ */
+export const LOGO_PATH = "/logo.png"
 
 /**
  * Judul default situs (dipakai di beranda). Memuat jenis usaha dan lokasi,
@@ -32,9 +43,13 @@ export const SITE_NAME = CONTACT.name
  */
 export const SITE_TITLE = `${SITE_NAME} – Percetakan Digital, Offset & Sablon di Tangerang`
 
-/** Deskripsi default situs (dipakai di beranda dan data terstruktur). */
+/**
+ * Deskripsi default situs (dipakai di beranda dan data terstruktur).
+ * Maksimal ±155 karakter agar tidak terpotong di hasil pencarian Google;
+ * aturan yang sama berlaku untuk deskripsi setiap halaman.
+ */
 export const SITE_DESCRIPTION =
-  "Percetakan di Pasar Kemis, Tangerang: digital printing, offset, sablon, hingga reklame untuk perusahaan maupun personal dengan harga bersaing. Pesan lewat WhatsApp."
+  "Percetakan di Pasar Kemis, Tangerang: digital printing, offset, sablon, dan reklame untuk perusahaan maupun personal, harga bersaing. Pesan lewat WhatsApp."
 
 /**
  * Halaman yang sengaja tidak diindeks (belum ada isinya). Halaman di sini

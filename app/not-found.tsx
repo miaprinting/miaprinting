@@ -11,11 +11,20 @@
  * mengikuti mode terang/gelap sistem operasi: di mode terang latarnya putih,
  * sehingga teks putih Navbar kaca tidak terlihat.
  */
+import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+
+/**
+ * Judul tab sendiri, agar tidak sama dengan judul beranda (diwarisi dari
+ * root layout). Menjadi "Halaman Tidak Ditemukan | Mia Printing".
+ */
+export const metadata: Metadata = {
+  title: "Halaman Tidak Ditemukan",
+}
 
 export default function NotFound() {
   return (

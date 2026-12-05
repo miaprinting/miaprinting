@@ -34,7 +34,7 @@ Lalu buka <http://localhost:3000>.
 | `content/`    | Isi artikel, satu file per artikel di `content/artikel/`                                  |
 | `lib/`        | Data dan fungsi bantu yang dipakai bersama                                                |
 | `hooks/`      | React hooks                                                                               |
-| `public/`     | Gambar statis: foto Hero, foto produk di `public/produk/`, dan foto artikel di `public/artikel/` |
+| `public/`     | Gambar statis: foto Hero, foto produk di `public/produk/`, foto artikel di `public/artikel/`, dan `logo.png` (logo untuk data terstruktur) |
 
 ## Mengubah isi situs
 

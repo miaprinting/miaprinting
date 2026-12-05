@@ -51,7 +51,7 @@ import { cn } from "@/lib/utils"
 export const metadata = pageMetadata({
   title: "Kontak & Lokasi di Pasar Kemis, Tangerang",
   description:
-    "Hubungi Mia Printing lewat WhatsApp, telepon, atau email, atau datang langsung ke toko di Pasar Kemis, Tangerang. Minta harga, konsultasi desain, dan cek pesanan.",
+    "Hubungi Mia Printing lewat WhatsApp, telepon, atau email, atau datang ke toko di Pasar Kemis, Tangerang. Minta harga, konsultasi desain, dan cek pesanan.",
   path: "/kontak",
 })
 

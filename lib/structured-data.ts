@@ -5,8 +5,9 @@
  * sehingga ada di SEMUA halaman. Isinya dua entitas:
  *   - `WebSite`: membantu Google menampilkan nama situs "Mia Printing" di
  *     hasil pencarian.
- *   - `LocalBusiness`: nama, alamat, telepon, koordinat, dan jam buka toko,
- *     untuk SEO lokal (Google Maps, "percetakan terdekat").
+ *   - `LocalBusiness`: nama, logo, alamat, telepon, koordinat, jam buka
+ *     toko, dan daftar lini layanan, untuk SEO lokal (Google Maps,
+ *     "percetakan terdekat").
  *
  * Semua data dibaca dari `lib/contact.ts` dan `lib/site.ts`. Hasilnya bisa
  * dicek di https://search.google.com/test/rich-results.
@@ -14,7 +15,14 @@
 import { articlePath, toDateTime, type Article } from "@/lib/articles"
 import { CONTACT, instagramHref } from "@/lib/contact"
 import { groupOpeningHours, SCHEMA_ORG_DAYS } from "@/lib/opening-hours"
-import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
+import { SERVICE_LINES } from "@/lib/service-lines"
+import {
+  LOGO_PATH,
+  OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site"
 
 /** Id unik entitas, agar entitas lain bisa merujuknya. */
 const WEBSITE_ID = `${SITE_URL}/#website`
@@ -52,6 +60,8 @@ function getLocalBusiness() {
     name: SITE_NAME,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
+    // Logo lengkap berlatar putih; Google memakainya sebagai logo usaha.
+    logo: `${SITE_URL}${LOGO_PATH}`,
     image: `${SITE_URL}${OG_IMAGE.url}`,
     address: {
       "@type": "PostalAddress",
@@ -66,6 +76,21 @@ function getLocalBusiness() {
     ...(email ? { email } : {}),
     ...(maps.url ? { hasMap: maps.url } : {}),
     ...(maps.geo ? { geo: { "@type": "GeoCoordinates", ...maps.geo } } : {}),
+    // Empat lini layanan, masing-masing menunjuk ke bagiannya di halaman
+    // Produk. Membantu mesin pencari memahami apa saja yang dikerjakan.
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `Layanan ${SITE_NAME}`,
+      itemListElement: SERVICE_LINES.map((line) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: line.name,
+          description: line.description,
+          url: `${SITE_URL}/produk#${line.id}`,
+        },
+      })),
+    },
     // Akun media sosial resmi: membantu Google mengaitkan situs dengannya.
     ...(instagram ? { sameAs: [instagramHref(instagram)] } : {}),
     ...(openingHours
