@@ -16,10 +16,12 @@ import type { ServiceLineId } from "@/lib/service-lines"
 import { cn } from "@/lib/utils"
 
 // Satu file gambar per produk. Sebagian besar masih placeholder (bertuliskan
-// "CONTOH · rasio"); `neon-box.webp` sudah foto asli. Untuk mengganti
-// placeholder dengan foto asli, cukup timpa file dengan nama yang sama
-// (lebar 1200px). Rasio di placeholder adalah saran rasio foto pengganti
-// agar susunan masonry tetap seimbang.
+// "CONTOH · rasio"); `kaos.webp`, `stiker.webp`, `neon-box.webp`, dan
+// `huruf-timbul.webp` sudah foto asli. Untuk mengganti placeholder dengan
+// foto asli, cukup timpa file dengan nama yang sama (lebar 1200px). Rasio di
+// placeholder adalah saran rasio foto pengganti agar susunan masonry tetap
+// seimbang; foto yang rasionya berbeda bisa diimbangi dengan mengubah urutan
+// produk di bawah.
 import baliho from "@/public/produk/baliho.webp"
 import billboard from "@/public/produk/billboard.webp"
 import brosur from "@/public/produk/brosur.webp"
@@ -58,10 +60,12 @@ type Product = {
 /**
  * Daftar produk, dikelompokkan per lini. Di dalam satu lini, urutannya
  * mengikuti aliran kolom masonry (atas ke bawah, lalu pindah kolom) dan
- * rasio gambarnya diatur agar tinggi kedua kolom kurang lebih seimbang.
+ * diatur agar tinggi kedua kolom sedekat mungkin. Rasio foto asli tidak
+ * dipotong, jadi selisih tinggi kecil di ujung kolom masih wajar.
  */
 const PRODUCTS: Product[] = [
-  // Digital printing. Kolom kiri: 4:3 + 4:5 + 2:3; kanan: 2:3 + 1:1 + 1:1.
+  // Digital printing. Kolom kiri: 4:3 + 4:5 + 2:3; kanan: 2:3 + foto Stiker
+  // (±4:3) + 1:1.
   {
     image: spanduk,
     line: "digital-printing",
@@ -147,7 +151,7 @@ const PRODUCTS: Product[] = [
     title: "Company Profile",
     description: "Company profile untuk memperkenalkan perusahaan Anda.",
   },
-  // Sablon. Kolom kiri: 4:5 + 1:1; kanan: 4:3 + 2:3.
+  // Sablon. Kolom kiri: foto Kaos (±1:1) + 1:1; kanan: 4:3 + 2:3.
   {
     image: kaos,
     line: "sablon",
@@ -172,12 +176,20 @@ const PRODUCTS: Product[] = [
     title: "Merchandise",
     description: "Souvenir berlogo untuk acara dan hadiah klien.",
   },
-  // Reklame. Kolom kiri: foto Neon Box (±11:8) + 4:5; kanan: 4:5 + 4:3.
+  // Reklame. Kolom kiri: foto Neon Box (±11:8) + 4:3; kanan: foto Huruf
+  // Timbul (16:9) + 4:5. Billboard sengaja di atas Huruf Timbul: kedua foto
+  // landscape dipisah ke kolom berbeda agar tinggi kolom seimbang.
   {
     image: neonBox,
     line: "reklame",
     title: "Neon Box",
     description: "Papan nama menyala yang tetap terlihat di malam hari.",
+  },
+  {
+    image: billboard,
+    line: "reklame",
+    title: "Billboard",
+    description: "Reklame luar ruang berukuran besar di pinggir jalan.",
   },
   {
     image: hurufTimbul,
@@ -190,12 +202,6 @@ const PRODUCTS: Product[] = [
     line: "reklame",
     title: "Papan Nama",
     description: "Papan nama usaha untuk depan toko dan kantor.",
-  },
-  {
-    image: billboard,
-    line: "reklame",
-    title: "Billboard",
-    description: "Reklame luar ruang berukuran besar di pinggir jalan.",
   },
 ]
 
