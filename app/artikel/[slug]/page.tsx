@@ -23,7 +23,7 @@ import {
   Navigation,
 } from "lucide-react"
 
-import { ArticleCard } from "@/components/artikel/article-card"
+import { ArticleGrid } from "@/components/artikel/article-card"
 import { JsonLd } from "@/components/json-ld"
 import {
   glassButtonClass,
@@ -256,11 +256,7 @@ export default async function ArtikelDetailPage(
             >
               Artikel lainnya
             </h2>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {others.map((item) => (
-                <ArticleCard key={item.slug} article={item} headingLevel="h3" />
-              ))}
-            </div>
+            <ArticleGrid articles={others} headingLevel="h3" className="mt-8" />
           </section>
         )}
       </article>

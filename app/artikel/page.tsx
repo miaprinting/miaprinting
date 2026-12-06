@@ -4,7 +4,7 @@
  * Artikel terbaru tampil sebagai kartu besar, sisanya dalam grid. Daftar
  * artikel diambil dari `ARTICLES` di `lib/articles.ts`.
  */
-import { ArticleCard } from "@/components/artikel/article-card"
+import { ArticleCard, ArticleGrid } from "@/components/artikel/article-card"
 import { ARTICLES } from "@/lib/articles"
 import { pageMetadata } from "@/lib/site"
 
@@ -51,11 +51,7 @@ export default function ArtikelPage() {
         {latest && <ArticleCard article={latest} featured className="mt-14" />}
 
         {others.length > 0 && (
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((article) => (
-              <ArticleCard key={article.slug} article={article} />
-            ))}
-          </div>
+          <ArticleGrid articles={others} className="mt-6" />
         )}
       </div>
     </main>

@@ -1,6 +1,6 @@
 /**
- * Kartu ringkas satu artikel: foto, label, judul, ringkasan, dan tanggal.
- * Seluruh kartu adalah link ke halaman artikelnya.
+ * Kartu ringkas satu artikel (foto, label, judul, ringkasan, dan tanggal)
+ * beserta grid-nya. Seluruh kartu adalah link ke halaman artikelnya.
  *
  * Dipakai di daftar `/artikel` dan bagian "Artikel lainnya" di halaman
  * artikel.
@@ -19,8 +19,8 @@ import { cn } from "@/lib/utils"
 /**
  * Komponen kartu artikel.
  *
- * @param featured - Tampilan besar untuk artikel terbaru: mulai `lg`, foto
- *   di kiri dan teks di kanan.
+ * @param featured - Tampilan besar, mis. untuk artikel terbaru: mulai `lg`,
+ *   foto di kiri dan teks di kanan.
  * @param headingLevel - Tingkat heading judul kartu, disesuaikan dengan
  *   struktur halaman yang memakainya.
  */
@@ -99,5 +99,42 @@ export function ArticleCard({
         </span>
       </div>
     </Link>
+  )
+}
+
+/**
+ * Grid kartu artikel, sampai tiga kolom mulai `lg`. Bila artikelnya hanya
+ * satu, kartunya tampil besar (`featured`) agar barisnya tidak hampir kosong.
+ *
+ * @param headingLevel - Diteruskan ke setiap kartu.
+ */
+export function ArticleGrid({
+  articles,
+  headingLevel,
+  className,
+}: {
+  articles: Article[]
+  headingLevel?: "h2" | "h3"
+  className?: string
+}) {
+  const single = articles.length === 1
+
+  return (
+    <div
+      className={cn(
+        "grid gap-6",
+        !single && "sm:grid-cols-2 lg:grid-cols-3",
+        className
+      )}
+    >
+      {articles.map((article) => (
+        <ArticleCard
+          key={article.slug}
+          article={article}
+          featured={single}
+          headingLevel={headingLevel}
+        />
+      ))}
+    </div>
   )
 }

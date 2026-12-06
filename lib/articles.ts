@@ -18,6 +18,7 @@ import type { StaticImageData } from "next/image"
 
 import type { ServiceLineId } from "@/lib/service-lines"
 import { article as jasaHurufTimbul } from "@/content/artikel/jasa-huruf-timbul-led-tangerang"
+import { article as jasaPapanNamaToko } from "@/content/artikel/jasa-papan-nama-toko-tangerang"
 
 /** Satu entri daftar isi artikel: `id` heading `<h2>` dan judulnya. */
 export type TocItem = { id: string; title: string }
@@ -80,9 +81,12 @@ export type Article = {
   Body: ComponentType
 }
 
-/** Semua artikel, terbaru lebih dulu. */
-export const ARTICLES: Article[] = [jasaHurufTimbul].sort((a, b) =>
-  b.publishedAt.localeCompare(a.publishedAt)
+/**
+ * Semua artikel, terbaru lebih dulu. Artikel yang tanggal terbitnya sama
+ * mengikuti urutan di sini, jadi taruh artikel baru paling depan.
+ */
+export const ARTICLES: Article[] = [jasaPapanNamaToko, jasaHurufTimbul].sort(
+  (a, b) => b.publishedAt.localeCompare(a.publishedAt)
 )
 
 /** Artikel dengan `slug` tertentu, atau `undefined` bila tidak ada. */

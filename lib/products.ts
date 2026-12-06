@@ -9,12 +9,12 @@ import type { StaticImageData } from "next/image"
 
 import type { ServiceLineId } from "@/lib/service-lines"
 // Satu file gambar per produk. Sebagian besar masih placeholder (bertuliskan
-// "CONTOH · rasio"); `kaos.webp`, `stiker.webp`, `neon-box.webp`, dan
-// `huruf-timbul.webp` sudah foto asli. Untuk mengganti placeholder dengan
-// foto asli, cukup timpa file dengan nama yang sama (lebar 1200px). Rasio di
-// placeholder adalah saran rasio foto pengganti agar susunan masonry di
-// halaman Produk tetap seimbang; foto yang rasionya berbeda bisa diimbangi
-// dengan mengubah urutan produk di bawah.
+// "CONTOH · rasio"); yang sudah foto asli: `kaos.webp`, `stiker.webp`, dan
+// semua produk Reklame kecuali `billboard.webp`. Untuk mengganti placeholder
+// dengan foto asli, cukup timpa file dengan nama yang sama (lebar 1200px).
+// Rasio di placeholder adalah saran rasio foto pengganti agar susunan masonry
+// di halaman Produk tetap seimbang; foto yang rasionya berbeda bisa
+// diimbangi dengan mengubah urutan produk di bawah.
 import baliho from "@/public/produk/baliho.webp"
 import billboard from "@/public/produk/billboard.webp"
 import brosur from "@/public/produk/brosur.webp"
@@ -22,6 +22,7 @@ import buku from "@/public/produk/buku.webp"
 import companyProfile from "@/public/produk/company-profile.webp"
 import flyer from "@/public/produk/flyer.webp"
 import hurufTimbul from "@/public/produk/huruf-timbul.webp"
+import hurufTimbulToko from "@/public/produk/huruf-timbul-toko.webp"
 import kalender from "@/public/produk/kalender.webp"
 import kaos from "@/public/produk/kaos.webp"
 import kartuNama from "@/public/produk/kartu-nama.webp"
@@ -31,6 +32,7 @@ import merchandise from "@/public/produk/merchandise.webp"
 import neonBox from "@/public/produk/neon-box.webp"
 import papanNama from "@/public/produk/papan-nama.webp"
 import paperBag from "@/public/produk/paper-bag.webp"
+import pylonSign from "@/public/produk/pylon-sign.webp"
 import rollUpBanner from "@/public/produk/roll-up-banner.webp"
 import seragam from "@/public/produk/seragam.webp"
 import spanduk from "@/public/produk/spanduk.webp"
@@ -202,22 +204,15 @@ export const PRODUCTS: Product[] = [
     title: "Merchandise",
     description: "Souvenir berlogo untuk acara dan hadiah klien.",
   },
-  // Reklame. Kolom kiri: foto Neon Box (±11:8) + 4:3; kanan: foto Huruf
-  // Timbul (16:9) + 4:5. Billboard sengaja di atas Huruf Timbul: kedua foto
-  // landscape dipisah ke kolom berbeda agar tinggi kolom seimbang.
+  // Reklame. Kolom kiri: foto Neon Box (±11:8) + Huruf Timbul (16:9) + Huruf
+  // Timbul Toko (9:16); kanan: foto Papan Nama (4:3) + Pylon Sign (3:4) +
+  // 4:3. Billboard sengaja terakhir karena masih placeholder.
   {
     id: "neon-box",
     image: neonBox,
     line: "reklame",
     title: "Neon Box",
     description: "Papan nama menyala yang tetap terlihat di malam hari.",
-  },
-  {
-    id: "billboard",
-    image: billboard,
-    line: "reklame",
-    title: "Billboard",
-    description: "Reklame luar ruang berukuran besar di pinggir jalan.",
   },
   {
     id: "huruf-timbul",
@@ -228,11 +223,35 @@ export const PRODUCTS: Product[] = [
     article: "jasa-huruf-timbul-led-tangerang",
   },
   {
+    id: "huruf-timbul-toko",
+    image: hurufTimbulToko,
+    line: "reklame",
+    title: "Huruf Timbul Toko",
+    description: "Nama dan logo toko yang menyala di fasad saat hari gelap.",
+    article: "jasa-papan-nama-toko-tangerang",
+  },
+  {
     id: "papan-nama",
     image: papanNama,
     line: "reklame",
     title: "Papan Nama",
     description: "Papan nama usaha untuk depan toko dan kantor.",
+    article: "jasa-papan-nama-toko-tangerang",
+  },
+  {
+    id: "pylon-sign",
+    image: pylonSign,
+    line: "reklame",
+    title: "Pylon Sign",
+    description: "Papan nama bertiang tinggi yang terlihat dari kejauhan.",
+    article: "jasa-papan-nama-toko-tangerang",
+  },
+  {
+    id: "billboard",
+    image: billboard,
+    line: "reklame",
+    title: "Billboard",
+    description: "Reklame luar ruang berukuran besar di pinggir jalan.",
   },
 ]
 

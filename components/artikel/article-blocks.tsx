@@ -258,11 +258,16 @@ export function Faq({
 /**
  * Dua foto berdampingan (mulai `sm`), masing-masing dengan keterangan.
  * Cocok untuk foto proses atau sebelum-sesudah.
+ *
+ * @param portrait - `true` bila kedua fotonya berdiri (mis. foto HP):
+ *   bingkainya menjadi 3:4, bukan 4:3, agar sedikit saja yang terpotong.
  */
 export function FigureGrid({
   items,
+  portrait = false,
 }: {
   items: { image: StaticImageData; alt: string; caption?: ReactNode }[]
+  portrait?: boolean
 }) {
   return (
     <div className="mt-8 grid gap-6 sm:grid-cols-2 sm:gap-4">
@@ -274,7 +279,10 @@ export function FigureGrid({
             placeholder="blur"
             // Setengah kolom isi (±370px) mulai `sm`, selebar layar di mobile.
             sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"
-            className="aspect-[4/3] h-auto w-full rounded-2xl border border-white/10 object-cover"
+            className={cn(
+              "h-auto w-full rounded-2xl border border-white/10 object-cover",
+              portrait ? "aspect-[3/4]" : "aspect-[4/3]"
+            )}
           />
           {caption && (
             <figcaption className="mt-3 text-sm leading-6 text-pretty text-muted-foreground">

@@ -59,9 +59,9 @@ di semua halaman yang memakainya:
   hasil tracing otomatis dari logo JPG. Bila file logo asli (AI/CDR/SVG)
   untuk latar gelap tersedia, timpa file ini dengan nama yang sama.
 - **Foto produk**: satu file per produk di `public/produk/`; timpa file
-  dengan nama yang sama (lebar 1200px). Selain `kaos.webp`, `stiker.webp`,
-  `neon-box.webp`, dan `huruf-timbul.webp`, fotonya masih placeholder
-  bertuliskan "CONTOH" beserta saran rasionya.
+  dengan nama yang sama (lebar 1200px). Yang sudah foto asli: `kaos.webp`,
+  `stiker.webp`, dan semua produk Reklame kecuali `billboard.webp`. Sisanya
+  masih placeholder bertuliskan "CONTOH" beserta saran rasionya.
 
 - **Artikel**: satu file per artikel di `content/artikel/<slug>.tsx` (data
   SEO + isi), didaftarkan di `ARTICLES` pada `lib/articles.ts`. Fotonya di
