@@ -14,10 +14,10 @@
  *   - Staf yang mengurus papan nama beberapa cabang, dan butuh penawaran
  *     resmi serta invoice.
  *
- * Nada tulisannya mengikuti pedoman copy di komentar
- * `jasa-huruf-timbul-led-tangerang.tsx`. Artikel itu membahas logo di dalam
- * kantor, sedangkan artikel ini papan nama di depan toko, agar keduanya
- * tidak berebut kata kunci yang sama di Google.
+ * Nada tulisannya mengikuti `PANDUAN.md` di folder ini. Artikel
+ * `jasa-huruf-timbul-led-tangerang.tsx` membahas logo di dalam kantor,
+ * sedangkan artikel ini papan nama di depan toko, agar keduanya tidak
+ * berebut kata kunci yang sama di Google.
  *
  * Isi hanya memuat hal yang pasti benar. Rincian proyek Optik Tangsel dan
  * Bright Eyewear ditulis dari yang terlihat di fotonya; neon box dan layar

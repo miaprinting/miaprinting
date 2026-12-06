@@ -13,18 +13,8 @@
  *     kantor: ingin satu vendor yang beres, hasil rapi, dan dokumen resmi
  *     (penawaran & invoice) untuk atasan.
  *
- * Pedoman copy (agar artikel berikutnya senada):
- *   - Jawaban dulu: apa, di mana, siapa yang memasang, dan soal harga
- *     sudah terjawab di paragraf pembuka.
- *   - Spesifik dan berbukti: proses nyata dari foto (kertas pola, kabel
- *     dirapikan, uji nyala), alamat asli, nomor asli. Hindari kata kosong
- *     seperti "terbaik" atau "berkualitas tinggi".
- *   - Judul bagian membawa pesan, jadi pembaca yang hanya memindai judul
- *     tetap menangkap intinya.
- *   - Jawab keberatan pembaca: harga, kerapian, repot koordinasi, jarak,
- *     dan dokumen perusahaan.
- *   - Satu ajakan yang jelas (minta penawaran lewat WhatsApp), diulang.
- *   - Sapaan "Anda", hangat tetapi tetap profesional.
+ * Artikel ini patokan nada tulisan untuk artikel lain. Pedomannya ada di
+ * `PANDUAN.md` di folder ini.
  *
  * Isi hanya memuat hal yang pasti benar. Angka harga, lama pengerjaan,
  * jenis bahan, dan garansi sengaja tidak ditulis karena belum diketahui;

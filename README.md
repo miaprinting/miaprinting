@@ -31,7 +31,7 @@ Lalu buka <http://localhost:3000>.
 | ------------- | ----------------------------------------------------------------------------------------- |
 | `app/`        | Halaman: beranda, `produk/`, `artikel/`, `kontak/`, `tentang/`, halaman 404 (`not-found.tsx`), dan root layout |
 | `components/` | Komponen UI. `ui/` dibuat oleh CLI shadcn; `beranda/` bagian-bagian Beranda; `kontak/` halaman Kontak (peta, jam buka, dan gaya tombolnya juga dipakai Beranda); `artikel/` blok penyusun artikel |
-| `content/`    | Isi artikel, satu file per artikel di `content/artikel/`, dan tanya jawab umum (`faq.tsx`) |
+| `content/`    | Isi artikel, satu file per artikel di `content/artikel/` beserta panduan menulisnya (`PANDUAN.md`), dan tanya jawab umum (`faq.tsx`) |
 | `lib/`        | Data dan fungsi bantu yang dipakai bersama                                                |
 | `hooks/`      | React hooks                                                                               |
 | `public/`     | Gambar statis: foto Hero, foto produk di `public/produk/`, foto artikel di `public/artikel/`, `logo.png` (logo untuk data terstruktur), dan `logo-mia-printing-latar-gelap.svg` (logo untuk latar gelap di Navbar & Footer) |
@@ -68,7 +68,7 @@ di semua halaman yang memakainya:
   `public/artikel/<slug>/`, ditambah `og.jpg` 1200×630 untuk pratinjau saat
   link dibagikan. Halaman, sitemap, dan data terstruktur (schema.org)
   artikel baru dibuat otomatis. Langkah lengkapnya ada di komentar
-  `lib/articles.ts`.
+  `lib/articles.ts`, dan gaya tulisannya di `content/artikel/PANDUAN.md`.
 
 Alamat lama `/portofolio` dan `/layanan` dialihkan permanen ke `/produk`
 (lihat `next.config.ts`).

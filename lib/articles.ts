@@ -7,11 +7,13 @@
  * terstruktur selalu membaca daftar yang sama.
  *
  * Menambah artikel baru:
- *   1. Taruh fotonya di `public/artikel/<slug>/` (lebar 1200–1600px, WebP),
+ *   1. Baca `content/artikel/PANDUAN.md`: nada tulisan, kerangka, fakta yang
+ *      boleh ditulis, dan daftar periksanya.
+ *   2. Taruh fotonya di `public/artikel/<slug>/` (lebar 1200–1600px, WebP),
  *      ditambah `og.jpg` 1200×630 untuk pratinjau saat link dibagikan.
- *   2. Salin file artikel yang sudah ada di `content/artikel/` menjadi
+ *   3. Salin file artikel yang sudah ada di `content/artikel/` menjadi
  *      `<slug>.tsx`, lalu ganti data dan isinya.
- *   3. Daftarkan di `ARTICLES` di bawah.
+ *   4. Daftarkan di `ARTICLES` di bawah.
  */
 import type { ComponentType } from "react"
 import type { StaticImageData } from "next/image"
