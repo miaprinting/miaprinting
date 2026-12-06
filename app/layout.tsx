@@ -10,6 +10,7 @@ import type { Metadata } from "next";
 import { Comfortaa, Geist } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Footer } from "@/components/footer"
 import { JsonLd } from "@/components/json-ld"
 import { Navbar } from "@/components/navbar"
@@ -102,6 +103,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <WhatsAppButton />
         {/* Vercel Web Analytics: mencatat kunjungan halaman saat di-deploy ke Vercel. */}
         <Analytics />
+        {/* Vercel Speed Insights: mengukur kecepatan halaman (Core Web Vitals)
+            dari browser pengunjung asli. */}
+        <SpeedInsights />
         {/* Data terstruktur situs & toko (schema.org) untuk SEO lokal, di
             semua halaman. Lihat `lib/structured-data.ts`. */}
         <JsonLd data={getSiteJsonLd()} />
