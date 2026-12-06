@@ -6,6 +6,7 @@
  * layanan, kontak, dan hak cipta.
  */
 import type { ComponentProps } from "react"
+import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 
@@ -14,6 +15,13 @@ import { NAV_ITEMS } from "@/lib/navigation"
 import { summarizeOpeningHours } from "@/lib/opening-hours"
 import { SERVICE_LINES } from "@/lib/service-lines"
 import { cn } from "@/lib/utils"
+import logoLatarGelap from "@/public/logo-mia-printing-latar-gelap.svg"
+
+/**
+ * Logo lengkap (dengan tagline) untuk latar gelap. Impor `.svg` bertipe
+ * `any` di Next.js, jadi tipenya ditegaskan di sini.
+ */
+const LOGO: StaticImageData = logoLatarGelap
 
 /**
  * Data kontak yang tampil di kolom Kontak.
@@ -91,9 +99,9 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
             <div className="col-span-2 max-w-xs lg:col-span-1">
               <Link
                 href="/"
-                className="rounded-sm font-heading text-xl font-bold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="inline-block rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               >
-                Mia Printing
+                <Image src={LOGO} alt="Mia Printing" className="h-20 w-auto" />
               </Link>
               <p className="mt-4 text-sm text-pretty text-muted-foreground">
                 Satu tempat untuk semua kebutuhan cetak Anda, untuk perusahaan

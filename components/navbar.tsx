@@ -13,12 +13,22 @@
  * state buka/tutup menu mobile.
  */
 import { useState, type ComponentProps } from "react"
+import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
 
 import { Button, buttonVariants } from "@/components/ui/button"
 import { NAV_ITEMS } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
+import logoTanpaTagline from "@/public/logo-mia-printing-latar-gelap-tanpa-tagline.svg"
+
+/**
+ * Logo untuk latar gelap, tanpa pita tagline "Advertising & Promotion
+ * Product": di tinggi Navbar, tulisan tagline terlalu kecil untuk dibaca.
+ * Logo lengkap dengan tagline dipakai di Footer. Impor `.svg` bertipe `any`
+ * di Next.js, jadi tipenya ditegaskan di sini.
+ */
+const LOGO: StaticImageData = logoTanpaTagline
 
 /**
  * Efek kaca yang dipakai bersama oleh bilah utama dan panel menu mobile.
@@ -93,14 +103,21 @@ export function Navbar({ className, ...props }: ComponentProps<"header">) {
             "pointer-events-auto flex h-14 items-center justify-between rounded-full pr-2 pl-5"
           )}
         >
-          {/* Logo teks: kembali ke beranda. Ikut menutup menu mobile bila
-              sedang terbuka. */}
+          {/* Logo: kembali ke beranda. Ikut menutup menu mobile bila sedang
+              terbuka. Teks `alt` menjadi nama link bagi screen reader. SVG
+              disajikan apa adanya (Next.js otomatis memakai `unoptimized`);
+              `loading="eager"` karena logo selalu tampil di layar pertama. */}
           <Link
             href="/"
             onNavigate={() => setOpen(false)}
-            className="rounded-full font-heading text-lg font-bold tracking-tight text-white outline-none focus-visible:ring-3 focus-visible:ring-white/50"
+            className="rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-white/50"
           >
-            Mia Printing
+            <Image
+              src={LOGO}
+              alt="Mia Printing"
+              loading="eager"
+              className="h-10 w-auto"
+            />
           </Link>
 
           {/* Menu desktop: tampil sejajar mulai breakpoint `md`. */}
