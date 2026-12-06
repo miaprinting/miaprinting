@@ -1,8 +1,8 @@
 # Panduan Menulis Artikel Mia Printing
 
-Contoh gayanya ada di `jasa-papan-nama-toko-tangerang.tsx`. Baca artikel itu
-dulu, baru menulis. Kalau permintaan pemilik berbeda dengan panduan ini, ikuti
-pemilik, lalu perbarui panduannya.
+Contoh gayanya ada di `jasa-papan-nama-toko-tangerang.tsx` dan
+`jasa-huruf-timbul-led-tangerang.tsx`. Baca dulu, baru menulis. Kalau permintaan
+pemilik berbeda dengan panduan ini, ikuti pemilik, lalu perbarui panduannya.
 
 Garis besarnya: tanya dulu, jawab yang paling sering ditanyakan, tunjukkan
 pekerjaannya, bantu pembaca memilih, lalu ajak dengan jelas.
@@ -27,28 +27,32 @@ sebagai kalimat jadi, lalu minta pemilik mengiyakan kalimat itu sebelum tayang.
 Kalau bisa, minta juga lima sampai sepuluh chat atau ulasan asli, dengan nama dan
 nomor ditutup. Pakai kata-kata pelanggan dari situ. Jangan simpan chatnya di repo.
 
-Setelah itu perbesar fotonya, dan catat hal yang hanya kelihatan di foto itu.
+Sebelum bertanya, perbesar dulu fotonya dan catat hal yang aneh atau hanya
+kelihatan di foto itu, lalu tanyakan. Tiga kotak tipis di dinding PT Global Inti
+Solusindo ternyata jalur kabel, dan itu menjadi cerita utama artikelnya.
+
 Kalau fakta yang terkumpul kurang dari empat, jangan menulis artikel dulu. Cukup
 pasang fotonya di halaman Produk.
 
 ## 2. Fakta yang boleh dipakai
 
-| Fakta                                                                           | Untuk                         |
-| ------------------------------------------------------------------------------- | ----------------------------- |
-| Yang paling sering ditanyakan: harga, berapa lama, dan apakah sekalian dipasang | Papan nama toko               |
-| Papan nama di tiang disebut "pole sign"                                         | Reklame                       |
-| Huruf, papan, dan tiangnya dikerjakan sendiri                                   | Pole sign                     |
-| Dibuat dan dipasang tim sendiri                                                 | Huruf timbul LED              |
-| Bagian depan akrilik, sisinya pelat galvanis                                    | Huruf timbul di luar ruangan  |
-| Biasanya 2 sampai 4 minggu, dari harga disetujui sampai terpasang               | Papan nama toko               |
-| Garansi 3 bulan                                                                 | Papan nama toko               |
-| Harga ditaksir per proyek, tidak ada rumus tetap                                | Papan nama toko               |
-| Harga yang diberikan sudah termasuk pasang                                      | Papan nama toko               |
-| Paling merepotkan: memasang di ketinggian                                       | Optik Tangsel, Bright Eyewear |
-| Pesanan diambil di toko                                                         | Produk cetak                  |
-| Admin bantu menyiapkan desain                                                   | Semua produk                  |
-| Bisa datang melihat contoh bahan                                                | Semua produk                  |
-| Penawaran resmi, invoice, dan PO lewat email                                    | Perusahaan                    |
+| Fakta                            | Papan nama toko                        | Huruf timbul di kantor                   |
+| -------------------------------- | -------------------------------------- | ---------------------------------------- |
+| Paling sering ditanyakan         | Harga, berapa lama, sekalian dipasang? | Harga, berapa lama                       |
+| Bahan                            | Depan akrilik, sisi pelat galvanis     | Akrilik semua                            |
+| Harga disetujui sampai terpasang | Biasanya 2 sampai 4 minggu             | Biasanya 1 sampai 2 minggu               |
+| Harga                            | Ditaksir per proyek, termasuk pasang   | Ditaksir per proyek, termasuk pasang     |
+| Garansi                          | 3 bulan                                | 3 bulan                                  |
+| Yang memasang                    | Tim sendiri                            | Tim sendiri, bisa malam atau akhir pekan |
+| Paling merepotkan                | Memasang di ketinggian                 | Merapikan kabel tiap huruf               |
+
+Papan nama di tiang disebut "pole sign", dan Mia Printing mengerjakan huruf, papan,
+sampai tiangnya. Di PT Global Inti Solusindo, 21 huruf dipasang dalam setengah hari
+dan kabelnya dimasukkan ke dalam dinding.
+
+Untuk semua produk: admin bantu menyiapkan desain, dan pelanggan bisa datang melihat
+contoh bahan. Produk cetak diambil di toko. Untuk perusahaan ada penawaran resmi,
+invoice, dan PO lewat email.
 
 Format file yang diterima ada di `content/faq.tsx`. Alamat, nomor, email, dan jam
 buka dibaca dari `lib/contact.ts`, jangan diketik ulang.

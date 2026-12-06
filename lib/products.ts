@@ -219,7 +219,7 @@ export const PRODUCTS: Product[] = [
     image: hurufTimbul,
     line: "reklame",
     title: "Huruf Timbul",
-    description: "Huruf tiga dimensi untuk nama usaha di fasad dan lobi.",
+    description: "Huruf akrilik berlampu LED untuk logo di dalam kantor.",
     article: "jasa-huruf-timbul-led-tangerang",
   },
   {
