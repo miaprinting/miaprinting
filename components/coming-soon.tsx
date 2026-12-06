@@ -44,7 +44,8 @@ export function ComingSoon({
           Halaman ini sedang kami siapkan. Sementara itu, lihat apa saja yang
           bisa kami cetak di halaman Produk.
         </p>
-        {/* Tombol kaca, sama dengan tombol "Pesan Sekarang" di Hero.
+        {/* Tombol kaca, senada dengan `glassButtonClass` di
+            `components/kontak/button-styles.ts`.
             `cn()` diperlukan agar class di sini menimpa class bawaan
             `buttonVariants` yang bentrok (mis. `rounded-lg`, `text-sm`). */}
         <Link

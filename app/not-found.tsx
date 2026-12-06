@@ -46,7 +46,8 @@ export default function NotFound() {
         </p>
 
         {/* Tombol: bertumpuk di mobile, sejajar mulai breakpoint `sm`.
-            Gaya kaca + ghost sama dengan pasangan tombol di Hero beranda. */}
+            Gaya kaca + ghost senada dengan `glassButtonClass` &
+            `ghostButtonClass` di `components/kontak/button-styles.ts`. */}
         <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
           <Link
             href="/"

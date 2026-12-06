@@ -30,8 +30,8 @@ Lalu buka <http://localhost:3000>.
 | Folder        | Isi                                                                                       |
 | ------------- | ----------------------------------------------------------------------------------------- |
 | `app/`        | Halaman: beranda, `produk/`, `artikel/`, `kontak/`, `tentang/`, halaman 404 (`not-found.tsx`), dan root layout |
-| `components/` | Komponen UI. `ui/` dibuat oleh CLI shadcn; `kontak/` khusus halaman Kontak; `artikel/` blok penyusun artikel |
-| `content/`    | Isi artikel, satu file per artikel di `content/artikel/`                                  |
+| `components/` | Komponen UI. `ui/` dibuat oleh CLI shadcn; `beranda/` bagian-bagian Beranda; `kontak/` halaman Kontak (peta, jam buka, dan gaya tombolnya juga dipakai Beranda); `artikel/` blok penyusun artikel |
+| `content/`    | Isi artikel, satu file per artikel di `content/artikel/`, dan tanya jawab umum (`faq.tsx`) |
 | `lib/`        | Data dan fungsi bantu yang dipakai bersama                                                |
 | `hooks/`      | React hooks                                                                               |
 | `public/`     | Gambar statis: foto Hero, foto produk di `public/produk/`, foto artikel di `public/artikel/`, dan `logo.png` (logo untuk data terstruktur) |
@@ -45,7 +45,16 @@ di semua halaman yang memakainya:
   Data yang masih `null` otomatis disembunyikan atau tampil "belum diisi".
 - **Menu navigasi** (Navbar dan Footer): `lib/navigation.ts`.
 - **Lini layanan** (halaman Produk dan Footer): `lib/service-lines.ts`.
-- **Daftar produk**: `PRODUCTS` di `components/product-gallery.tsx`.
+- **Daftar produk** (halaman Produk & Beranda): `PRODUCTS` di `lib/products.ts`.
+  Harga mulai dari (`priceFrom`) dan waktu pengerjaan (`leadTime`) bersifat
+  opsional; selama kosong, Beranda hanya menampilkan tombol "Tanya harga".
+  Produk yang tampil di Beranda: `FEATURED_PRODUCTS` di file yang sama.
+- **Beranda**: musim cetak di `lib/seasons.ts` (perbarui tiap tahun, isi
+  batas pesan), legalitas & ketentuan pembayaran di `lib/company.ts`, dan
+  testimoni di `lib/testimonials.ts`. Data yang masih kosong otomatis
+  disembunyikan. Beranda dibuat ulang paling lambat sehari sekali
+  (`revalidate`), jadi blok musim berganti sendiri.
+- **Tanya jawab umum** (halaman Kontak & Beranda): `content/faq.tsx`.
 - **Foto produk**: satu file per produk di `public/produk/`; timpa file
   dengan nama yang sama (lebar 1200px). Selain `kaos.webp`, `stiker.webp`,
   `neon-box.webp`, dan `huruf-timbul.webp`, fotonya masih placeholder

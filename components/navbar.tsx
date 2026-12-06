@@ -3,9 +3,11 @@
 /**
  * Navbar — bilah navigasi mengambang di bagian atas setiap halaman.
  *
- * Tampil sebagai "pil" kaca (glassmorphism): latar putih transparan +
- * `backdrop-blur`, sehingga foto Hero di belakangnya terlihat samar. Di layar
- * kecil (< `md`), daftar menu disembunyikan di balik tombol hamburger.
+ * Tampil sebagai "pil" kaca gelap (glassmorphism): latar hitam transparan +
+ * `backdrop-blur`, sehingga isi halaman di belakangnya terlihat samar dan
+ * teks putihnya tetap terbaca di atas bagian berlatar gelap maupun terang
+ * (Beranda punya keduanya). Di layar kecil (< `md`), daftar menu
+ * disembunyikan di balik tombol hamburger.
  *
  * Komponen ini adalah Client Component (`"use client"`) karena menyimpan
  * state buka/tutup menu mobile.
@@ -20,10 +22,11 @@ import { cn } from "@/lib/utils"
 
 /**
  * Efek kaca yang dipakai bersama oleh bilah utama dan panel menu mobile.
- * Senada dengan tombol "Pesan Sekarang" di Hero (`bg-white/10` + blur).
+ * Latarnya gelap (bukan putih transparan) agar teks putih tetap kontras saat
+ * bilah melintas di atas bagian terang.
  */
 const glass =
-  "border border-white/15 bg-white/10 shadow-lg shadow-black/10 backdrop-blur-md"
+  "border border-white/10 bg-neutral-950/70 shadow-lg shadow-black/20 backdrop-blur-md"
 
 /**
  * Warna tombol menu di atas kaca. Menimpa warna hover bawaan varian `ghost`

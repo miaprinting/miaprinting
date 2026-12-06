@@ -9,7 +9,7 @@
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-/** Tombol kaca (sekunder), senada dengan tombol "Pesan Sekarang" di Hero beranda. */
+/** Tombol kaca (sekunder) untuk latar gelap, mis. di samping tombol WhatsApp. */
 export const glassButtonClass = cn(
   buttonVariants({
     className:

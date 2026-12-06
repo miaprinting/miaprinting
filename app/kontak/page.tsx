@@ -12,7 +12,6 @@
  * Semua data kontak dibaca dari `lib/contact.ts`. Selama datanya masih
  * kosong, bagian terkait disembunyikan atau tampil "belum diisi".
  */
-import type { ReactNode } from "react"
 import {
   ArrowRight,
   Camera,
@@ -38,6 +37,7 @@ import { MapCard } from "@/components/kontak/map-card"
 import { OpenStatus } from "@/components/kontak/open-status"
 import { OpeningHoursTable } from "@/components/kontak/opening-hours-table"
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
+import { GENERAL_FAQ } from "@/content/faq"
 import {
   CONTACT,
   emailHref,
@@ -89,37 +89,6 @@ const DIVISIONS: {
     products: "Neon box & huruf timbul, papan nama & billboard",
     icon: Lightbulb,
     tone: "bg-white/10 text-white",
-  },
-]
-
-/**
- * Pertanyaan yang sering diajukan. Item pertama terbuka secara default.
- *
- * TODO: sesuaikan jawaban dengan kebijakan Mia Printing (format file yang
- * diterima, layanan cetak kilat, dan minimal pemesanan).
- */
-const FAQ: { question: string; answer: ReactNode }[] = [
-  {
-    question: "Format file apa yang diterima?",
-    answer: (
-      <>
-        PDF, CDR, AI, PSD, atau JPG/PNG resolusi tinggi. Lewat WhatsApp, kirim
-        sebagai{" "}
-        <strong className="font-semibold text-foreground">Dokumen</strong>{" "}
-        (bukan Foto) agar kualitasnya tidak turun. File berukuran besar bisa
-        dikirim lewat link Google Drive.
-      </>
-    ),
-  },
-  {
-    question: "Bisa selesai hari ini?",
-    answer:
-      "Tergantung jenis produk dan antrean produksi. Sebutkan tanggal dibutuhkan saat chat, admin akan memastikan jadwalnya.",
-  },
-  {
-    question: "Berapa minimal pemesanan?",
-    answer:
-      "Berbeda untuk setiap produk. Cetak digital cocok untuk jumlah sedikit, sedangkan offset lebih hemat untuk jumlah banyak. Sebutkan perkiraan jumlah saat chat agar admin bisa menyarankan cara cetak yang paling hemat.",
   },
 ]
 
@@ -336,7 +305,9 @@ export default function KontakPage() {
               Sebelum bertanya
             </h2>
             <div className="mt-2 divide-y divide-white/10">
-              {FAQ.map(({ question, answer }, index) => (
+              {/* Tanya jawab umum dari `content/faq.tsx` (sama dengan Beranda).
+                  Item pertama terbuka secara default. */}
+              {GENERAL_FAQ.map(({ question, answer }, index) => (
                 // `<details>` bawaan browser: bisa dibuka-tutup tanpa JavaScript.
                 <details key={question} open={index === 0} className="group">
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-4 font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">

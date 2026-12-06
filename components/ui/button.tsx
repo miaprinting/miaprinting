@@ -4,7 +4,7 @@
  * File di folder `components/ui/` dihasilkan oleh CLI shadcn dan menjadi
  * fondasi design system. Ubah dengan hati-hati: perubahan di sini berdampak ke
  * semua tombol di aplikasi. Untuk kustomisasi satu tombol, cukup kirim
- * `className` saat memakainya (lihat `components/hero.tsx`).
+ * `className` saat memakainya (lihat `components/beranda/hero.tsx`).
  */
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"

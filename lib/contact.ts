@@ -172,6 +172,21 @@ export function whatsappHref(message?: string): string {
   return `https://wa.me/${number}${text}`
 }
 
+/**
+ * Pesan WhatsApp berformat rapi: salam, lalu baris isian untuk pelanggan.
+ * Pakai bersama `whatsappHref()`.
+ *
+ * Setiap tombol sebaiknya memakai kalimat pembuka yang berbeda, sehingga
+ * admin bisa mengenali dari bagian mana chat berasal.
+ *
+ * @example
+ * whatsappHref(whatsappMessage("saya mau tanya harga spanduk.", ["Ukuran:", "Jumlah:"]))
+ */
+export function whatsappMessage(opening: string, fields: string[] = []): string {
+  const greeting = `Halo ${CONTACT.name}, ${opening}`
+  return fields.length > 0 ? `${greeting}\n\n${fields.join("\n")}` : greeting
+}
+
 /** Link `tel:` untuk menelepon langsung dari HP. */
 export function phoneHref(phone: PhoneNumber): string {
   return `tel:+${phone.number}`
