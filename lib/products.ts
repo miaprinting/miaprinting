@@ -32,7 +32,7 @@ import merchandise from "@/public/produk/merchandise.webp"
 import neonBox from "@/public/produk/neon-box.webp"
 import papanNama from "@/public/produk/papan-nama.webp"
 import paperBag from "@/public/produk/paper-bag.webp"
-import pylonSign from "@/public/produk/pylon-sign.webp"
+import poleSign from "@/public/produk/pole-sign.webp"
 import rollUpBanner from "@/public/produk/roll-up-banner.webp"
 import seragam from "@/public/produk/seragam.webp"
 import spanduk from "@/public/produk/spanduk.webp"
@@ -205,7 +205,7 @@ export const PRODUCTS: Product[] = [
     description: "Souvenir berlogo untuk acara dan hadiah klien.",
   },
   // Reklame. Kolom kiri: foto Neon Box (±11:8) + Huruf Timbul (16:9) + Huruf
-  // Timbul Toko (9:16); kanan: foto Papan Nama (4:3) + Pylon Sign (3:4) +
+  // Timbul Toko (9:16); kanan: foto Papan Nama (4:3) + Pole Sign (3:4) +
   // 4:3. Billboard sengaja terakhir karena masih placeholder.
   {
     id: "neon-box",
@@ -227,7 +227,7 @@ export const PRODUCTS: Product[] = [
     image: hurufTimbulToko,
     line: "reklame",
     title: "Huruf Timbul Toko",
-    description: "Nama dan logo toko yang menyala di fasad saat hari gelap.",
+    description: "Huruf akrilik dan galvanis berlampu LED untuk fasad toko.",
     article: "jasa-papan-nama-toko-tangerang",
   },
   {
@@ -239,11 +239,11 @@ export const PRODUCTS: Product[] = [
     article: "jasa-papan-nama-toko-tangerang",
   },
   {
-    id: "pylon-sign",
-    image: pylonSign,
+    id: "pole-sign",
+    image: poleSign,
     line: "reklame",
-    title: "Pylon Sign",
-    description: "Papan nama bertiang tinggi yang terlihat dari kejauhan.",
+    title: "Pole Sign",
+    description: "Papan nama di atas tiang. Huruf, papan, dan tiangnya kami buat.",
     article: "jasa-papan-nama-toko-tangerang",
   },
   {

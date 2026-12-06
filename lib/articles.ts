@@ -7,11 +7,11 @@
  * terstruktur selalu membaca daftar yang sama.
  *
  * Menambah artikel baru:
- *   1. Baca `content/artikel/PANDUAN.md`: nada tulisan, kerangka, fakta yang
- *      boleh ditulis, dan daftar periksanya.
+ *   1. Baca `content/artikel/PANDUAN.md`, lalu kumpulkan faktanya dari
+ *      pemilik sebelum menulis.
  *   2. Taruh fotonya di `public/artikel/<slug>/` (lebar 1200–1600px, WebP),
  *      ditambah `og.jpg` 1200×630 untuk pratinjau saat link dibagikan.
- *   3. Salin file artikel yang sudah ada di `content/artikel/` menjadi
+ *   3. Salin `content/artikel/jasa-papan-nama-toko-tangerang.tsx` menjadi
  *      `<slug>.tsx`, lalu ganti data dan isinya.
  *   4. Daftarkan di `ARTICLES` di bawah.
  */

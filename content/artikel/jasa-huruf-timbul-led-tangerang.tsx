@@ -13,8 +13,8 @@
  *     kantor: ingin satu vendor yang beres, hasil rapi, dan dokumen resmi
  *     (penawaran & invoice) untuk atasan.
  *
- * Artikel ini patokan nada tulisan untuk artikel lain. Pedomannya ada di
- * `PANDUAN.md` di folder ini.
+ * Ditulis sebelum `PANDUAN.md` di folder ini, jadi gayanya belum mengikuti
+ * panduan itu. Contoh gayanya `jasa-papan-nama-toko-tangerang.tsx`.
  *
  * Isi hanya memuat hal yang pasti benar. Angka harga, lama pengerjaan,
  * jenis bahan, dan garansi sengaja tidak ditulis karena belum diketahui;

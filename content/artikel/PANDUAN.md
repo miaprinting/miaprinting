@@ -1,377 +1,207 @@
 # Panduan Menulis Artikel Mia Printing
 
-Panduan ini menjaga agar semua artikel di situs terdengar seperti ditulis satu
-orang, siapa pun penulisnya, termasuk Claude. Angka dan contohnya diambil dari
-dua artikel yang sudah tayang, bukan dari teori:
-
-- `jasa-huruf-timbul-led-tangerang.tsx`: patokan utama nada tulisan, sudah
-  direvisi sampai pemilik puas.
-- `jasa-papan-nama-toko-tangerang.tsx`: contoh nada yang sama untuk pembaca
-  yang berbeda.
-
-**Cara pakai.** Sebelum menulis, baca panduan ini sampai habis, lalu baca satu
-artikel di atas secara utuh agar nadanya terbawa. Setelah menulis, kerjakan
-daftar periksa di bagian 9. Bila permintaan pemilik berbeda dengan panduan ini,
-ikuti pemilik, lalu perbarui panduannya.
-
-## 1. Lima aturan utama
-
-1. **Satu artikel membahas satu layanan, untuk satu pembaca utama, dengan satu
-   kata kunci.** Proyek dan fotonya adalah bukti, bukan topik. Beberapa foto
-   untuk layanan yang sama menjadi satu artikel. (Artikel pertama semula
-   ditulis sebagai studi kasus; pemilik memintanya diubah menjadi bahasan
-   umum.)
-2. **Tiga pesan ini selalu ada**, minimal di pembuka dan kotak Ringkasnya:
-   - dikerjakan tim Mia Printing sampai beres,
-   - harganya terjangkau dan menyesuaikan anggaran,
-   - tokonya dekat, di Pasar Kemis, Tangerang.
-3. **Jawaban dulu.** Dua kalimat pembuka sudah menjawab layanannya apa, di
-   mana, siapa yang mengerjakan, dan bagaimana harganya.
-4. **Hanya tulis yang pasti benar.** Tidak ada angka, janji, atau testimoni
-   karangan. Batasnya ada di bagian 3.
-5. **Satu ajakan utama:** minta penawaran lewat WhatsApp.
-
-## 2. Nada tulisan
-
-Bayangkan admin toko yang berpengalaman sedang menjelaskan dengan jujur kepada
-calon pelanggan: hangat, konkret, tidak menyombong, dan tidak mendesak.
-
-### Panjang tulisan
-
-| Bagian          | Patokan                                                                             |
-| --------------- | ----------------------------------------------------------------------------------- |
-| Kalimat         | Rata-rata 11 kata, paling panjang sekitar 22 kata, kecuali kalimat kedua di pembuka |
-| Paragraf        | 2–3 kalimat, paling banyak 4                                                        |
-| Seluruh artikel | 850–1.100 kata, atau 4–5 menit baca                                                 |
-
-### Sapaan
-
-- Pembaca selalu "Anda".
-- "Kami" adalah Mia Printing, "tim kami" yang membuat dan memasang, dan "admin
-  kami" yang membalas chat, menghitung harga, dan mengatur jadwal.
-
-### Lima ciri khas
-
-Pakai minimal empat dari lima ini di setiap artikel, masing-masing sekali atau
-dua kali.
-
-1. **Adegan pembaca dulu, baru layanannya.**
-   "Orang yang lewat hanya punya beberapa detik untuk membaca nama toko Anda."
-2. **Titik dua yang mengantar inti.**
-   "Jawaban jujurnya: tergantung nama dan posisinya."
-3. **Pasangan kalimat yang seimbang.**
-   "Fasad menyapa yang lewat di depan toko. Tiang memanggil yang masih jauh di
-   jalan."
-4. **Saran yang disertai alasannya.**
-   "Foto dari seberang jalan paling membantu, karena dari sanalah calon
-   pelanggan melihat toko Anda."
-5. **Akui yang benar, lalu tunjukkan bedanya.**
-   "Huruf timbul satuan memang banyak dijual secara online. Bedanya ada pada
-   urusan setelah hurufnya sampai:" (lalu perbandingannya)
-
-### Pilihan kata
-
-| Pakai                                                    | Jangan                                                           |
-| -------------------------------------------------------- | ---------------------------------------------------------------- |
-| harga terjangkau, ramah anggaran, menyesuaikan anggaran  | harga murah, termurah, promo, diskon                             |
-| buktinya: proses, foto, nama proyek                      | terbaik, nomor satu, berkualitas tinggi, profesional, terpercaya |
-| hasil yang terlihat, mis. "nama toko terbaca dari jalan" | solusi tepat, pelayanan prima, memenuhi kebutuhan Anda           |
-| anggaran, pemasangan, penawaran, pelanggan, WhatsApp     | budget, instalasi, quotation, customer, WA                       |
-| bila                                                     | kalau, jika, apabila                                             |
-| papan nama, huruf timbul                                 | plang, signage, signboard, letter sign                           |
-
-Istilah asing hanya dipakai bila memang dicari orang, dan dijelaskan saat
-pertama muncul: "di tiang (pylon sign)", "perancah (scaffolding)".
-
-Yang tidak dipakai sama sekali:
-
-- tanda seru, emoji, tanda pisah panjang (—), dan kata dengan huruf kapital
-  semua, kecuali singkatan dan nama;
-- pembuka klise: "Di era digital ini", "Tahukah Anda", "Tidak dapat
-  dipungkiri";
-- ajakan yang mendesak: "Buruan", "Segera hubungi kami", "Jangan sampai
-  kehabisan";
-- kalimat yang menjelekkan pesaing, atau produk Mia Printing sendiri. Yang
-  dibandingkan adalah keadaan pembaca, mis. "Beli huruf saja" dengan "Bersama
-  Mia Printing".
-
-### Contoh perbaikan
-
-Kolom pertama adalah draf, kolom kedua versi yang tayang.
-
-| Draf                                                                           | Versi tayang                                                                                           | Yang diperbaiki                     |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ----------------------------------- |
-| Dibuat dan Dipasang dengan Harga Terjangkau                                    | Kami Buat, Kami Pasang, Logo Kantor Anda Menyala                                                       | Dari fitur menjadi hasil            |
-| Huruf timbul LED untuk identitas perusahaan                                    | Kesan pertama dimulai dari dinding kantor Anda                                                         | Dari nama produk menjadi pesan      |
-| Dari pembuatan sampai pemasangan, semua ditangani tim kami                     | Cukup kirim logo, sisanya kami yang urus                                                               | Dari sudut kami ke sudut pembaca    |
-| Harga terjangkau, sesuai kebutuhan                                             | Berapa harga huruf timbul LED?                                                                         | Dari klaim menjadi pertanyaan nyata |
-| Huruf timbul adalah huruf atau logo tiga dimensi yang dipasang di dinding …    | Tamu, calon klien, dan calon karyawan sudah menilai perusahaan Anda sejak pertama kali melangkah masuk. | Dari definisi menjadi adegan        |
-| Bahan dan lampu, yang untuk luar ruangan perlu tahan panas dan hujan.          | Bahan dan lampu. Di luar ruangan, keduanya perlu tahan panas dan hujan.                                | Kalimat dipecah agar tidak kaku     |
-
-## 3. Fakta: yang boleh dan belum boleh ditulis
-
-Setiap klaim harus punya sumber: situs ini, pemilik, fotonya, atau rujukan
-tepercaya.
-
-### Boleh, karena sudah tertulis di situs
-
-| Klaim                                                                        | Berlaku untuk                          |
-| ---------------------------------------------------------------------------- | -------------------------------------- |
-| Dibuat dan dipasang tim sendiri di lokasi pelanggan                          | Huruf timbul LED, di kantor atau toko  |
-| Admin membantu memilih bahan, ukuran, dan cara cetak                         | Semua produk                           |
-| Dibantu menyiapkan desain, termasuk bila belum punya logo                    | Semua produk                           |
-| Produksi dimulai setelah pelanggan setuju dengan harga dan desainnya         | Semua produk                           |
-| Pesanan diambil di toko                                                      | Produk cetak                           |
-| Cetak digital cocok untuk jumlah sedikit, offset lebih hemat untuk banyak    | Digital printing dan offset            |
-| Format file yang diterima (lihat `content/faq.tsx`)                          | Produk cetak                           |
-| Penawaran resmi, invoice, dan PO lewat email                                 | Pelanggan perusahaan                   |
-| Bisa datang ke toko untuk konsultasi dan melihat contoh bahan                | Semua produk                           |
-| Melayani Tangerang dan sekitarnya; di luar itu, admin yang memastikan        | Produk yang dipasang                   |
-
-Untuk neon box dan papan nama selain huruf timbul, jangan menjanjikan
-pemasangan. Tulis "sebutkan lokasi pemasangannya saat chat".
-
-### Belum boleh, karena datanya belum ada
-
-Angka harga, lama pengerjaan, minimal pemesanan, garansi, jenis bahan (selain
-yang tertulis di `lib/products.ts`), ukuran proyek, pengiriman, desain atau
-survei gratis, ketentuan DP, jumlah pelanggan, tahun berdiri, dan testimoni.
-
-Cek dulu `lib/products.ts` (`priceFrom`, `leadTime`), `lib/company.ts`,
-`lib/testimonials.ts`, dan `lib/contact.ts`. Bila kolomnya sudah diisi pemilik,
-datanya boleh dipakai.
-
-### Cara menulis hal yang belum diketahui
-
-Sebutkan apa yang menentukan, lalu arahkan ke admin:
-
-> Tergantung ukuran, jumlah huruf, dan antrean produksi. Sebutkan tanggal yang
-> Anda butuhkan saat bertanya, admin akan memastikan jadwalnya.
-
-### Fakta dari foto
-
-- Tulis hanya yang terlihat. Benda lain yang ikut terfoto, seperti neon box
-  atau layar LED milik toko, tidak disebut dan tidak diklaim sebagai hasil
-  kerja Mia Printing.
-- Nama klien boleh disebut bila terbaca di foto, tetapi ingatkan pemilik untuk
-  memastikan izinnya.
-- Catat semua yang disimpulkan dari foto untuk ditanyakan ke pemilik (bagian
-  10).
-
-### Pengetahuan umum, aturan, dan data kontak
-
-- Penentu harga, seperti ukuran, jumlah, bahan, jumlah warna, dan tingkat
-  kesulitan, boleh ditulis sebagai pengetahuan umum, tanpa angka.
-- Patokan teknis dan aturan hukum dicek ke sumber tepercaya. Sebut sebagai
-  "patokan umum", dan arahkan ke instansinya bila aturannya berbeda di setiap
-  daerah.
-- Alamat lengkap, nomor, email, dan jam buka selalu dibaca dari
-  `lib/contact.ts`, tidak diketik ulang di artikel.
-
-## 4. Sebelum menulis
-
-1. **Perhatikan setiap foto dari dekat.** Perbesar, lalu catat tiga sampai lima
-   detail yang hanya ada di foto itu: rangka di belakang huruf, perancah,
-   kertas pola, lekuk logo. Detail inilah yang membuat artikel tidak terdengar
-   umum.
-2. **Tentukan pembacanya.** Siapa dia, apa yang ia khawatirkan (harga,
-   kerapian, repot, jarak, dokumen perusahaan), dan apa yang bisa ia kirim
-   lewat WhatsApp.
-3. **Pilih kata kunci yang belum dipakai artikel lain**, agar artikel tidak
-   saling berebut tempat di Google.
-
-   | Artikel                           | Pembaca utama                  | Kata kunci                                 | Sudut pandang                 |
-   | --------------------------------- | ------------------------------ | ------------------------------------------ | ----------------------------- |
-   | `jasa-huruf-timbul-led-tangerang` | Pemilik usaha dan staf kantor  | jasa huruf timbul LED Tangerang            | Logo menyala di dalam kantor  |
-   | `jasa-papan-nama-toko-tangerang`  | Pemilik toko dan staf cabang   | jasa papan nama toko Tangerang, pylon sign | Nama toko terbaca dari jalan  |
-
-   Tambahkan satu baris setiap kali artikel baru dibuat. Kata kunci juga
-   menjadi alamat halamannya (`slug`), dan cukup muncul sewajarnya: di kedua
-   artikel ini 9–12 kali, termasuk judul, teks alternatif, dan metadata.
-4. **Riset singkat** bila layanan atau pembacanya baru: apa yang mereka
-   tanyakan sebelum memesan, dan patokan apa yang membantu mereka memilih.
-
-## 5. Kerangka artikel
-
-| No. | Bagian dan contoh judulnya                                                              | Blok                                        | Isi                                                                                                      |
-| --- | --------------------------------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 1   | Ringkasnya                                                                              | `KeyFacts`                                  | 6 butir: yang dikerjakan, satu fakta khas, pemasangan atau pengambilan, harga, lokasi, WhatsApp          |
-| 2   | **Masalah pembaca.** "Pelanggan tidak mampir ke toko yang tidak terlihat"               | `P` ×2, `FeatureList` atau `Comparison`     | Adegan pembaca, akibatnya, lalu layanan sebagai jawabannya                                               |
-| 3   | **Bantuan memilih** (opsional). "Di fasad atau di tiang? Lihat dari mana pelanggan datang" | `P`, `FeatureList`                          | Hanya bila pembaca harus memilih jenis, posisi, atau ukuran                                              |
-| 4   | **Proses.** "Cukup kirim foto toko, sisanya kami yang urus"                             | `P`, `Steps`                                | 4 langkah dari chat sampai selesai, masing-masing 15–40 kata                                             |
-| 5   | **Harga.** "Berapa harga papan nama toko?"                                              | `P`, `Checklist` ×2                         | 4 penentu harga, lalu 3 cara berhemat                                                                    |
-| 6   | **Bukti nyata.** "Bukti nyata: Optik Tangsel dan Bright Eyewear"                        | `P`, `FigureGrid`, `P`                      | Tantangannya, cara mengatasinya, lalu hasilnya                                                           |
-| 7   | **Lokasi.** "Dekat dari toko Anda: Mia Printing di Pasar Kemis, Tangerang"              | `P`, `Checklist`, `ShopLocation`            | 3 butir: apa untungnya lokasi ini bagi pembaca                                                           |
-| 8   | Pertanyaan yang sering ditanyakan                                                       | `Faq`                                       | 8–9 pertanyaan                                                                                           |
-
-Kedua artikel memakai jumlah blok yang sama: tiga `Checklist`, dan masing-masing
-satu untuk blok lainnya, termasuk satu `Comparison` (3 pasang butir) dan satu
-`Highlight`. Letak `FeatureList`, `Comparison`, dan `Highlight` boleh berpindah
-mengikuti alur. Jumlahnya tetap, kecuali `FigureGrid` bila fotonya kurang
-(bagian 8).
-
-### Penyesuaian per layanan
-
-| Layanan                        | Awal judul | Pesan "sampai beres"                    | Langkah terakhir       |
-| ------------------------------ | ---------- | --------------------------------------- | ---------------------- |
-| Huruf timbul                   | Jasa …     | Dibuat dan dipasang tim kami            | Diuji nyala di lokasi  |
-| Neon box, papan nama lain      | Jasa …     | Dibuat sesuai desain Anda               | Tanyakan ke pemilik    |
-| Digital printing dan offset    | Cetak …    | Dibantu dari file sampai siap cetak     | Diambil di toko        |
-| Sablon                         | Sablon …   | Dibantu dari desain sampai siap sablon  | Diambil di toko        |
-
-Semua artikel sejauh ini berkategori "Layanan". Untuk kategori "Tips", nada dan
-aturan faktanya sama, tetapi sepakati dulu kerangkanya dengan pemilik.
-
-## 6. Rumus tiap bagian
-
-**Judul (`title`)**, 75–85 karakter. Huruf kapital di setiap kata, kecuali kata
-tugas seperti "di", "dan", dan "yang":
-`[Jasa/Cetak/Sablon] [layanan] Tangerang: [hasil bagi pembaca]`
-
-> Jasa Papan Nama Toko Tangerang: Terbaca di Siang Hari, Menyala di Malam Hari
-
-**Judul Google (`seoTitle`)**, paling panjang 50 karakter. Kata kunci di depan,
-tanpa "Mia Printing" karena ditambahkan otomatis.
-
-> Jasa Huruf Timbul LED Tangerang, Harga Terjangkau
-
-**Deskripsi Google (`description`)**, 140–155 karakter: layanannya, "Mia
-Printing di Pasar Kemis, Tangerang", dan harga terjangkau.
-
-**Pembuka (`excerpt`)**, tepat dua kalimat, sekitar 40 kata. Kalimat pertama
-bertanya tentang masalah pembaca, kalimat kedua menjawabnya dengan lengkap.
-
-> Ingin logo perusahaan terpasang menyala di dinding kantor, tanpa repot
-> mengurus banyak vendor? Mia Printing di Pasar Kemis, Tangerang membuat huruf
-> timbul LED sesuai logo Anda, lalu tim kami memasangnya langsung di lokasi,
-> dengan harga yang menyesuaikan anggaran.
-
-**Judul bagian (`H2`)**, 4–10 kata, huruf kapital hanya di awal kalimat. Judul
-membawa pesan atau pertanyaan pembaca, sehingga orang yang hanya memindai judul
-tetap menangkap intinya.
-
-**Bagian harga.** Buka dengan "Jawaban jujurnya: tergantung …", disusul satu
-perbandingan yang mudah dibayangkan. Cara berhematnya harus sungguh
-menguntungkan pembaca, walaupun nilai pesanannya menjadi lebih kecil.
-
-> Mulai dari fasad. Papan tiang bisa menyusul bila toko Anda memang perlu
-> terlihat dari jauh.
-
-**Kalimat sorotan (`Highlight`)**, sekitar 14 kata, dan tetap bermakna bila
-dibaca sendirian.
-
-> Satu tim, satu penawaran: dari file logo sampai logo Anda menyala di dinding.
-
-**Keterangan foto (`caption`)**, 9–19 kata. Tunjukkan apa yang perlu
-diperhatikan, bukan mengulang isi foto.
-
-> Dindingnya bergelombang, barisan hurufnya tetap lurus: huruf timbul buatan Mia
-> Printing untuk Bright Eyewear.
-
-**Teks alternatif (`alt`)**, 90–120 karakter: bendanya, nama klien, warna atau
-keadaannya, dan tempatnya.
-
-**Tanya jawab (`Faq`).** Pertanyaan memakai suara pelanggan. Jawaban langsung di
-kata pertama ("Bisa.", "Tergantung …"), umumnya 15–35 kata.
-
-- Selalu ada: harga, pemasangan atau pengambilan, lama pengerjaan, dan lokasi.
-  Untuk produk yang dipasang, tambahkan pemasangan di luar Tangerang.
-- Sisanya khas layanan itu, mis. "Apakah tahan hujan dan panas?" atau "Logo
-  saya bentuknya rumit. Bisa dibuat huruf timbul?"
-
-**Kotak ajakan (`cta`).** Judulnya "Siap membuat …?", atau "Siap mencetak …?"
-untuk produk cetak, 6–7 kata. Teksnya dua kalimat: apa yang dikirim pembaca,
-lalu apa yang ia terima.
-
-> Kirim file logo dan ukuran dinding lewat WhatsApp. Kami balas dengan saran
-> ukuran dan penawaran harga yang sesuai anggaran perusahaan Anda.
-
-**Pesan WhatsApp.** Pakai `whatsappMessage()` dari `lib/contact.ts`, dibuka
-dengan "saya mau minta penawaran …" dan diikuti tiga isian yang benar-benar
-dibutuhkan admin untuk menghitung harga.
-
-## 7. Yang tetap dan yang harus baru
-
-**Tetap sama di semua artikel**, karena menjadi ciri serinya:
-
-- judul "Ringkasnya", "Bukti nyata: …", dan "Pertanyaan yang sering
-  ditanyakan";
-- pola "Cukup kirim …, sisanya kami yang urus", "Berapa harga …?", dan "Dekat
-  dari … Anda: Mia Printing di Pasar Kemis, Tangerang";
-- "Terjangkau, menyesuaikan anggaran Anda" dan "Jawaban jujurnya: tergantung";
-- tombol "Minta penawaran" dan catatan "Bertanya dulu tidak mengikat."
-
-**Harus ditulis baru:** adegan pembuka, alasan, perbandingan, kalimat sorotan,
-cara berhemat (minimal dua dari tiga), cerita proyek, dan pertanyaan khas
-layanan. Jangan menyalin paragraf dari artikel lain. Pengecualiannya hanya
-jawaban tentang lokasi dan pemasangan di luar Tangerang.
-
-## 8. Foto dan pemasangan di situs
-
-- Siapkan tiga foto asli: satu foto utama yang mendatar, dan dua untuk Bukti
-  nyata. Bila hanya ada dua, pakai satu `Figure` di Bukti nyata. Bila hanya ada
-  satu, jadikan foto utama dan rujuk dari teksnya ("Hasilnya ada di foto paling
-  atas").
-- Tanpa foto asli, minta dulu ke pemilik. Foto stok dan placeholder "CONTOH"
-  tidak dipakai di artikel.
-- Simpan di `public/artikel/<slug>/` dengan nama file yang memuat kata kunci.
-- Foto utama 1600×900 (16:9). Foto isi selebar 1200–1600px; foto yang aslinya
-  lebih kecil jangan diperbesar.
-- `og.jpg` 1200×630 dengan objek utama di tengah, karena WhatsApp kadang
-  memotongnya menjadi persegi.
-- Watermark Mia Printing harus tetap terlihat setelah foto dipotong.
-- Dua foto berdiri memakai `<FigureGrid portrait>`.
-- Pasang juga fotonya di kartu produk (`lib/products.ts`) dengan rasio asli, dan
-  isi `article` agar kartunya menautkan ke artikel. Deskripsi kartu cukup satu
-  kalimat, 6–11 kata.
-- Beri satu tautan ke bagian produk dan satu ke artikel lain yang berkaitan.
-- `readingMinutes` adalah jumlah kata dibagi 200, dibulatkan. `updatedAt` diisi
-  bila isi artikel yang sudah tayang berubah, bukan untuk perbaikan ejaan.
-- Komentar pembuka file memuat pesan utama, pembaca yang dituju, dan data yang
-  sengaja tidak ditulis.
+Contoh gayanya ada di `jasa-papan-nama-toko-tangerang.tsx`. Baca artikel itu
+dulu, baru menulis. Kalau permintaan pemilik berbeda dengan panduan ini, ikuti
+pemilik, lalu perbarui panduannya.
+
+Garis besarnya: tanya dulu, jawab yang paling sering ditanyakan, tunjukkan
+pekerjaannya, bantu pembaca memilih, lalu ajak dengan jelas.
+
+## 1. Tanya dulu
+
+Tulisan yang terasa generik biasanya kekurangan fakta, lalu celahnya diisi gaya
+bahasa. Jadi sebelum menulis, tanyakan ini ke pemilik. Pakai pilihan ganda
+supaya cepat dijawab, dan selalu sediakan pilihan "jangan ditulis".
+
+1. Dari chat yang masuk, apa yang paling sering ditanyakan soal produk ini?
+2. Pelanggan biasanya menyebutnya apa? Nama file foto dari pemilik sering sudah
+   memakai sebutannya sendiri.
+3. Di proyek yang difoto, bagian mana yang dikerjakan Mia Printing?
+4. Bagian mana yang paling merepotkan?
+5. Bahannya apa, berapa lama sampai selesai, dan ada garansinya?
+6. Bagaimana harganya dihitung, dan boleh menulis angkanya?
+
+Angka yang akan menjadi janji, seperti lama pengerjaan dan garansi, tulis dulu
+sebagai kalimat jadi, lalu minta pemilik mengiyakan kalimat itu sebelum tayang.
+
+Kalau bisa, minta juga lima sampai sepuluh chat atau ulasan asli, dengan nama dan
+nomor ditutup. Pakai kata-kata pelanggan dari situ. Jangan simpan chatnya di repo.
+
+Setelah itu perbesar fotonya, dan catat hal yang hanya kelihatan di foto itu.
+Kalau fakta yang terkumpul kurang dari empat, jangan menulis artikel dulu. Cukup
+pasang fotonya di halaman Produk.
+
+## 2. Fakta yang boleh dipakai
+
+| Fakta                                                                           | Untuk                         |
+| ------------------------------------------------------------------------------- | ----------------------------- |
+| Yang paling sering ditanyakan: harga, berapa lama, dan apakah sekalian dipasang | Papan nama toko               |
+| Papan nama di tiang disebut "pole sign"                                         | Reklame                       |
+| Huruf, papan, dan tiangnya dikerjakan sendiri                                   | Pole sign                     |
+| Dibuat dan dipasang tim sendiri                                                 | Huruf timbul LED              |
+| Bagian depan akrilik, sisinya pelat galvanis                                    | Huruf timbul di luar ruangan  |
+| Biasanya 2 sampai 4 minggu, dari harga disetujui sampai terpasang               | Papan nama toko               |
+| Garansi 3 bulan                                                                 | Papan nama toko               |
+| Harga ditaksir per proyek, tidak ada rumus tetap                                | Papan nama toko               |
+| Harga yang diberikan sudah termasuk pasang                                      | Papan nama toko               |
+| Paling merepotkan: memasang di ketinggian                                       | Optik Tangsel, Bright Eyewear |
+| Pesanan diambil di toko                                                         | Produk cetak                  |
+| Admin bantu menyiapkan desain                                                   | Semua produk                  |
+| Bisa datang melihat contoh bahan                                                | Semua produk                  |
+| Penawaran resmi, invoice, dan PO lewat email                                    | Perusahaan                    |
+
+Format file yang diterima ada di `content/faq.tsx`. Alamat, nomor, email, dan jam
+buka dibaca dari `lib/contact.ts`, jangan diketik ulang.
+
+Angka harga dan rincian garansi tidak ditulis. Hal lain yang tidak ada di daftar
+ini ditanyakan dulu ke pemilik. Patokan teknis dan aturan hukum dicek ke sumber
+tepercaya. Dari foto, tulis hanya yang terlihat; benda lain yang ikut terfoto
+tidak diakui sebagai hasil kerja Mia Printing.
+
+## 3. Urutan yang membuat orang terus membaca
+
+Satu artikel membahas satu layanan, dan proyek di foto menjadi contohnya. Bagian
+yang tidak punya isi dilewati. Artikel contoh panjangnya sekitar 650 kata.
+
+1. **Pembuka.** Kalimat pertama menyebut pekerjaan nyata yang paling khas, kalimat
+   berikutnya artinya untuk pembaca. Paling panjang sekitar 50 kata.
+
+   > Untuk Optik Tangsel, kami membuat hurufnya, papannya, sampai mendirikan
+   > tiangnya. Papan nama toko seperti ini biasanya butuh 2 sampai 4 minggu sejak
+   > harganya disetujui, jadi kalau toko Anda punya tanggal buka, pesannya jangan
+   > mepet.
+
+2. **Ringkasnya.** Jawaban untuk pertanyaan yang paling sering masuk, ditaruh di
+   urutan teratas. Kebanyakan orang memindai halaman, jadi jawabannya harus
+   ketemu tanpa membaca semuanya.
+3. **Cerita proyek, dengan foto.** Apa yang dibuat, apa yang merepotkan, apa yang
+   diputuskan, dan apa yang bisa dipelajari pembaca dari situ.
+
+   > Panel merahnya hampir tidak kelihatan, yang terbaca tinggal bagian yang
+   > menyala. … Kalau di logo Anda ada bagian yang penting selain nama, bilang dari
+   > awal supaya bagian itu ikut dibuat menyala.
+
+4. **Harga.** Tanpa angka pun pembaca harus bisa mengira-ngira. Urutkan contohnya
+   dari yang paling hemat sampai yang paling mahal beserta alasannya, lalu beri
+   cara berhemat yang sungguh berguna.
+5. **Bantu memilih, termasuk kapan tidak perlu.** Sebutkan siapa yang belum
+   membutuhkannya, misalnya "jangan pasang pole sign dulu" untuk toko di deretan
+   ruko.
+6. **Cara pesan.** Apa yang dikirim, lalu apa yang mereka terima.
+7. **Lokasi dan tanya jawab.** Tanya jawab hanya untuk yang belum terjawab di atas.
+
+Blok `Comparison`, `Highlight`, dan `FeatureList` sebaiknya tidak dipakai. `Steps`
+hanya kalau urutannya penting dan langkahnya memang banyak.
+
+## 4. Gayanya
+
+Lugas. Kalimat biasa, sopan, langsung ke isinya. Seperti pemilik bengkel yang
+menunjukkan hasil kerjanya, lalu menjawab pertanyaan.
+
+- Pakai "Anda" dan "kami".
+- Pakai kata sehari-hari yang sopan: kalau, kelihatan, bilang, lebih pas.
+- Pilih kata yang bisa dibayangkan. "Scaffolding di pojok kiri foto", bukan
+  "peralatan lengkap".
+- Panjang kalimatnya campur, dan awal kalimatnya jangan sama terus.
+- Berhenti kalau informasinya habis. Tidak perlu kalimat penutup yang manis.
+
+## 5. Yang membuat tulisan terasa generik
+
+Contohnya diambil dari draf.
+
+| Pola                             | Contoh                                                                              | Gantinya                                       |
+| -------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Pertanyaan pancingan di pembuka  | "Toko Anda sering terlewat karena namanya kurang terlihat dari jalan?"              | Sebut pekerjaan nyatanya                       |
+| Kalimat kembar yang puitis       | "Fasad menyapa yang lewat di depan toko. Tiang memanggil yang masih jauh di jalan." | Jelaskan kapan perlu fasad, kapan perlu tiang  |
+| Mengumumkan kejujuran            | "Jawaban jujurnya: tergantung nama dan posisinya."                                  | Urutkan dari yang paling hemat                 |
+| Bukan sekadar ini, melainkan itu | "Bukan sekadar papan nama, melainkan identitas perusahaan"                          | Hapus                                          |
+| Benda bertingkah seperti orang   | "Begitu hari gelap, nama toko Anda sudah bekerja sendiri."                          | "Semua lampu dicoba dulu sebelum kami pulang." |
+| Serba tiga                       | "terlihat jelas, menyala, dan mudah diingat"                                        | Sebut satu yang paling penting                 |
+| Daftar dengan label tebal        | "**Mulai dari fasad.** Papan tiang bisa menyusul …"                                 | Tulis sebagai paragraf biasa                   |
+| Kartu sebelum dan sesudah        | "Nama toko kurang terlihat" lawan "Dengan huruf timbul LED"                         | Hapus                                          |
+| Judul dengan slogan              | "Terbaca di Siang Hari, Menyala di Malam Hari"                                      | "dari Huruf sampai Tiangnya"                   |
+
+Kata yang muncul di hampir semua halaman vendor lain yang kami baca, jadi tidak
+membedakan siapa pun: terbaik, terpercaya, profesional, premium, berkualitas, rapi
+dan presisi, harga terjangkau, konsultasi gratis. Ganti dengan sesuatu yang bisa
+dicek.
+
+Dua tes untuk kalimat yang meragukan:
+
+1. Ganti "Mia Printing" dengan nama vendor lain. Kalau kalimatnya masih cocok, isi
+   dengan fakta atau hapus.
+2. Bayangkan admin mengirim kalimat itu ke pelanggan lewat WhatsApp. Kalau terasa
+   aneh, tulis ulang.
+
+## 6. Judul, SEO, dan foto
+
+- `title` menyebut layanannya dan Tangerang, ditambah satu hal yang nyata. Tanpa
+  slogan.
+- `seoTitle` paling panjang 50 karakter. "| Mia Printing" ditambahkan otomatis.
+- `description` paling panjang 155 karakter, isinya fakta.
+- `readingMinutes` adalah jumlah kata dibagi 200.
+- Utamakan foto proses: huruf sedang dibuat, tiang didirikan, tim memasang di
+  ketinggian. Foto stok dan placeholder "CONTOH" tidak dipakai.
+- Foto utama 1600×900. Foto isi selebar 1200–1600px, dan yang aslinya lebih kecil
+  jangan diperbesar. Dua foto berdiri memakai `<FigureGrid portrait>`.
+- `og.jpg` 1200×630 dengan objek utama di tengah. Watermark tetap kelihatan setelah
+  foto dipotong.
+- `alt` menjelaskan isi foto. Keterangan foto cukup satu atau dua kalimat biasa.
+- Foto yang sama dipasang di kartu produk (`lib/products.ts`), dan `article` diisi
+  supaya kartunya menautkan ke artikel.
+
+Setiap artikel punya kata kunci sendiri supaya tidak berebut tempat di Google.
+Tambahkan baris setiap ada artikel baru:
+
+| Artikel                           | Kata kunci                                |
+| --------------------------------- | ----------------------------------------- |
+| `jasa-huruf-timbul-led-tangerang` | jasa huruf timbul LED Tangerang (kantor)  |
+| `jasa-papan-nama-toko-tangerang`  | jasa papan nama toko Tangerang, pole sign |
 
 Langkah teknisnya ada di komentar `lib/articles.ts`.
 
-## 9. Daftar periksa
+## 7. Sebelum diserahkan
 
-**Isi**
-
-- [ ] Dua kalimat pembuka menjawab apa, di mana, siapa yang mengerjakan, dan
-      harganya.
-- [ ] Dengan membaca judul bagiannya saja, pesannya sudah tertangkap.
-- [ ] Tiga pesan utama ada di pembuka dan kotak Ringkasnya.
-- [ ] Setiap klaim punya sumber, dan tidak ada yang termasuk "belum boleh".
-- [ ] Ada minimal tiga detail yang hanya bisa ditulis dari foto proyek ini.
-- [ ] Tidak ada paragraf yang sama dengan artikel lain.
-
-**Bahasa**
-
-- [ ] Sudah dibaca ulang utuh sebagai teks polos, bukan sebagai kode.
-- [ ] Tidak ada frasa khas yang muncul lebih dari dua kali. (Pernah terjadi:
-      "hari gelap" tiga kali dalam satu draf.)
+- [ ] Dibaca ulang dari awal sampai akhir sebagai teks biasa, bukan sebagai kode.
+- [ ] Pertanyaan yang paling sering masuk sudah terjawab sebelum pembaca
+      menggulir jauh.
+- [ ] Ada satu bagian yang merepotkan, dan satu saran kapan tidak perlu beli.
+- [ ] Setiap fakta ada di bagian 2 atau dijawab langsung oleh pemilik.
+- [ ] Kalimat yang meragukan sudah lewat dua tes di bagian 5.
 - [ ] Perintah ini tidak menampilkan apa pun:
 
 ```bash
-sed '1,/^ \*\//d' content/artikel/<slug>.tsx | grep -nE "terbaik|berkualitas|terpercaya|profesional|murah|nomor satu|solusi|budget|instalasi|customer|plang|signage|[Kk]alau |[Jj]ika |[Aa]pabila |—|[a-z]!"
+sed '1,/^ \*\//d' content/artikel/<slug>.tsx | grep -nEi "jujurnya|bukan sekadar|melainkan|tidak hanya|bukan hanya|siap membuat|di situlah|\bsolusi\b|terbaik|berkualitas|terpercaya|profesional|premium|presisi|terjangkau, |nomor satu|—|[a-z]!"
 ```
 
-**Teknis**
+- [ ] `npm run lint` dan `npm run build` lolos, tampilannya sudah dicek di desktop
+      dan HP.
+- [ ] Hal yang belum pasti sudah ditanyakan langsung ke pemilik. Jangan ditulis di
+      file atau komentar kode, karena repo ini publik.
 
-- [ ] Panjang judul, deskripsi, dan teks alternatif sesuai bagian 6.
-- [ ] Urutan `toc` sama dengan urutan `<H2>`.
-- [ ] Kartu produk menautkan ke artikel, dan artikel menautkan ke produk.
-- [ ] `npm run lint` dan `npm run build` lolos.
-- [ ] Tampilan sudah dicek di desktop dan HP.
-- [ ] Tabel artikel di bagian 4 sudah ditambah.
+## 8. Setelah tayang
 
-## 10. Laporan ke pemilik
+Setiap artikel memakai kalimat pembuka WhatsApp yang berbeda, jadi admin bisa
+menghitung chat dari artikel mana. Sebulan setelah tayang, bandingkan jumlah chat
+itu dengan jumlah kunjungan di Vercel Analytics, dan tanyakan ke admin pertanyaan
+apa yang masih berulang. Pertanyaan yang berulang berarti belum terjawab di
+artikel. Tambahkan jawabannya, lalu isi `updatedAt`.
 
-Setelah artikel jadi, sampaikan hal berikut langsung ke pemilik, bukan di file
-ini atau di komentar kode, karena repo situs ini publik:
+## Dasar panduan ini
 
-1. Hal yang disimpulkan dari foto dan perlu dipastikan, mis. jenis produk atau
-   cara pasangnya.
-2. Nama klien yang disebut, agar pemilik memastikan izinnya.
-3. Data yang akan memperkuat artikel bila tersedia: harga mulai dari, lama
-   pengerjaan, garansi, atau testimoni asli.
-4. Sumber rujukan, bila artikel memuat patokan teknis atau aturan hukum.
+- Kebanyakan pengunjung memindai halaman, bukan membaca kata demi kata. Teks yang
+  ringkas dan tidak melebih-lebihkan lebih mudah dipakai:
+  [NN/g, 1997](https://www.nngroup.com/articles/how-users-read-on-the-web/).
+- Untuk pembeli bisnis, harga adalah informasi yang paling dicari. Kalau tiap
+  pesanan berbeda, tetap beri contoh atau gambaran:
+  [NN/g, 2013](https://www.nngroup.com/articles/show-price/).
+- Kata yang konkret berkaitan dengan pelanggan yang lebih puas dan lebih banyak
+  membeli:
+  [Packard & Berger, 2021](https://schulich.yorku.ca/news/the-secret-to-superior-customer-service-be-concrete/).
+- Pelanggan yang melihat proses kerjanya lebih menghargai hasilnya. Ini diuji di
+  layanan makanan, belum di reklame:
+  [Buell, Kim & Tsay, 2017](https://ideas.repec.org/a/inm/ormnsc/v63y2017i6p1673-1695.html).
+- Cara mengambil kata pelanggan dari ulasan:
+  [Copyhackers](https://copyhackers.com/how-to-do-rapid-fire-review-mining/).
+- Pertanyaan penilaian Google menyebut pengalaman langsung dan isi yang asli:
+  [Google Search Central](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
