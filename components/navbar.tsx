@@ -20,15 +20,13 @@ import { Menu, X } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { NAV_ITEMS } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
-import logoTanpaTagline from "@/public/logo-mia-printing-latar-gelap-tanpa-tagline.svg"
+import logoLatarGelap from "@/public/logo-mia-printing-latar-gelap.svg"
 
 /**
- * Logo untuk latar gelap, tanpa pita tagline "Advertising & Promotion
- * Product": di tinggi Navbar, tulisan tagline terlalu kecil untuk dibaca.
- * Logo lengkap dengan tagline dipakai di Footer. Impor `.svg` bertipe `any`
- * di Next.js, jadi tipenya ditegaskan di sini.
+ * Logo lengkap (dengan tagline) untuk latar gelap, sama dengan di Footer.
+ * Impor `.svg` bertipe `any` di Next.js, jadi tipenya ditegaskan di sini.
  */
-const LOGO: StaticImageData = logoTanpaTagline
+const LOGO: StaticImageData = logoLatarGelap
 
 /**
  * Efek kaca yang dipakai bersama oleh bilah utama dan panel menu mobile.
@@ -112,11 +110,13 @@ export function Navbar({ className, ...props }: ComponentProps<"header">) {
             onNavigate={() => setOpen(false)}
             className="rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-white/50"
           >
+            {/* `h-11` (44px) menyisakan ±6px di atas & bawah dalam bilah
+                setinggi `h-14`. */}
             <Image
               src={LOGO}
               alt="Mia Printing"
               loading="eager"
-              className="h-10 w-auto"
+              className="h-11 w-auto"
             />
           </Link>
 

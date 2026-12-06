@@ -34,7 +34,7 @@ Lalu buka <http://localhost:3000>.
 | `content/`    | Isi artikel, satu file per artikel di `content/artikel/`, dan tanya jawab umum (`faq.tsx`) |
 | `lib/`        | Data dan fungsi bantu yang dipakai bersama                                                |
 | `hooks/`      | React hooks                                                                               |
-| `public/`     | Gambar statis: foto Hero, foto produk di `public/produk/`, foto artikel di `public/artikel/`, `logo.png` (logo untuk data terstruktur), dan logo SVG untuk latar gelap: `logo-mia-printing-latar-gelap.svg` (Footer) dan versi `-tanpa-tagline` (Navbar) |
+| `public/`     | Gambar statis: foto Hero, foto produk di `public/produk/`, foto artikel di `public/artikel/`, `logo.png` (logo untuk data terstruktur), dan `logo-mia-printing-latar-gelap.svg` (logo untuk latar gelap di Navbar & Footer) |
 
 ## Mengubah isi situs
 
@@ -55,11 +55,9 @@ di semua halaman yang memakainya:
   disembunyikan. Beranda dibuat ulang paling lambat sehari sekali
   (`revalidate`), jadi blok musim berganti sendiri.
 - **Tanya jawab umum** (halaman Kontak & Beranda): `content/faq.tsx`.
-- **Logo Navbar & Footer**: `public/logo-mia-printing-latar-gelap*.svg`,
+- **Logo Navbar & Footer**: `public/logo-mia-printing-latar-gelap.svg`,
   hasil tracing otomatis dari logo JPG. Bila file logo asli (AI/CDR/SVG)
-  tersedia, timpa kedua file dengan nama yang sama. Versi `-tanpa-tagline`
-  adalah logo yang sama dengan bingkai (`viewBox`) dipotong di atas pita
-  tagline.
+  untuk latar gelap tersedia, timpa file ini dengan nama yang sama.
 - **Foto produk**: satu file per produk di `public/produk/`; timpa file
   dengan nama yang sama (lebar 1200px). Selain `kaos.webp`, `stiker.webp`,
   `neon-box.webp`, dan `huruf-timbul.webp`, fotonya masih placeholder
