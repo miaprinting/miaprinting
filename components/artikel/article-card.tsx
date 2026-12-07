@@ -1,140 +1,231 @@
 /**
- * Kartu ringkas satu artikel (foto, label, judul, ringkasan, dan tanggal)
- * beserta grid-nya. Seluruh kartu adalah link ke halaman artikelnya.
+ * Artikel sebagai deretan toko.
  *
- * Dipakai di daftar `/artikel` dan bagian "Artikel lainnya" di halaman
- * artikel.
+ * `ArticleStreet` dipakai di halaman daftar: setiap artikel satu toko dengan
+ * papan (fotonya), kanopi, dan etalase kaca berisi judul dan faktanya.
+ * `MoreArticles` dipakai di akhir halaman artikel.
  */
+import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
-import {
-  articlePath,
-  formatArticleDate,
-  type Article,
-} from "@/lib/articles"
+import { WhatsAppIcon } from "@/components/whatsapp-icon"
+import { articlePath, type Article } from "@/lib/articles"
+import { keepTogether } from "@/lib/typography"
 import { cn } from "@/lib/utils"
 
-/**
- * Komponen kartu artikel.
- *
- * @param featured - Tampilan besar, mis. untuk artikel terbaru: mulai `lg`,
- *   foto di kiri dan teks di kanan.
- * @param headingLevel - Tingkat heading judul kartu, disesuaikan dengan
- *   struktur halaman yang memakainya.
- */
-export function ArticleCard({
-  article,
-  featured = false,
-  headingLevel = "h2",
-  className,
-}: {
-  article: Article
-  featured?: boolean
-  headingLevel?: "h2" | "h3"
-  className?: string
-}) {
-  const Heading = headingLevel
+const focusClass =
+  "outline-none focus-visible:ring-4 focus-visible:ring-cyan-600/60 dark:focus-visible:ring-cyan-300/60"
 
-  return (
-    <Link
-      href={articlePath(article.slug)}
-      className={cn(
-        "group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md transition-colors outline-none hover:border-white/20 hover:bg-white/[0.07] focus-visible:ring-3 focus-visible:ring-ring/50",
-        featured && "lg:grid lg:grid-cols-[1.35fr_1fr]",
-        className
-      )}
-    >
-      <div className="overflow-hidden">
-        <Image
-          src={article.cover.image}
-          alt={article.cover.alt}
-          placeholder="blur"
-          sizes={
-            featured
-              ? "(min-width: 1152px) 640px, (min-width: 1024px) 55vw, 100vw"
-              : "(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-          }
-          className={cn(
-            "aspect-video h-auto w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none",
-            featured && "lg:aspect-auto lg:h-full"
-          )}
-        />
-      </div>
-
-      <div
-        className={cn(
-          "flex flex-1 flex-col p-6 sm:p-7",
-          featured && "lg:justify-center lg:p-10"
-        )}
-      >
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-          <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-medium text-foreground/90">
-            {article.category}
-          </span>
-          <time dateTime={article.publishedAt}>
-            {formatArticleDate(article.publishedAt)}
-          </time>
-          {/* Titik pemisah ikut baris waktu baca saat teks turun baris. */}
-          <span>· {article.readingMinutes} menit baca</span>
-        </p>
-        <Heading
-          className={cn(
-            "mt-4 font-heading font-bold tracking-tight text-balance text-foreground",
-            featured ? "text-2xl sm:text-3xl" : "text-xl"
-          )}
-        >
-          {article.title}
-        </Heading>
-        <p className="mt-3 text-pretty text-muted-foreground">
-          {article.excerpt}
-        </p>
-        <span className="mt-6 inline-flex items-center gap-1.5 font-medium text-foreground">
-          Baca selengkapnya
-          <ArrowRight
-            aria-hidden
-            className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
-          />
-        </span>
-      </div>
-    </Link>
-  )
-}
+/** Lebar toko: satu, dua, lalu tiga per baris (jaraknya 1.875rem). */
+const shopWidth =
+  "basis-full sm:basis-[calc((100%-1.875rem)/2)] lg:basis-[calc((100%-3.75rem)/3)]"
 
 /**
- * Grid kartu artikel, sampai tiga kolom mulai `lg`. Bila artikelnya hanya
- * satu, kartunya tampil besar (`featured`) agar barisnya tidak hampir kosong.
+ * Deretan toko. Barisnya tetap penuh berapa pun jumlah artikelnya: `children`
+ * (toko kosong) mengisi sisa baris terakhir.
  *
- * @param headingLevel - Diteruskan ke setiap kartu.
+ * @param eager - `true` bila deretannya di layar pertama: foto baris pertama
+ *   langsung dimuat.
  */
-export function ArticleGrid({
+export function ArticleStreet({
   articles,
-  headingLevel,
+  headingLevel = "h2",
+  eager = false,
+  children,
   className,
 }: {
   articles: Article[]
   headingLevel?: "h2" | "h3"
+  eager?: boolean
+  children?: ReactNode
   className?: string
 }) {
-  const single = articles.length === 1
-
   return (
-    <div
+    <ul
       className={cn(
-        "grid gap-6",
-        !single && "sm:grid-cols-2 lg:grid-cols-3",
+        "flex list-none flex-wrap items-stretch gap-x-7.5 gap-y-16",
         className
       )}
     >
-      {articles.map((article) => (
-        <ArticleCard
+      {articles.map((article, index) => (
+        <ArticleShop
           key={article.slug}
           article={article}
-          featured={single}
           headingLevel={headingLevel}
+          eager={eager && index < 3}
         />
       ))}
-    </div>
+      {children}
+    </ul>
+  )
+}
+
+/** Trotoar di depan satu toko; bersambung dengan toko di sebelahnya. */
+function Pavement() {
+  return (
+    <span
+      aria-hidden
+      className="pavement absolute -inset-x-3.75 top-full block"
+    />
+  )
+}
+
+function ArticleShop({
+  article,
+  headingLevel: Heading,
+  eager,
+}: {
+  article: Article
+  headingLevel: "h2" | "h3"
+  eager: boolean
+}) {
+  const { cover, sign, service } = article
+
+  return (
+    <li
+      data-wall={sign.wall}
+      data-light={sign.light}
+      className={cn("relative flex", shopWidth)}
+    >
+      <Link
+        href={articlePath(article.slug)}
+        className={cn("group flex w-full flex-col rounded-t-sm", focusClass)}
+      >
+        <div className="aspect-video overflow-hidden border-t-12 border-(--awning)">
+          <Image
+            src={cover.image}
+            alt={cover.alt}
+            placeholder="blur"
+            loading={eager ? "eager" : "lazy"}
+            sizes="(min-width: 1024px) 350px, (min-width: 640px) 50vw, 100vw"
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-104 motion-reduce:transition-none"
+          />
+        </div>
+        <div aria-hidden className="awning" />
+        <div className="shop-window -mt-4 flex flex-1 flex-col px-5 pt-9 pb-5">
+          <Heading className="font-heading text-xl leading-tight font-bold tracking-tight text-balance underline-offset-4 group-hover:underline lg:text-[1.375rem]">
+            {keepTogether(article.title)}
+          </Heading>
+          <dl className="mt-4 mb-6 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-[0.9375rem] leading-snug">
+            <dt className="pane-muted">Lama</dt>
+            <dd>{service.duration}</dd>
+            <dt className="pane-muted">Bahan</dt>
+            <dd>{service.material}</dd>
+          </dl>
+          <span className="mt-auto flex h-12 items-center justify-between rounded-full border border-transparent bg-neutral-900 px-5 font-medium text-white dark:border-white/20 dark:bg-white/10">
+            Baca
+            <ArrowRight
+              aria-hidden
+              className="size-4.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+            />
+          </span>
+        </div>
+      </Link>
+      <Pavement />
+    </li>
+  )
+}
+
+/**
+ * Toko kosong di ujung deretan, untuk yang pertanyaannya belum terjawab di
+ * artikel mana pun. Melebar mengisi sisa barisnya.
+ */
+export function EmptyShop({ chatHref }: { chatHref: string }) {
+  return (
+    <li className={cn("relative flex grow", shopWidth)}>
+      <a
+        href={chatHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cn("group flex w-full flex-col rounded-t-sm", focusClass)}
+      >
+        <span
+          aria-hidden
+          className="grid aspect-video max-h-52 place-items-center border-t-12 border-foreground/15 bg-foreground/8 font-heading text-2xl font-bold text-foreground/55 max-sm:hidden"
+        >
+          Ruko kosong
+        </span>
+        <span className="shutter grid flex-1 place-items-center px-5 py-9">
+          <span className="flex max-w-80 flex-col gap-2 rounded-2xl border border-white/80 bg-white/75 p-5 leading-snug text-neutral-900 shadow-lg shadow-black/15 backdrop-blur-md dark:border-white/20 dark:bg-neutral-900/70 dark:text-white">
+            <span className="font-heading text-lg leading-snug font-bold tracking-tight">
+              Ada yang mau ditanyakan soal cetak?
+            </span>
+            <span className="text-[0.9375rem]">
+              Kirim pertanyaannya lewat WhatsApp.
+            </span>
+            <span className="mt-1 flex items-center gap-2 font-semibold text-[#0b6b35] underline-offset-4 group-hover:underline dark:text-[#4ce183]">
+              <WhatsAppIcon className="size-5" />
+              Tanya lewat WhatsApp
+            </span>
+          </span>
+        </span>
+      </a>
+      <Pavement />
+    </li>
+  )
+}
+
+/**
+ * Artikel lain di akhir halaman artikel: satu kartu kaca lebar bila hanya
+ * ada satu, atau deretan toko bila lebih.
+ */
+export function MoreArticles({ articles }: { articles: Article[] }) {
+  const [first] = articles
+  if (!first) return null
+
+  return (
+    <section
+      aria-labelledby="artikel-lainnya"
+      className="mx-auto w-full max-w-6xl px-4 py-18 sm:px-6 sm:py-24"
+    >
+      <h2
+        id="artikel-lainnya"
+        className="font-heading text-2xl font-bold tracking-tight sm:text-3xl"
+      >
+        {articles.length > 1 ? "Artikel lainnya" : "Artikel lain"}
+      </h2>
+      {articles.length > 1 ? (
+        <ArticleStreet articles={articles} headingLevel="h3" className="mt-8" />
+      ) : (
+        <Link
+          href={articlePath(first.slug)}
+          data-light={first.sign.light}
+          className={cn(
+            "glass group mt-8 grid overflow-hidden rounded-3xl md:grid-cols-[1.15fr_1fr]",
+            focusClass
+          )}
+        >
+          <div className="overflow-hidden">
+            <Image
+              src={first.cover.image}
+              alt={first.cover.alt}
+              placeholder="blur"
+              sizes="(min-width: 1152px) 590px, (min-width: 768px) 54vw, 100vw"
+              className="aspect-video h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-104 motion-reduce:transition-none"
+            />
+          </div>
+          <div className="flex flex-col justify-center p-6 sm:p-9">
+            <h3 className="font-heading text-2xl leading-tight font-bold tracking-tight text-balance underline-offset-4 group-hover:underline">
+              {keepTogether(first.title)}
+            </h3>
+            <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 leading-snug">
+              <dt className="text-muted-foreground">Lama</dt>
+              <dd>{first.service.duration}</dd>
+              <dt className="text-muted-foreground">Contoh</dt>
+              <dd>{first.service.examples}</dd>
+            </dl>
+            <span className="mt-6 inline-flex items-center gap-1.5 font-medium">
+              Baca artikelnya
+              <ArrowRight
+                aria-hidden
+                className="size-4.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+              />
+            </span>
+          </div>
+        </Link>
+      )}
+    </section>
   )
 }

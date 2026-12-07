@@ -1,0 +1,742 @@
+/*
+ * Papan nama: gaya khusus halaman artikel.
+ *
+ * Halaman artikel berperilaku seperti muka toko. Judulnya huruf timbul di
+ * dinding, jawabannya di balik kaca etalase, dan satu sakelar mengubah malam
+ * menjadi siang. Dasarnya tetap kaca (glassmorphism) seperti halaman lain:
+ *
+ *   - Malam (bawaan, class `dark` di `<main>`): latar gelap, kaca tipis,
+ *     huruf menyala.
+ *   - Siang: latar terang, kaca putih susu, huruf timbul tanpa nyala.
+ *
+ * Isi file ini berurutan:
+ *   1. Token halaman artikel (latar, kaca, garis) untuk kedua mode.
+ *   2. Warna dinding dan nyala huruf.
+ *   3. Dinding, huruf timbul, dan sakelar.
+ *   4. Etalase di kepala artikel.
+ *   5. Deretan toko di halaman daftar.
+ *   6. Kolom baca.
+ *   7. Gambar garis (biaya, pole sign, kalkulator).
+ *
+ * Saat mode berganti, yang memudar hanya latar dan garis. Warna teks langsung
+ * berganti: warna diwariskan, jadi peralihan di beberapa tingkat akan saling
+ * menunggu dan teksnya lama pudar.
+ *
+ * Komponennya ditulis di `@layer components` supaya class Tailwind tetap bisa
+ * menimpanya. Token sengaja di luar layer, karena harus mengalahkan `.dark`
+ * di `app/globals.css`.
+ */
+
+/* 1. Token halaman artikel ------------------------------------------------ */
+
+.article-page {
+  --background: oklch(0.968 0.007 85);
+  --foreground: oklch(0.2 0.01 70);
+  --muted-foreground: oklch(0.45 0.012 75);
+  --glass-fill: rgb(255 255 255 / 0.58);
+  --glass-line: rgb(255 255 255 / 0.95);
+  --glass-shadow:
+    0 0 0 1px rgb(70 46 12 / 0.07), 0 22px 44px -28px rgb(70 46 12 / 0.45);
+  --line: rgb(58 40 14 / 0.16);
+  --field: rgb(255 255 255 / 0.75);
+  --field-line: rgb(58 40 14 / 0.4);
+  --accent-ink: oklch(0.45 0.1 220);
+  --accent-fill: oklch(0.6 0.11 220 / 0.16);
+  --body-ink: oklch(0.31 0.012 70);
+  --drawing-line: rgb(58 40 14 / 0.72);
+  --drawing-wall: rgb(255 255 255 / 0.85);
+  --drawing-glass: rgb(58 40 14 / 0.1);
+  --drawing-tool: #b4570a;
+  --band: rgb(var(--glow-day));
+  color-scheme: light;
+}
+
+.article-page.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --muted-foreground: oklch(0.74 0 0);
+  --glass-fill: rgb(255 255 255 / 0.05);
+  --glass-line: rgb(255 255 255 / 0.11);
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --line: rgb(255 255 255 / 0.11);
+  --field: rgb(255 255 255 / 0.08);
+  --field-line: rgb(255 255 255 / 0.2);
+  --accent-ink: oklch(0.87 0.12 207);
+  --accent-fill: oklch(0.87 0.12 207 / 0.15);
+  --body-ink: oklch(0.86 0 0);
+  --drawing-line: rgb(255 255 255 / 0.62);
+  --drawing-wall: rgb(255 255 255 / 0.06);
+  --drawing-glass: rgb(255 255 255 / 0.11);
+  --drawing-tool: #ffb454;
+  --band: rgb(var(--glow));
+  color-scheme: dark;
+}
+
+/* 2. Warna dinding dan nyala ---------------------------------------------- */
+
+/* Siang: `--wall-top` ke `--wall-bottom`. Malam: warna dindingnya sendiri
+   (`--wall-night`) kena cahaya huruf (`--glow`), di tengah latar gelap
+   halaman. Warna cokelat diambil dari fasad Bright Eyewear, putih dari
+   dinding kantor PT Global Inti Solusindo. */
+[data-wall="cokelat"] {
+  --wall-top: #ba8141;
+  --wall-bottom: #a26b2c;
+  --wall-night: rgb(96 58 20 / 0.56);
+  --wall-ink: #241402;
+  --seam: rgb(64 32 2 / 0.36);
+  --seam-night: rgb(255 225 190 / 0.09);
+  --drop: rgb(52 26 2 / 0.5);
+  --awning: #8a5518;
+}
+[data-wall="putih"] {
+  --wall-top: #f1f3f1;
+  --wall-bottom: #d2d9d4;
+  --wall-night: rgb(70 82 74 / 0.5);
+  --wall-ink: #0f2a16;
+  --seam: transparent;
+  --seam-night: transparent;
+  --drop: rgb(20 44 26 / 0.32);
+  --awning: #0c8a24;
+}
+[data-wall="merah"] {
+  --wall-top: #cf2a31;
+  --wall-bottom: #a8161c;
+  --wall-night: rgb(128 22 28 / 0.58);
+  --wall-ink: #fff;
+  --seam: rgb(60 0 4 / 0.36);
+  --seam-night: rgb(255 210 210 / 0.08);
+  --drop: rgb(60 0 4 / 0.5);
+  --awning: #a8161c;
+}
+[data-wall="gelap"] {
+  --wall-top: #565b63;
+  --wall-bottom: #383c43;
+  --wall-night: rgb(70 76 88 / 0.52);
+  --wall-ink: #fff;
+  --seam: rgb(0 0 0 / 0.36);
+  --seam-night: rgb(255 255 255 / 0.07);
+  --drop: rgb(0 0 0 / 0.55);
+  --awning: #383c43;
+}
+
+/* Muka, sisi, dan pijar huruf. `--glow` (angka RGB) mewarnai cahaya di
+   sekitarnya: kaca etalase dan latar halaman. `--glow-day` padanannya yang
+   lebih tua, untuk garis dan pita di latar terang. */
+[data-light="putih"] {
+  --face: #fff;
+  --side-1: #e2e2df;
+  --side-2: #b5b4af;
+  --side-3: #807e78;
+  --lit: #fffdf6;
+  --halo-1: rgb(255 248 230 / 0.82);
+  --halo-2: rgb(255 230 190 / 0.5);
+  --halo-3: rgb(255 206 140 / 0.38);
+  --glow: 255 186 96;
+  --glow-day: 190 102 12;
+}
+[data-light="hijau"] {
+  --face: #0c8a24;
+  --side-1: #0a7a20;
+  --side-2: #086419;
+  --side-3: #054011;
+  --lit: #56ff64;
+  --halo-1: rgb(45 255 60 / 0.8);
+  --halo-2: rgb(30 230 50 / 0.48);
+  --halo-3: rgb(20 200 50 / 0.42);
+  --glow: 64 226 104;
+  --glow-day: 12 138 36;
+}
+
+@layer components {
+  /* 3. Dinding, huruf timbul, dan sakelar --------------------------------- */
+
+  /* Panel kaca. Tanpa `backdrop-filter`: di belakangnya hanya ada cahaya
+     `.ambient` yang sudah halus, jadi hasilnya sama dan lebih ringan. Kaca
+     yang menutupi foto, garis, atau teks tetap memakainya. */
+  .glass {
+    border: 1px solid var(--glass-line);
+    background-color: var(--glass-fill);
+    box-shadow: var(--glass-shadow);
+    transition:
+      background-color 0.5s,
+      border-color 0.5s;
+  }
+
+  .wall {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--wall-ink);
+  }
+  .dark .wall {
+    color: var(--foreground);
+  }
+  .wall::before,
+  .wall::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .wall::before {
+    background: linear-gradient(var(--wall-top), var(--wall-bottom));
+  }
+  /* Lapisan malam memudar masuk di atas lapisan siang. Setelah itu lapisan
+     siangnya disembunyikan, supaya tidak mengintip sebagai garis di tepi. */
+  .dark .wall::before {
+    opacity: 0;
+    transition: opacity 0.1s 0.55s;
+  }
+  .wall::after {
+    background:
+      radial-gradient(
+        58% 72% at var(--light-x, 34%) var(--light-y, 34%),
+        rgb(var(--glow) / 0.17),
+        transparent
+      ),
+      radial-gradient(
+        76% 92% at var(--light-x, 34%) var(--light-y, 34%),
+        var(--wall-night),
+        transparent
+      ),
+      var(--background);
+    opacity: 0;
+    transition: opacity 0.55s;
+  }
+  .dark .wall::after {
+    opacity: 1;
+  }
+
+  .wall-seams {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--seam);
+    stroke-width: 2;
+    transition: stroke 0.5s;
+  }
+  .wall-seams path {
+    vector-effect: non-scaling-stroke;
+  }
+  .dark .wall-seams {
+    stroke: var(--seam-night);
+  }
+
+  /* Huruf timbul. Siang: muka, sisi, lalu bayangan. Malam: pijar. */
+  .sign {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--face);
+    text-shadow:
+      0.004em 0.011em 0 var(--side-1),
+      0.008em 0.022em 0 var(--side-1),
+      0.012em 0.033em 0 var(--side-2),
+      0.017em 0.044em 0 var(--side-2),
+      0.022em 0.055em 0 var(--side-3),
+      0.027em 0.066em 0 var(--side-3),
+      0.032em 0.076em 0 var(--side-3),
+      0.13em 0.22em 0.15em var(--drop);
+  }
+  .dark .sign {
+    color: var(--lit);
+    text-shadow:
+      0 0 0.02em var(--lit),
+      0 0 0.14em var(--halo-1),
+      0 0 0.42em var(--halo-2),
+      0 0 1.1em var(--halo-3);
+  }
+  .sign-sub {
+    display: block;
+    margin-top: 0.42em;
+    font-size: 0.5em;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  /* Lampu berkedip sebentar waktu baru dinyalakan. */
+  [data-just-lit] .sign {
+    animation: sign-flicker 0.8s steps(1, end);
+  }
+  @keyframes sign-flicker {
+    0% {
+      opacity: 0.25;
+    }
+    14% {
+      opacity: 1;
+    }
+    22% {
+      opacity: 0.35;
+    }
+    38% {
+      opacity: 1;
+    }
+    46% {
+      opacity: 0.6;
+    }
+    62%,
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Sakelar dinding dari kaca. Bagian yang ditekan pindah ke atas saat
+     lampunya menyala, dan titik penandanya ikut menyala. */
+  .lamp-switch-plate {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    border: 1px solid rgb(255 255 255 / 0.75);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.4);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.8),
+      0 12px 18px -10px rgb(0 0 0 / 0.5);
+    backdrop-filter: blur(10px);
+    transition: background-color 0.3s;
+  }
+  .dark .lamp-switch-plate {
+    border-color: rgb(255 255 255 / 0.22);
+    background: rgb(255 255 255 / 0.1);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 12px 18px -10px rgb(0 0 0 / 0.8);
+  }
+  .lamp-switch-rocker {
+    position: relative;
+    width: 2rem;
+    height: 2.625rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(#fff 50%, #e7e7e2 50%);
+    box-shadow:
+      inset 0 -5px 0 #cfcfc8,
+      0 0 0 1px rgb(0 0 0 / 0.14);
+    transition: box-shadow 0.12s;
+  }
+  .dark .lamp-switch-rocker {
+    background: linear-gradient(#cfd0cc 50%, #f6f6f3 50%);
+    box-shadow:
+      inset 0 5px 0 #a9aaa5,
+      0 0 0 1px rgb(0 0 0 / 0.4);
+  }
+  .lamp-switch-rocker::after {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    left: 50%;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+    background: #b4b4ac;
+    translate: -50% 0;
+  }
+  .dark .lamp-switch-rocker::after {
+    background: #16c437;
+    box-shadow: 0 0 7px 2px rgb(40 230 80 / 0.85);
+  }
+
+  /* 4. Etalase di kepala artikel ------------------------------------------ */
+
+  .storefront {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.65);
+    background-color: rgb(255 255 255 / 0.34);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.7),
+      0 34px 60px -34px rgb(0 0 0 / 0.65);
+    color: oklch(0.2 0.01 70);
+    backdrop-filter: blur(16px) saturate(1.25);
+    transition:
+      background-color 0.5s,
+      border-color 0.5s;
+  }
+  .dark .storefront {
+    border-color: rgb(255 255 255 / 0.16);
+    background-color: rgb(255 255 255 / 0.05);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.16),
+      0 0 90px -20px rgb(var(--glow) / 0.28);
+    color: var(--foreground);
+  }
+
+  /* Kaca jendela: memantulkan langit di siang hari, berlampu di malam hari. */
+  .pane {
+    border-color: rgb(40 28 10 / 0.13);
+    background: linear-gradient(
+      160deg,
+      rgb(255 255 255 / 0.74),
+      rgb(255 255 255 / 0.42)
+    );
+  }
+  .dark .pane {
+    border-color: rgb(255 255 255 / 0.13);
+    background: linear-gradient(
+      175deg,
+      rgb(var(--glow) / 0.17),
+      rgb(var(--glow) / 0.05)
+    );
+  }
+  .pane-muted {
+    color: oklch(0.38 0.012 70);
+  }
+  .dark .pane-muted {
+    color: oklch(0.85 0 0);
+  }
+
+  /* Trotoar di kaki etalase, dengan cahaya toko yang jatuh ke lantai. */
+  .pavement {
+    position: relative;
+    height: 0.875rem;
+    background: #c9c6bf;
+    transition: background-color 0.5s;
+  }
+  .dark .pavement {
+    background: oklch(0.25 0 0);
+  }
+  .spill {
+    pointer-events: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: -1;
+    height: 16rem;
+    background: radial-gradient(
+      46% 100% at 50% 0,
+      rgb(var(--glow) / 0.2),
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 0.55s;
+  }
+  .dark .spill {
+    opacity: 1;
+  }
+
+  /* Cahaya samar di belakang panel kaca. `--tint` (angka RGB) warnanya;
+     bawaannya sewarna nyala huruf. Gradasi, bukan `filter: blur`, supaya
+     ringan digambar di HP. */
+  .ambient {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgb(var(--tint, var(--glow)) / 0.2),
+      rgb(var(--tint, var(--glow)) / 0.08) 55%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  /* 5. Deretan toko di halaman daftar ------------------------------------- */
+
+  .awning {
+    position: relative;
+    z-index: 1;
+    height: 2.875rem;
+    margin-inline: -0.5625rem;
+    filter: drop-shadow(0 7px 6px rgb(0 0 0 / 0.35));
+  }
+  /* `round` membuat belangnya selalu habis pas di kedua ujung. */
+  .awning::before {
+    --edge:
+      linear-gradient(#000 0 0) top / 100% 2rem no-repeat,
+      radial-gradient(25% 100% at 25% 0, #000 97%, transparent) 0 2rem / 3.75rem
+        0.875rem round no-repeat,
+      radial-gradient(25% 100% at 75% 0, #000 97%, transparent) 0 2rem / 3.75rem
+        0.875rem round no-repeat;
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--awning) 50%, #fff 0) 0 0 / 3.75rem
+      100% round;
+    -webkit-mask: var(--edge);
+    mask: var(--edge);
+    transition: filter 0.5s;
+  }
+  .dark .awning::before {
+    filter: brightness(0.58);
+  }
+
+  /* Etalase toko: bingkainya gelap, kacanya menyala di malam hari. */
+  .shop-window {
+    border: 0.375rem solid #2b2420;
+    border-block: 0;
+    background: linear-gradient(
+      165deg,
+      rgb(255 255 255 / 0.86),
+      rgb(255 255 255 / 0.62)
+    );
+    color: oklch(0.2 0.01 70);
+    transition: background-color 0.5s;
+  }
+  .dark .shop-window {
+    border-color: rgb(255 255 255 / 0.1);
+    background: linear-gradient(
+      rgb(var(--glow) / 0.26),
+      rgb(var(--glow) / 0.08)
+    );
+    color: var(--foreground);
+  }
+  .shutter {
+    border: 0.375rem solid #2b2420;
+    border-block: 0;
+    background: repeating-linear-gradient(
+      #c9ccd0 0 0.6875rem,
+      #aeb2b8 0.6875rem 0.8125rem
+    );
+  }
+  .dark .shutter {
+    border-color: rgb(255 255 255 / 0.1);
+    background: repeating-linear-gradient(
+      rgb(255 255 255 / 0.1) 0 0.6875rem,
+      rgb(255 255 255 / 0.03) 0.6875rem 0.8125rem
+    );
+  }
+  .road {
+    position: relative;
+    height: 3.5rem;
+    background: #4b4e54;
+    transition: background-color 0.5s;
+  }
+  .road::after {
+    content: "";
+    position: absolute;
+    inset: 1.625rem 0 auto;
+    height: 0.25rem;
+    background: repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.65) 0 4rem,
+      transparent 4rem 8rem
+    );
+  }
+  .dark .road {
+    background: oklch(0.185 0 0);
+  }
+  .dark .road::after {
+    opacity: 0.28;
+  }
+
+  /* 6. Kolom baca ---------------------------------------------------------- */
+
+  /* Teks di tengah selebar 40rem. Blok ber-class `wide` melebar sampai
+     selebar isi halaman lain (69rem). */
+  .article-body {
+    --pad: 1rem;
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(var(--pad), 1fr)
+      [wide-start] minmax(0, 14.5rem)
+      [text-start] min(40rem, 100% - 2 * var(--pad))
+      [text-end] minmax(0, 14.5rem)
+      [wide-end] minmax(var(--pad), 1fr)
+      [full-end];
+  }
+  .article-body > * {
+    grid-column: text;
+    min-width: 0;
+  }
+  .article-body > .wide {
+    grid-column: wide;
+  }
+  @media (width >= 40rem) {
+    .article-body {
+      --pad: 1.5rem;
+    }
+  }
+
+  /* Catatan pinggir: di samping paragraf sebelumnya bila layarnya lebar. */
+  @media (width >= 72rem) {
+    .article-body > .margin-note {
+      grid-column: text-end / wide-end;
+      align-self: end;
+    }
+  }
+
+  /* 7. Gambar garis ------------------------------------------------------- */
+
+  .drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: none;
+    stroke: var(--drawing-line);
+    stroke-width: 2;
+  }
+  .drawing-wall {
+    fill: var(--drawing-wall);
+  }
+  /* Dinding tempat hurufnya dipasang: di siang hari berwarna, supaya huruf
+     putih tetap terbaca. */
+  .drawing-facade {
+    fill: var(--wall-top);
+  }
+  .dark .drawing-facade {
+    fill: var(--drawing-wall);
+  }
+  .drawing-glass {
+    fill: var(--drawing-glass);
+    stroke-width: 1.5;
+  }
+  .drawing-facade ~ .drawing-glass {
+    fill: rgb(255 255 255 / 0.5);
+  }
+  .dark .drawing-facade ~ .drawing-glass {
+    fill: var(--drawing-glass);
+  }
+  /* Papan dan hurufnya menyala di malam hari, sewarna nyala artikelnya. */
+  .drawing-board {
+    fill: var(--wall-ink);
+    stroke: none;
+  }
+  .dark .drawing-board {
+    fill: rgb(var(--glow) / 0.24);
+    stroke: rgb(var(--glow) / 0.95);
+    stroke-width: 1.5;
+    filter: drop-shadow(0 0 7px rgb(var(--glow) / 0.7));
+  }
+  .drawing-board[data-off] {
+    fill: var(--drawing-glass);
+    stroke: var(--drawing-line);
+    stroke-width: 1.5;
+    filter: none;
+  }
+  .drawing-sign {
+    fill: #fff;
+    stroke: none;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-anchor: middle;
+  }
+  .drawing-letters {
+    fill: var(--face);
+    stroke: none;
+    filter: drop-shadow(1px 2px 1px var(--drop));
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-anchor: middle;
+  }
+  .dark .drawing-letters {
+    fill: var(--lit);
+    filter: drop-shadow(0 0 5px var(--halo-1))
+      drop-shadow(0 0 16px var(--halo-2));
+  }
+  .drawing-logo {
+    fill: none;
+    stroke: var(--face);
+  }
+  .dark .drawing-logo {
+    stroke: var(--lit);
+    filter: drop-shadow(0 0 5px var(--halo-1))
+      drop-shadow(0 0 16px var(--halo-2));
+  }
+  .drawing-tool {
+    stroke: var(--drawing-tool);
+    stroke-width: 3;
+  }
+  .drawing-thin {
+    stroke-width: 1.6;
+  }
+  .drawing-pole {
+    stroke-width: 9;
+  }
+  .drawing-ground {
+    stroke-width: 3;
+  }
+  .drawing-person {
+    fill: var(--foreground);
+    stroke: none;
+  }
+  .drawing-tree {
+    fill: rgb(88 148 92 / 0.45);
+    stroke-width: 1.5;
+  }
+  .drawing-sight {
+    stroke: var(--accent-ink);
+    stroke-width: 2.4;
+    stroke-dasharray: 7 6;
+  }
+  .drawing-blocked {
+    stroke: #e5484d;
+    stroke-width: 4;
+  }
+  .drawing-measure {
+    stroke: var(--accent-ink);
+    stroke-width: 1.6;
+  }
+  .drawing-label {
+    fill: var(--foreground);
+    stroke: none;
+    font-size: 14px;
+  }
+  @media (width < 40rem) {
+    .drawing-label {
+      font-size: 17px;
+    }
+  }
+
+  /* Penggeser di atas mistar; garis mistarnya digambar `RulerSlider`. */
+  .ruler-range {
+    --thumb: 1.75rem;
+    display: block;
+    width: 100%;
+    height: 2.75rem;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  .ruler-range::-webkit-slider-runnable-track {
+    height: 2px;
+    background: var(--drawing-line);
+  }
+  .ruler-range::-moz-range-track {
+    height: 2px;
+    background: var(--drawing-line);
+  }
+  .ruler-range::-webkit-slider-thumb {
+    width: var(--thumb);
+    height: var(--thumb);
+    margin-top: calc(1px - var(--thumb) / 2);
+    border: 3px solid #fff;
+    border-radius: 50%;
+    appearance: none;
+    background: var(--accent-ink);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.25),
+      0 4px 10px rgb(0 0 0 / 0.35);
+  }
+  .ruler-range::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--accent-ink);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.25),
+      0 4px 10px rgb(0 0 0 / 0.35);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-just-lit] .sign {
+      animation: none;
+    }
+    .glass,
+    .dark .wall::before,
+    .wall::after,
+    .wall-seams,
+    .storefront,
+    .spill,
+    .pavement,
+    .shop-window,
+    .road {
+      transition: none;
+    }
+  }
+}

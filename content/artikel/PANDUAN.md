@@ -67,19 +67,21 @@ tidak diakui sebagai hasil kerja Mia Printing.
 Satu artikel membahas satu layanan, dan proyek di foto menjadi contohnya. Bagian
 yang tidak punya isi dilewati. Artikel contoh panjangnya sekitar 650 kata.
 
-1. **Pembuka.** Kalimat pertama menyebut pekerjaan nyata yang paling khas, kalimat
-   berikutnya artinya untuk pembaca. Paling panjang sekitar 50 kata.
+1. **Tiga jawaban** (`answers`). Jawaban untuk pertanyaan yang paling sering masuk,
+   tampil di kepala artikel di samping foto. Kebanyakan orang memindai halaman, jadi
+   jawabannya harus ketemu tanpa menggulir. Tulis pertanyaannya seperti di chat
+   ("Berapa lama?"), lalu jawab dengan beberapa kata dan satu kalimat pelengkap.
+2. **Pembuka** (`intro`). Kalimat pertama menyebut pekerjaan nyata yang paling khas,
+   kalimat berikutnya artinya untuk pembaca. Paling panjang sekitar 50 kata.
 
    > Untuk Optik Tangsel, kami membuat hurufnya, papannya, sampai mendirikan
    > tiangnya. Papan nama toko seperti ini biasanya butuh 2 sampai 4 minggu sejak
    > harganya disetujui, jadi kalau toko Anda punya tanggal buka, pesannya jangan
    > mepet.
 
-2. **Ringkasnya.** Jawaban untuk pertanyaan yang paling sering masuk, ditaruh di
-   urutan teratas. Kebanyakan orang memindai halaman, jadi jawabannya harus
-   ketemu tanpa membaca semuanya.
 3. **Cerita proyek, dengan foto.** Apa yang dibuat, apa yang merepotkan, apa yang
-   diputuskan, dan apa yang bisa dipelajari pembaca dari situ.
+   diputuskan, dan apa yang bisa dipelajari pembaca dari situ. Pasang fotonya tepat
+   di dekat kalimat yang membahasnya.
 
    > Panel merahnya hampir tidak kelihatan, yang terbaca tinggal bagian yang
    > menyala. … Kalau di logo Anda ada bagian yang penting selain nama, bilang dari
@@ -92,10 +94,30 @@ yang tidak punya isi dilewati. Artikel contoh panjangnya sekitar 650 kata.
    membutuhkannya, misalnya "jangan pasang pole sign dulu" untuk toko di deretan
    ruko.
 6. **Cara pesan.** Apa yang dikirim, lalu apa yang mereka terima.
-7. **Lokasi dan tanya jawab.** Tanya jawab hanya untuk yang belum terjawab di atas.
+7. **Tanya jawab.** Hanya untuk yang belum terjawab di atas.
 
-Blok `Comparison`, `Highlight`, dan `FeatureList` sebaiknya tidak dipakai. `Steps`
-hanya kalau urutannya penting dan langkahnya memang banyak.
+Ajakan chat, alamat, dan jam buka tampil otomatis di akhir halaman dari `cta` dan
+`lib/contact.ts`.
+
+Blok yang tersedia, semuanya di `components/artikel/`:
+
+| Blok                 | Untuk                                                   |
+| -------------------- | ------------------------------------------------------- |
+| `H2`, `P`            | Judul bagian dan paragraf                               |
+| `MarginNote`         | Catatan pendek di samping paragraf, satu per bagian     |
+| `Photo`, `PhotoPair` | Satu atau dua foto berpenanda                           |
+| `Checklist`          | Yang perlu dikirim pembaca                              |
+| `Faq`                | Tanya jawab                                             |
+| `OrderForm`          | Formulir penyusun pesan WhatsApp, isiannya dari `order` |
+| `Schedule`           | Jadwal mundur dari tanggal yang diinginkan pembaca      |
+| `TryName`            | Nama pembaca sebagai huruf timbul                       |
+| `CostDrawing`        | Papan nama toko: urutan biaya dari yang paling hemat    |
+| `PoleSignDrawing`    | Papan nama toko: kapan perlu pole sign                  |
+| `LetterHeightTool`   | Papan nama toko: tinggi huruf dari jarak baca           |
+| `LetterCount`        | Huruf timbul di kantor: jumlah huruf                    |
+| `WallFitTool`        | Huruf timbul di kantor: muat atau tidak di dindingnya   |
+
+Pakai alat bantu hanya kalau menjawab pertanyaan yang memang dibahas di bagian itu.
 
 ## 4. Gayanya
 
@@ -146,8 +168,15 @@ Dua tes untuk kalimat yang meragukan:
 - `readingMinutes` adalah jumlah kata dibagi 200.
 - Utamakan foto proses: huruf sedang dibuat, tiang didirikan, tim memasang di
   ketinggian. Foto stok dan placeholder "CONTOH" tidak dipakai.
-- Foto utama 1600×900. Foto isi selebar 1200–1600px, dan yang aslinya lebih kecil
-  jangan diperbesar. Dua foto berdiri memakai `<FigureGrid portrait>`.
+- `cover` 1600×900, untuk kartu artikel dan Google.
+- `hero.image` potongan yang menonjolkan pekerjaannya, kira-kira dua kali lebih lebar
+  dari tingginya, dan `hero.full` foto utuhnya untuk tombol perbesar. Foto isi
+  selebar 800–1300px; yang aslinya lebih kecil jangan diperbesar.
+- Potong benda yang bukan pekerjaan Mia Printing. Nama dan logo klien jangan
+  terpotong tepi foto, dan tetap terbaca setelah diberi penanda, label, dan tombol.
+- Penanda (`points`) menyebut bagian yang sedang dibahas, dua sampai empat per foto.
+  Angkanya persen dari lebar dan tinggi foto.
+- `sign` menentukan dinding dan warna nyala judulnya. Pilih yang senada dengan foto.
 - `og.jpg` 1200×630 dengan objek utama di tengah. Watermark tetap kelihatan setelah
   foto dipotong.
 - `alt` menjelaskan isi foto. Keterangan foto cukup satu atau dua kalimat biasa.
@@ -171,6 +200,9 @@ Langkah teknisnya ada di komentar `lib/articles.ts`.
       menggulir jauh.
 - [ ] Ada satu bagian yang merepotkan, dan satu saran kapan tidak perlu beli.
 - [ ] Setiap fakta ada di bagian 2 atau dijawab langsung oleh pemilik.
+- [ ] Kalimat yang menunjuk foto, misalnya "di foto ini", berada tepat di dekat foto
+      yang dimaksud.
+- [ ] Nama dan logo klien di foto utuh di laptop, tablet, dan HP.
 - [ ] Kalimat yang meragukan sudah lewat dua tes di bagian 5.
 - [ ] Perintah ini tidak menampilkan apa pun:
 
@@ -179,7 +211,7 @@ sed '1,/^ \*\//d' content/artikel/<slug>.tsx | grep -nEi "jujurnya|bukan sekadar
 ```
 
 - [ ] `npm run lint` dan `npm run build` lolos, tampilannya sudah dicek di desktop
-      dan HP.
+      dan HP, di mode malam dan siang (sakelar di samping judul).
 - [ ] Hal yang belum pasti sudah ditanyakan langsung ke pemilik. Jangan ditulis di
       file atau komentar kode, karena repo ini publik.
 

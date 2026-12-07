@@ -90,6 +90,10 @@ export function Navbar({ className, ...props }: ComponentProps<"header">) {
         // kosong di sekitar pil tidak menghalangi klik ke konten di bawahnya;
         // bilah & panel mengaktifkannya kembali dengan `pointer-events-auto`.
         "pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6",
+        // Di halaman artikel, Navbar minggir selama pembaca menggulir ke
+        // bawah (`data-reading` dari `ReadingBar`), kecuali menunya sedang
+        // terbuka atau ada isinya yang sedang difokus.
+        "transition-transform duration-300 motion-reduce:transition-none in-data-[reading=down]:not-focus-within:not-has-aria-expanded:-translate-y-24",
         className
       )}
       {...props}

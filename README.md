@@ -30,7 +30,7 @@ Lalu buka <http://localhost:3000>.
 | Folder        | Isi                                                                                       |
 | ------------- | ----------------------------------------------------------------------------------------- |
 | `app/`        | Halaman: beranda, `produk/`, `artikel/`, `kontak/`, `tentang/`, halaman 404 (`not-found.tsx`), dan root layout |
-| `components/` | Komponen UI. `ui/` dibuat oleh CLI shadcn; `beranda/` bagian-bagian Beranda; `kontak/` halaman Kontak (peta, jam buka, dan gaya tombolnya juga dipakai Beranda); `artikel/` blok penyusun artikel |
+| `components/` | Komponen UI. `ui/` dibuat oleh CLI shadcn; `beranda/` bagian-bagian Beranda; `kontak/` halaman Kontak (peta, jam buka, dan gaya tombolnya juga dipakai Beranda); `artikel/` kepala, isi, alat bantu, dan penutup halaman artikel, beserta gayanya (`sign.css`) |
 | `content/`    | Isi artikel, satu file per artikel di `content/artikel/` beserta panduan menulisnya (`PANDUAN.md`), dan tanya jawab umum (`faq.tsx`) |
 | `lib/`        | Data dan fungsi bantu yang dipakai bersama                                                |
 | `hooks/`      | React hooks                                                                               |
@@ -69,6 +69,8 @@ di semua halaman yang memakainya:
   link dibagikan. Halaman, sitemap, dan data terstruktur (schema.org)
   artikel baru dibuat otomatis. Langkah lengkapnya ada di komentar
   `lib/articles.ts`, dan gaya tulisannya di `content/artikel/PANDUAN.md`.
+  Halaman artikel punya mode malam (bawaan) dan siang. Warna kedua mode,
+  dinding, dan nyala hurufnya diatur di `components/artikel/sign.css`.
 
 Alamat lama `/portofolio` dan `/layanan` dialihkan permanen ke `/produk`
 (lihat `next.config.ts`).

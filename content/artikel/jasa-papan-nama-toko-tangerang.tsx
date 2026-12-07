@@ -4,7 +4,7 @@
  *
  * Pembaca: pemilik toko yang mau memasang atau mengganti papan nama. Yang
  * paling sering ia tanyakan lewat WhatsApp: harganya, berapa lama, dan apakah
- * sekalian dipasang. Ketiganya dijawab di pembuka dan kotak Ringkasnya.
+ * sekalian dipasang. Ketiganya dijawab di kepala artikel (`answers`).
  *
  * Gaya tulisannya menjadi contoh untuk artikel lain (lihat `PANDUAN.md` di
  * folder ini). Bahan, lama pengerjaan, garansi, dan lingkup kerja berasal dari
@@ -20,51 +20,141 @@ import type { Article } from "@/lib/articles"
 import {
   Checklist,
   Faq,
-  FigureGrid,
   H2,
-  KeyFacts,
+  MarginNote,
   P,
-  ShopLocation,
+  Photo,
+  PhotoPair,
 } from "@/components/artikel/article-blocks"
-import { CONTACT, emailHref, whatsappMessage } from "@/lib/contact"
+import { CostDrawing } from "@/components/artikel/cost-drawing"
+import { LetterHeightTool } from "@/components/artikel/letter-height-tool"
+import { OrderForm } from "@/components/artikel/order-form"
+import { PoleSignDrawing } from "@/components/artikel/pole-sign-drawing"
+import { Schedule } from "@/components/artikel/schedule"
+import { TryName } from "@/components/artikel/try-name"
+import { CONTACT, emailHref } from "@/lib/contact"
+import { UNKNOWN } from "@/lib/order"
 
+import bright from "@/public/artikel/jasa-papan-nama-toko-tangerang/bright-eyewear.webp"
+import brightDekat from "@/public/artikel/jasa-papan-nama-toko-tangerang/bright-eyewear-dekat.webp"
+import brightRangka from "@/public/artikel/jasa-papan-nama-toko-tangerang/bright-eyewear-rangka.webp"
 import fasadMalam from "@/public/artikel/jasa-papan-nama-toko-tangerang/huruf-timbul-toko-menyala-malam.webp"
 import papanFasad from "@/public/artikel/jasa-papan-nama-toko-tangerang/papan-nama-toko-huruf-timbul.webp"
 import poleSign from "@/public/artikel/jasa-papan-nama-toko-tangerang/pole-sign-optik-tangsel.webp"
+import poleSignDekat from "@/public/artikel/jasa-papan-nama-toko-tangerang/pole-sign-optik-tangsel-dekat.webp"
 
-/** Pesan WhatsApp untuk semua tombol chat di artikel ini. */
-const WHATSAPP_MESSAGE = whatsappMessage(
-  "saya mau tanya harga papan nama untuk toko saya.",
-  ["Nama toko:", "Dipasang di (fasad / tiang):", "Alamat toko:"]
-)
+const ALT_BRIGHT =
+  "Huruf timbul putih Bright Eyewear dengan ikon kacamata di fasad toko berwarna cokelat keemasan, hasil kerja Mia Printing"
 
 export const article: Article = {
   slug: "jasa-papan-nama-toko-tangerang",
   title: "Jasa Papan Nama Toko di Tangerang, dari Huruf sampai Tiangnya",
+  name: "Papan nama toko",
   seoTitle: "Jasa Papan Nama Toko & Pole Sign Tangerang",
   description:
     "Huruf timbul LED dan pole sign untuk toko. Huruf, papan, sampai tiangnya dikerjakan Mia Printing di Pasar Kemis, Tangerang. Estimasi 2 sampai 4 minggu.",
-  excerpt:
-    "Untuk Optik Tangsel, kami membuat hurufnya, papannya, sampai mendirikan tiangnya. Papan nama toko seperti ini biasanya butuh 2 sampai 4 minggu sejak harganya disetujui, jadi kalau toko Anda punya tanggal buka, pesannya jangan mepet. Toko kami di Pasar Kemis, Tangerang. Di bawah ini cerita dua proyeknya dan apa yang membuat harganya beda.",
+  intro:
+    "Untuk Optik Tangsel, kami membuat hurufnya, papannya, sampai mendirikan tiangnya. Papan nama toko seperti ini biasanya butuh 2 sampai 4 minggu sejak harganya disetujui, jadi kalau toko Anda punya tanggal buka, pesannya jangan mepet. Toko kami di Pasar Kemis, Tangerang.",
   category: "Layanan",
   line: "reklame",
   publishedAt: "2026-12-06",
   updatedAt: "2026-12-07",
   readingMinutes: 3,
-  cover: {
-    image: papanFasad,
-    alt: "Huruf timbul putih Bright Eyewear dengan ikon kacamata di fasad toko berwarna cokelat keemasan, hasil kerja Mia Printing",
-    caption:
-      "Bright Eyewear. Dindingnya bergelombang, jadi hurufnya dipasang di rangka.",
+  // Senada dengan fasad cokelat dan huruf putih Bright Eyewear.
+  sign: { wall: "cokelat", light: "putih" },
+  answers: [
+    {
+      question: "Harganya berapa?",
+      answer: "Ditaksir per proyek",
+      detail: "Sudah termasuk pasang.",
+    },
+    {
+      question: "Berapa lama?",
+      answer: "2 sampai 4 minggu",
+      detail: "Biasanya, sejak harga disetujui sampai terpasang.",
+    },
+    {
+      question: "Sekalian dipasang?",
+      answer: "Ya, oleh tim kami",
+      detail: "Termasuk mendirikan tiangnya.",
+    },
+  ],
+  hero: {
+    image: brightDekat,
+    full: bright,
+    alt: ALT_BRIGHT,
+    subject: "Bright Eyewear",
+    points: [
+      {
+        x: 49.4,
+        y: 75,
+        labelX: 29,
+        labelY: 21,
+        labelWidth: 12,
+        text: "Hurufnya di rangka, tidak menempel ke dinding",
+      },
+      {
+        x: 55.5,
+        y: 32,
+        labelX: 66,
+        labelY: 13,
+        text: "Dindingnya bergelombang",
+      },
+      {
+        x: 69,
+        y: 70,
+        labelX: 80,
+        labelY: 47,
+        text: "Ikon kacamata dari bahan yang sama dengan huruf",
+      },
+    ],
   },
+  cover: { image: papanFasad, alt: ALT_BRIGHT },
   ogImage: "/artikel/jasa-papan-nama-toko-tangerang/og.jpg",
-  // Senada dengan fasad cokelat keemasan di foto utama.
-  glow: "bg-amber-500/20",
+  service: {
+    price: "ditaksir per proyek, sudah termasuk pasang",
+    duration: "2 sampai 4 minggu",
+    material: "Akrilik, sisinya pelat galvanis",
+    warranty: "3 bulan",
+    examples: "Optik Tangsel dan Bright Eyewear",
+  },
+  order: {
+    opening: "saya mau tanya harga papan nama untuk toko saya.",
+    fields: [
+      {
+        id: "name",
+        type: "text",
+        label: "Nama toko",
+        line: "Nama toko",
+        placeholder: "Optik Tangsel",
+      },
+      {
+        id: "place",
+        type: "choice",
+        label: "Dipasang di",
+        line: "Dipasang di",
+        options: ["Fasad", "Tiang", UNKNOWN],
+      },
+      {
+        id: "address",
+        type: "text",
+        label: "Alamat toko",
+        line: "Alamat toko",
+        placeholder: "Jalan dan kecamatannya",
+      },
+      {
+        id: "date",
+        type: "date",
+        label: "Tanggal buka toko, kalau ada",
+        line: "Tanggal buka",
+      },
+    ],
+  },
   cta: {
     title: "Kirim foto tokonya, kami taksir harganya",
     text: "Sertakan logo dan alamatnya. Kami balas dengan saran ukuran dan harganya, sudah termasuk pasang.",
-    whatsappMessage: WHATSAPP_MESSAGE,
-    button: "Tanya harga",
+    visit:
+      "Silakan datang untuk melihat contoh bahan atau konsultasi ukuran. Kalau toko Anda tidak bisa ditinggal, kirim saja semuanya lewat WhatsApp, nanti tim kami yang datang memasang.",
     note: "Tanya dulu juga boleh.",
   },
   toc: [
@@ -76,7 +166,6 @@ export const article: Article = {
       title: "Kapan tidak perlu pole sign",
     },
     { id: "cara-pesan", title: "Cara pesan" },
-    { id: "lokasi", title: "Toko kami di Pasar Kemis, Tangerang" },
     { id: "tanya-jawab", title: "Tanya jawab" },
   ],
   Body,
@@ -87,49 +176,56 @@ function Body() {
 
   return (
     <>
-      <KeyFacts
-        title="Ringkasnya"
-        items={[
-          {
-            label: "Harga",
-            value: <a href="#harga">Ditaksir per proyek, ini yang memengaruhi</a>,
-          },
-          {
-            label: "Lama pengerjaan",
-            value: "Biasanya 2 sampai 4 minggu, sampai terpasang",
-          },
-          {
-            label: "Pemasangan",
-            value: "Oleh tim kami, termasuk mendirikan tiang",
-          },
-          { label: "Bahan huruf", value: "Akrilik, sisinya pelat galvanis" },
-          { label: "Garansi", value: "3 bulan" },
-          {
-            label: "Lokasi kami",
-            value: <a href="#lokasi">Pasar Kemis, Kabupaten Tangerang</a>,
-          },
-        ]}
-      />
-
       <H2 id="optik-tangsel">Optik Tangsel, di fasad dan di tiang</H2>
       <P>
         Nama Optik Tangsel dipasang di dua tempat. Yang di fasad lengkap dengan
         garis oval dari logonya. Yang di tiang hanya nama, jadi hurufnya bisa
         dibuat sebesar papannya.
       </P>
-      <FigureGrid
-        portrait
-        items={[
+      <PhotoPair
+        photos={[
           {
-            image: poleSign,
+            image: poleSignDekat,
+            full: poleSign,
             alt: "Pole sign Optik Tangsel dengan huruf timbul putih di atas papan merah, buatan Mia Printing, difoto siang hari",
             caption:
               "Pole sign-nya di siang hari. Huruf, papan, dan tiangnya kami yang buat.",
+            zoomClassName: "top-auto bottom-3",
+            points: [
+              { x: 40, y: 24, labelX: 22, labelY: 12, text: "Huruf" },
+              { x: 91, y: 14, labelX: 74, labelY: 6, text: "Papan" },
+              { x: 58, y: 63, labelX: 78, labelY: 63, text: "Tiang" },
+              {
+                x: 9,
+                y: 80,
+                labelX: 29,
+                labelY: 92,
+                text: "Scaffolding untuk fasad",
+              },
+            ],
           },
           {
             image: fasadMalam,
+            full: fasadMalam,
             alt: "Huruf timbul LED Optik Tangsel dan garis ovalnya menyala putih di fasad toko pada malam hari",
             caption: "Fasadnya di malam hari.",
+            zoomClassName: "top-auto bottom-3",
+            points: [
+              {
+                x: 55,
+                y: 28.5,
+                labelX: 34,
+                labelY: 13,
+                text: "Garis oval ikut menyala",
+              },
+              {
+                x: 93,
+                y: 62,
+                labelX: 58,
+                labelY: 80,
+                text: "Panel merah, hampir hilang",
+              },
+            ],
           },
         ]}
       />
@@ -140,31 +236,72 @@ function Body() {
       <P>
         Lalu coba lihat foto malamnya. Panel merahnya hampir tidak kelihatan,
         yang terbaca tinggal bagian yang menyala. Garis ovalnya ikut diberi
-        lampu, jadi bentuk logonya tetap utuh. Kalau di logo Anda ada bagian
-        yang penting selain nama, bilang dari awal supaya bagian itu ikut
-        dibuat menyala.
+        lampu, jadi bentuk logonya tetap utuh.
       </P>
+      <MarginNote>
+        Kalau di logo Anda ada bagian yang penting selain nama, bilang dari
+        awal supaya bagian itu ikut dibuat menyala.
+      </MarginNote>
 
       <H2 id="bright-eyewear">Bright Eyewear, dindingnya bergelombang</H2>
       <P>
-        Fotonya yang paling atas. Kalau ditempel langsung ke dinding seperti
-        itu, hurufnya ada yang maju dan ada yang mundur. Jadi kami pasang di
-        rangka yang berdiri di depan dinding. Rangkanya tipis dan gelap, baru
-        kelihatan kalau fotonya diperbesar. Ikon kacamatanya dibuat dari bahan
-        yang sama dengan huruf.
+        Kalau ditempel langsung ke dinding seperti itu, hurufnya ada yang maju
+        dan ada yang mundur. Jadi kami pasang di rangka yang berdiri di depan
+        dinding.
       </P>
+      <Photo
+        image={brightRangka}
+        alt="Huruf Bright Eyewear dari dekat, dengan rangka tipis dan gelap di belakangnya"
+        caption="Foto yang sama dengan di atas, diperbesar."
+        points={[
+          {
+            x: 29,
+            y: 35,
+            labelX: 29,
+            labelY: 12,
+            text: "Rangka di belakang huruf",
+          },
+          { x: 51.7, y: 94, labelX: 64, labelY: 94, text: "Kaki rangkanya" },
+          { x: 78, y: 23, labelX: 62, labelY: 12, text: "Ikon kacamata" },
+        ]}
+      />
+      <P>
+        Rangkanya tipis dan gelap, baru kelihatan kalau fotonya diperbesar.
+        Ikon kacamatanya dibuat dari bahan yang sama dengan huruf.
+      </P>
+
+      <TryName
+        title="Coba nama toko Anda"
+        label="Nama toko"
+        example="Toko Anda"
+        wall="cokelat"
+        light="putih"
+      />
 
       <H2 id="harga">Yang membuat harganya beda</H2>
       <P>
         Harganya kami taksir per proyek, dari jumlah huruf, tingginya, dan
         seberapa repot memasangnya.
       </P>
-      <P>
-        Yang paling hemat itu nama pendek di fasad yang masih terjangkau
-        tangga. Di lantai dua atau tiga lebih mahal, karena perlu scaffolding
-        dan pasangnya lebih lama. Pole sign paling mahal, karena papan dan
-        tiangnya ikut dibuat.
-      </P>
+      <CostDrawing
+        levels={[
+          {
+            note: "Paling hemat",
+            title: "Nama pendek di fasad",
+            text: "Yang masih terjangkau tangga.",
+          },
+          {
+            note: "Lebih mahal",
+            title: "Di lantai dua atau tiga",
+            text: "Perlu scaffolding dan pasangnya lebih lama.",
+          },
+          {
+            note: "Paling mahal",
+            title: "Pole sign",
+            text: "Papan dan tiangnya ikut dibuat.",
+          },
+        ]}
+      />
       <P>
         Kalau anggarannya terbatas, pasang nama tokonya saja. Nomor telepon dan
         daftar layanan tidak akan terbaca dari jalan, jadi lebih pas dibuat{" "}
@@ -173,28 +310,22 @@ function Body() {
         ukuran yang masuk.
       </P>
       {email && (
-        <P>
+        <MarginNote>
           Penawaran resmi dan invoice untuk perusahaan kami kirim lewat email{" "}
           <a href={emailHref(email)}>{email}</a>.
-        </P>
+        </MarginNote>
       )}
 
       <H2 id="kapan-tidak-perlu-pole-sign">Kapan tidak perlu pole sign</H2>
-      <P>
-        Kalau toko Anda di deretan ruko dan orang lewat persis di depannya,
-        jangan pasang pole sign dulu. Papan nama di fasad sudah cukup, dan
-        uangnya lebih berguna untuk memperbesar huruf.
-      </P>
-      <P>
-        Pole sign baru terasa gunanya kalau bangunannya agak masuk dari jalan
-        atau tertutup pohon, sehingga tulisan di fasad baru terbaca setelah
-        orang sampai di depan.
-      </P>
-      <P>
+      <PoleSignDrawing
+        facade="Kalau toko Anda di deretan ruko dan orang lewat persis di depannya, jangan pasang pole sign dulu. Papan nama di fasad sudah cukup, dan uangnya lebih berguna untuk memperbesar huruf."
+        pole="Pole sign baru terasa gunanya kalau bangunannya agak masuk dari jalan atau tertutup pohon, sehingga tulisan di fasad baru terbaca setelah orang sampai di depan."
+      />
+      <LetterHeightTool>
         Untuk ukuran hurufnya, patokannya jarak baca. Tiap 10 meter butuh
         tinggi sekitar 8 cm, jadi supaya terbaca jelas dari 30 meter kira-kira
         25 cm.
-      </P>
+      </LetterHeightTool>
 
       <H2 id="cara-pesan">Cara pesan</H2>
       <P>Kirim ini lewat WhatsApp:</P>
@@ -205,6 +336,7 @@ function Body() {
           "Alamat toko, supaya biaya pasangnya bisa dihitung sekalian.",
         ]}
       />
+      <OrderForm />
       <P>
         Kami balas dengan saran ukuran dan harganya. Setelah Anda setuju,
         hurufnya kami buat, lalu tim kami datang memasang. Semua lampu dicoba
@@ -215,16 +347,11 @@ function Body() {
         toko Anda sudah punya tanggal buka, lebih aman chat kami sebulan
         sebelumnya.
       </P>
-
-      <H2 id="lokasi">Toko kami di Pasar Kemis, Tangerang</H2>
-      <P>
-        Silakan datang untuk melihat contoh bahan atau konsultasi ukuran. Kalau
-        toko Anda tidak bisa ditinggal, kirim saja semuanya lewat WhatsApp,
-        nanti tim kami yang datang memasang.
-      </P>
-      <ShopLocation
-        whatsappMessage={WHATSAPP_MESSAGE}
-        remoteText="Kirim foto depan toko, logo, dan alamatnya lewat WhatsApp."
+      <Schedule
+        question="Tokonya buka tanggal berapa?"
+        done="Toko buka"
+        weeks={[2, 4]}
+        chatMonthBefore
       />
 
       <H2 id="tanya-jawab">Tanya jawab</H2>

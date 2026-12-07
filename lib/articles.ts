@@ -9,8 +9,9 @@
  * Menambah artikel baru:
  *   1. Baca `content/artikel/PANDUAN.md`, lalu kumpulkan faktanya dari
  *      pemilik sebelum menulis.
- *   2. Taruh fotonya di `public/artikel/<slug>/` (lebar 1200–1600px, WebP),
- *      ditambah `og.jpg` 1200×630 untuk pratinjau saat link dibagikan.
+ *   2. Taruh fotonya di `public/artikel/<slug>/` (WebP): foto utuh, potongan
+ *      untuk kepala artikel dan isinya, `cover` 1600×900, dan `og.jpg`
+ *      1200×630 untuk pratinjau saat link dibagikan.
  *   3. Salin `content/artikel/jasa-papan-nama-toko-tangerang.tsx` menjadi
  *      `<slug>.tsx`, lalu ganti data dan isinya.
  *   4. Daftarkan di `ARTICLES` di bawah.
@@ -18,19 +19,40 @@
 import type { ComponentType } from "react"
 import type { StaticImageData } from "next/image"
 
+import type { PhotoPoint } from "@/components/artikel/annotated-photo"
+import { CONTACT } from "@/lib/contact"
+import type { Order } from "@/lib/order"
 import type { ServiceLineId } from "@/lib/service-lines"
+import type { LightId, WallId } from "@/lib/sign"
+import { SITE_URL } from "@/lib/site"
+import { keepTogether } from "@/lib/typography"
 import { article as jasaHurufTimbul } from "@/content/artikel/jasa-huruf-timbul-led-tangerang"
 import { article as jasaPapanNamaToko } from "@/content/artikel/jasa-papan-nama-toko-tangerang"
 
 /** Satu entri daftar isi artikel: `id` heading `<h2>` dan judulnya. */
 export type TocItem = { id: string; title: string }
 
+/** Satu jawaban singkat di kepala artikel. */
+export type Answer = {
+  /** Pertanyaannya, seperti yang masuk lewat WhatsApp: "Berapa lama?" */
+  question: string
+  /** Jawabannya dalam beberapa kata: "2 sampai 4 minggu". */
+  answer: string
+  /** Satu kalimat pelengkap. */
+  detail: string
+}
+
 /** Satu artikel. */
 export type Article = {
   /** Bagian akhir alamat: `/artikel/<slug>`. Huruf kecil, kata dipisah "-". */
   slug: string
-  /** Judul lengkap, tampil sebagai `<h1>` di halaman artikel. */
+  /**
+   * Judul lengkap, tampil sebagai huruf timbul di kepala artikel. Bagian
+   * setelah koma atau titik dua pertama dipasang lebih kecil di bawahnya.
+   */
   title: string
+  /** Nama singkat layanannya, untuk pesan ringkasan. Contoh: "Papan nama toko". */
+  name: string
   /**
    * Judul pendek untuk tab browser & hasil Google (maks. ±48 karakter;
    * " | Mia Printing" ditambahkan otomatis). Taruh kata kunci utama di depan.
@@ -38,9 +60,9 @@ export type Article = {
   seoTitle: string
   /** Ringkasan untuk hasil pencarian Google (±150 karakter). */
   description: string
-  /** Paragraf pembuka di bawah judul, juga dipakai di kartu daftar artikel. */
-  excerpt: string
-  /** Jenis artikel, tampil sebagai label. */
+  /** Paragraf pembuka, tepat di bawah kepala artikel. */
+  intro: string
+  /** Jenis artikel, untuk data terstruktur. */
   category: "Layanan" | "Studi Kasus" | "Tips"
   /** Lini layanan yang dibahas; menentukan link "Lihat produk" di akhir artikel. */
   line: ServiceLineId
@@ -51,30 +73,50 @@ export type Article = {
   /** Perkiraan waktu baca dalam menit (±200 kata per menit). */
   readingMinutes: number
   /**
-   * Foto utama di atas artikel dan di kartu daftar artikel. `caption`
-   * (opsional) tampil di bawah foto pada halaman artikel.
+   * Dinding dan warna nyala judulnya, dipilih senada dengan foto proyeknya.
+   * Cahaya di latar halaman mengikuti warna nyala ini.
    */
-  cover: { image: StaticImageData; alt: string; caption?: string }
+  sign: { wall: WallId; light: LightId }
+  /** Tiga jawaban untuk yang paling sering ditanyakan, tampil di layar pertama. */
+  answers: [Answer, Answer, Answer]
+  /**
+   * Foto berpenanda di kepala artikel. `image` potongan yang menonjolkan
+   * pekerjaannya (nama klien jangan terpotong), `full` foto utuhnya, dan
+   * `subject` nama proyek di foto itu.
+   */
+  hero: {
+    image: StaticImageData
+    full: StaticImageData
+    alt: string
+    subject: string
+    points: PhotoPoint[]
+  }
+  /** Foto 16:9 untuk kartu artikel dan data terstruktur. */
+  cover: { image: StaticImageData; alt: string }
   /** Alamat gambar pratinjau 1200×630 di `public/`, mis. `/artikel/<slug>/og.jpg`. */
   ogImage: string
   /**
-   * Class warna cahaya dekoratif di balik foto utama, disesuaikan dengan
-   * warna dominan fotonya. Tulis class lengkap (mis. `"bg-green-500/20"`)
-   * agar terbaca oleh Tailwind.
+   * Fakta layanannya. Tampil di kepala artikel, di kartu daftar artikel, dan
+   * di pesan ringkasan yang bisa diteruskan pembaca (`articleSummary()`).
    */
-  glow?: string
+  service: {
+    price: string
+    duration: string
+    material: string
+    warranty: string
+    /** Nama proyek contoh di artikel ini. */
+    examples: string
+  }
+  /** Isian pesan WhatsApp artikel ini, lihat `lib/order.ts`. */
+  order: Order
   /**
-   * Kotak ajakan di akhir artikel: judul, satu-dua kalimat, dan pesan
-   * WhatsApp yang otomatis terisi saat tombolnya ditekan. `button` (teks
-   * tombol, bawaan "Chat WhatsApp") juga dipakai kartu WhatsApp di samping
-   * daftar isi; `note` adalah kalimat kecil penenang di bawah tombol, mis.
-   * "Bertanya dulu tidak mengikat."
+   * Ajakan di akhir artikel: judul, satu-dua kalimat, dan `visit` untuk yang
+   * mau datang ke toko. `note` adalah kalimat kecil di bawah tombol.
    */
   cta: {
     title: string
     text: string
-    whatsappMessage: string
-    button?: string
+    visit: string
     note?: string
   }
   /** Daftar isi: harus sama dengan `id` & judul setiap `<H2>` di isi artikel. */
@@ -126,4 +168,38 @@ export function toDateTime(date: string): string {
  */
 export function formatArticleDate(date: string): string {
   return dateFormat.format(new Date(`${date}T00:00:00Z`))
+}
+
+/**
+ * Judul artikel dibagi dua untuk papan namanya: bagian utama sampai koma atau
+ * titik dua pertama, lalu sisanya.
+ *
+ * @example splitTitle("Jasa X di Tangerang, dari A sampai B")
+ * // ["Jasa X di Tangerang,", "dari A sampai B"]
+ */
+export function splitTitle(title: string): [string, string] {
+  const text = keepTogether(title)
+  const end = text.search(/[,:]\s/) + 1
+  return end === 0 ? [text, ""] : [text.slice(0, end), text.slice(end + 1)]
+}
+
+/**
+ * Ringkasan artikel untuk diteruskan lewat WhatsApp, mis. ke atasan atau
+ * rekan usaha yang ikut memutuskan.
+ */
+export function articleSummary({ name, service, slug }: Article): string {
+  const { price, duration, material, warranty, examples } = service
+  const shop = CONTACT.area ? `${CONTACT.name} (${CONTACT.area})` : CONTACT.name
+
+  return [
+    `${name}, dari ${shop}`,
+    "",
+    `Harga: ${price}`,
+    `Lama: biasanya ${duration}, sampai terpasang`,
+    `Bahan: ${material.charAt(0).toLowerCase()}${material.slice(1)}`,
+    `Garansi: ${warranty}`,
+    `Contoh: ${examples}`,
+    "",
+    `Foto dan penjelasannya: ${SITE_URL}${articlePath(slug)}`,
+  ].join("\n")
 }
