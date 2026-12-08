@@ -32,8 +32,8 @@ export function OrderForm() {
             Isi yang sudah Anda tahu
           </h3>
           <p className="mt-1.5 text-[0.9375rem] leading-snug text-pretty text-muted-foreground">
-            Yang kosong boleh dilewati. Foto dan logonya dikirim setelah chat
-            terbuka.
+            Yang kosong boleh dilewati. {order.files ?? "Foto dan logonya"}{" "}
+            dikirim setelah chat terbuka.
           </p>
         </div>
         {order.fields.map((field) => (

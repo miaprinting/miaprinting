@@ -199,9 +199,9 @@ const WORKS: {
   {
     product: "stiker",
     title: "Stiker rambu K3",
-    detail: "Rambu keselamatan kerja",
-    alt: "Tumpukan stiker rambu K3 bertuliskan caution, warning, dan danger",
-    href: "/produk#digital-printing",
+    detail: "Cutting sticker · pesanan pabrik",
+    alt: "Tumpukan stiker rambu K3 bertuliskan WARNING dan NO SMOKING AREA",
+    href: "/artikel/jasa-cutting-sticker-tangerang",
   },
   {
     product: "kaos",

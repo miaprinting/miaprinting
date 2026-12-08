@@ -114,8 +114,9 @@ export const article: Article = {
   service: {
     price: "ditaksir per proyek, sudah termasuk pasang",
     duration: "2 sampai 4 minggu",
+    durationNote: "sampai terpasang",
     material: "Akrilik, sisinya pelat galvanis",
-    warranty: "3 bulan",
+    extra: { label: "Garansi", value: "3 bulan" },
     examples: "Optik Tangsel dan Bright Eyewear",
   },
   order: {
@@ -305,9 +306,9 @@ function Body() {
       <P>
         Kalau anggarannya terbatas, pasang nama tokonya saja. Nomor telepon dan
         daftar layanan tidak akan terbaca dari jalan, jadi lebih pas dibuat{" "}
-        <Link href="/produk#digital-printing">stiker</Link> untuk kaca depan.
-        Sebutkan juga anggarannya waktu chat, supaya kami langsung menyarankan
-        ukuran yang masuk.
+        <Link href="/artikel/jasa-cutting-sticker-tangerang">stiker</Link>{" "}
+        untuk kaca depan. Sebutkan juga anggarannya waktu chat, supaya kami
+        langsung menyarankan ukuran yang masuk.
       </P>
       {email && (
         <MarginNote>

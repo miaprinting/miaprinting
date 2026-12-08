@@ -25,7 +25,8 @@ import type { Order } from "@/lib/order"
 import type { ServiceLineId } from "@/lib/service-lines"
 import type { LightId, WallId } from "@/lib/sign"
 import { SITE_URL } from "@/lib/site"
-import { keepTogether } from "@/lib/typography"
+import { keepTogether, lowerFirst } from "@/lib/typography"
+import { article as jasaCuttingSticker } from "@/content/artikel/jasa-cutting-sticker-tangerang"
 import { article as jasaHurufTimbul } from "@/content/artikel/jasa-huruf-timbul-led-tangerang"
 import { article as jasaPapanNamaToko } from "@/content/artikel/jasa-papan-nama-toko-tangerang"
 
@@ -102,8 +103,11 @@ export type Article = {
   service: {
     price: string
     duration: string
+    /** Lamanya dihitung sejak atau sampai kapan, mis. "sampai terpasang". */
+    durationNote: string
     material: string
-    warranty: string
+    /** Satu fakta lain yang penting untuk layanan ini, mis. garansinya. */
+    extra: { label: string; value: string }
     /** Nama proyek contoh di artikel ini. */
     examples: string
   }
@@ -129,9 +133,11 @@ export type Article = {
  * Semua artikel, terbaru lebih dulu. Artikel yang tanggal terbitnya sama
  * mengikuti urutan di sini, jadi taruh artikel baru paling depan.
  */
-export const ARTICLES: Article[] = [jasaPapanNamaToko, jasaHurufTimbul].sort(
-  (a, b) => b.publishedAt.localeCompare(a.publishedAt)
-)
+export const ARTICLES: Article[] = [
+  jasaCuttingSticker,
+  jasaPapanNamaToko,
+  jasaHurufTimbul,
+].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
 
 /** Artikel dengan `slug` tertentu, atau `undefined` bila tidak ada. */
 export function getArticle(slug: string): Article | undefined {
@@ -188,16 +194,16 @@ export function splitTitle(title: string): [string, string] {
  * rekan usaha yang ikut memutuskan.
  */
 export function articleSummary({ name, service, slug }: Article): string {
-  const { price, duration, material, warranty, examples } = service
+  const { price, duration, durationNote, material, extra, examples } = service
   const shop = CONTACT.area ? `${CONTACT.name} (${CONTACT.area})` : CONTACT.name
 
   return [
     `${name}, dari ${shop}`,
     "",
     `Harga: ${price}`,
-    `Lama: biasanya ${duration}, sampai terpasang`,
-    `Bahan: ${material.charAt(0).toLowerCase()}${material.slice(1)}`,
-    `Garansi: ${warranty}`,
+    `Lama: biasanya ${duration}, ${durationNote}`,
+    `Bahan: ${lowerFirst(material)}`,
+    `${extra.label}: ${lowerFirst(extra.value)}`,
     `Contoh: ${examples}`,
     "",
     `Foto dan penjelasannya: ${SITE_URL}${articlePath(slug)}`,

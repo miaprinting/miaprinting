@@ -7,7 +7,8 @@
  * Isi artikel tampil di kisi `.article-body` (`sign.css`): teks di kolom
  * tengah, sedangkan blok ber-class `wide` melebar. Alat bantu dan gambar ada
  * di file masing-masing: `TryName`, `CostDrawing`, `PoleSignDrawing`,
- * `LetterHeightTool`, `LetterCount`, `WallFitTool`, `OrderForm`, `Schedule`.
+ * `LetterHeightTool`, `LetterCount`, `WallFitTool`, `ColorLayers`,
+ * `StickerCostDrawing`, `MaskingSteps`, `OrderForm`, `Schedule`.
  */
 import type { CSSProperties, ReactNode } from "react"
 import { CircleCheck } from "lucide-react"

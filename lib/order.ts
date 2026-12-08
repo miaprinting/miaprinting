@@ -10,6 +10,7 @@
  */
 import { whatsappMessage } from "@/lib/contact"
 import { formatLongDate, parseDateInput } from "@/lib/dates"
+import { lowerFirst } from "@/lib/typography"
 
 /** Satu isian: teks bebas, pilihan, atau tanggal. */
 export type OrderField = {
@@ -29,7 +30,12 @@ export type OrderField = {
   | { type: "date" }
 )
 
-export type Order = { opening: string; fields: OrderField[] }
+export type Order = {
+  opening: string
+  fields: OrderField[]
+  /** Yang dikirim menyusul di chat. Bawaannya "Foto dan logonya". */
+  files?: string
+}
 
 /** Jawaban untuk pilihan yang belum diketahui pelanggan. */
 export const UNKNOWN = "Belum tahu"
@@ -44,8 +50,10 @@ export function orderTemplate({ opening, fields }: Order): string {
     fields.flatMap((field) => {
       if (field.type === "date") return []
       if (field.type === "text") return [`${field.line}:`]
-      const options = field.options.filter((option) => option !== UNKNOWN)
-      return [`${field.line} (${options.join(" / ").toLowerCase()}):`]
+      const options = field.options
+        .filter((option) => option !== UNKNOWN)
+        .map(lowerFirst)
+      return [`${field.line} (${options.join(" / ")}):`]
     })
   )
 }

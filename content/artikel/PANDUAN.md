@@ -36,6 +36,8 @@ pasang fotonya di halaman Produk.
 
 ## 2. Fakta yang boleh dipakai
 
+Papan nama dan huruf timbul:
+
 | Fakta                            | Papan nama toko                        | Huruf timbul di kantor                   |
 | -------------------------------- | -------------------------------------- | ---------------------------------------- |
 | Paling sering ditanyakan         | Harga, berapa lama, sekalian dipasang? | Harga, berapa lama                       |
@@ -49,6 +51,22 @@ pasang fotonya di halaman Produk.
 Papan nama di tiang disebut "pole sign", dan Mia Printing mengerjakan huruf, papan,
 sampai tiangnya. Di PT Global Inti Solusindo, 21 huruf dipasang dalam setengah hari
 dan kabelnya dimasukkan ke dalam dinding.
+
+Stiker:
+
+| Fakta                    | Cutting sticker                                                      |
+| ------------------------ | -------------------------------------------------------------------- |
+| Paling sering ditanyakan | Harga, berapa lama, bisa pesan sedikit?, sekalian dipasang?          |
+| Dipesan untuk            | Rambu K3, tulisan di kaca, kendaraan, label mesin                    |
+| Bahan                    | Stiker warna, dipotong mesin per warna lalu ditumpuk, tidak dicetak  |
+| Lama                     | Biasanya 1 sampai 2 hari kerja sejak desain dan harga disetujui      |
+| Harga                    | Minimal satu meter tiap warna, lalu ukuran dan huruf kecilnya        |
+| Pesan sedikit            | Bisa, tapi lebih mahal karena satu meternya tetap dihitung           |
+| Yang memasang            | Pelanggan (sudah diberi masking) atau tim sendiri, biayanya terpisah |
+| Paling merepotkan        | Mengupas sisa stiker di sela huruf kecil                             |
+
+Sebutannya "cutting sticker", jangan "stiker vinyl". Pesanan ratusan lembar butuh
+waktu lebih lama. Rambu K3 di foto pesanan pabrik dengan file dari mereka.
 
 Untuk semua produk: admin bantu menyiapkan desain, dan pelanggan bisa datang melihat
 contoh bahan. Produk cetak diambil di toko. Untuk perusahaan ada penawaran resmi,
@@ -116,6 +134,9 @@ Blok yang tersedia, semuanya di `components/artikel/`:
 | `LetterHeightTool`   | Papan nama toko: tinggi huruf dari jarak baca           |
 | `LetterCount`        | Huruf timbul di kantor: jumlah huruf                    |
 | `WallFitTool`        | Huruf timbul di kantor: muat atau tidak di dindingnya   |
+| `ColorLayers`        | Cutting sticker: satu rambu dipisah per warna           |
+| `StickerCostDrawing` | Cutting sticker: urutan biaya dari yang paling hemat    |
+| `MaskingSteps`       | Cutting sticker: cara menempel sendiri                  |
 
 Pakai alat bantu hanya kalau menjawab pertanyaan yang memang dibahas di bagian itu.
 
@@ -190,6 +211,7 @@ Tambahkan baris setiap ada artikel baru:
 | --------------------------------- | ----------------------------------------- |
 | `jasa-huruf-timbul-led-tangerang` | jasa huruf timbul LED Tangerang (kantor)  |
 | `jasa-papan-nama-toko-tangerang`  | jasa papan nama toko Tangerang, pole sign |
+| `jasa-cutting-sticker-tangerang`  | jasa cutting sticker Tangerang, rambu K3  |
 
 Langkah teknisnya ada di komentar `lib/articles.ts`.
 

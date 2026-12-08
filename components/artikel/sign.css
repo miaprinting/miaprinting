@@ -17,6 +17,7 @@
  *   5. Deretan toko di halaman daftar.
  *   6. Kolom baca.
  *   7. Gambar garis (biaya, pole sign, kalkulator).
+ *   8. Cutting sticker (lapisan warna, cara menempel).
  *
  * Saat mode berganti, yang memudar hanya latar dan garis. Warna teks langsung
  * berganti: warna diwariskan, jadi peralihan di beberapa tingkat akan saling
@@ -47,6 +48,14 @@
   --drawing-wall: rgb(255 255 255 / 0.85);
   --drawing-glass: rgb(58 40 14 / 0.1);
   --drawing-tool: #b4570a;
+  --drawing-page: oklch(0.975 0.005 85);
+  --sticker-red: #c8102e;
+  --sticker-blue: #0c4da2;
+  --sticker-white: #fff;
+  --sticker-edge: rgb(58 40 14 / 0.32);
+  --sticker-film: rgb(255 255 255 / 0.5);
+  --sticker-film-line: rgb(58 40 14 / 0.34);
+  --sticker-mask: rgb(255 214 130 / 0.42);
   --band: rgb(var(--glow-day));
   color-scheme: light;
 }
@@ -68,6 +77,14 @@
   --drawing-wall: rgb(255 255 255 / 0.06);
   --drawing-glass: rgb(255 255 255 / 0.11);
   --drawing-tool: #ffb454;
+  --drawing-page: oklch(0.25 0 0);
+  --sticker-red: #ea3049;
+  --sticker-blue: #2f6fe4;
+  --sticker-white: #f3f3f0;
+  --sticker-edge: transparent;
+  --sticker-film: rgb(255 255 255 / 0.1);
+  --sticker-film-line: rgb(255 255 255 / 0.34);
+  --sticker-mask: rgb(255 225 165 / 0.2);
   --band: rgb(var(--glow));
   color-scheme: dark;
 }
@@ -723,10 +740,57 @@
       0 4px 10px rgb(0 0 0 / 0.35);
   }
 
+  /* 8. Cutting sticker ---------------------------------------------------- */
+
+  /* Warna `--sticker-*` diambil dari rambu di foto. Di latar gelap dibuat
+     sedikit lebih terang supaya potongan birunya tetap kelihatan. */
+  .sticker-text {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+  /* Di latar terang, bayangan membedakan stiker dasar dari lapisan bening. */
+  .sticker-base {
+    filter: drop-shadow(0 5px 7px rgb(58 40 14 / 0.26));
+  }
+  .dark .sticker-base {
+    filter: none;
+  }
+  .drawing-arrow {
+    stroke: var(--accent-ink);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .drawing-guide {
+    stroke-width: 1.4;
+    stroke-opacity: 0.55;
+    stroke-dasharray: 3 6;
+  }
+
+  /* Lembar-lembarnya bergeser ke tengah saat ditumpuk. Lapisan bening, garis
+     bantu, dan labelnya memudar, karena hanya berlaku saat terpisah. */
+  .color-layers-sheet {
+    transform: translateY(var(--offset));
+    transition: transform 0.7s cubic-bezier(0.3, 0.9, 0.3, 1);
+  }
+  [data-stacked] .color-layers-sheet {
+    transform: none;
+  }
+  .color-layers-apart {
+    transition: opacity 0.35s 0.3s;
+  }
+  [data-stacked] .color-layers-apart {
+    opacity: 0;
+    transition-delay: 0s;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     [data-just-lit] .sign {
       animation: none;
     }
+    .color-layers-sheet,
+    .color-layers-apart,
     .glass,
     .dark .wall::before,
     .wall::after,

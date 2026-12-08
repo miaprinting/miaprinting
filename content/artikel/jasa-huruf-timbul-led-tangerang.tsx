@@ -107,8 +107,9 @@ export const article: Article = {
   service: {
     price: "ditaksir per proyek, sudah termasuk pasang",
     duration: "1 sampai 2 minggu",
+    durationNote: "sampai terpasang",
     material: "Akrilik, lampu LED di dalam huruf",
-    warranty: "3 bulan",
+    extra: { label: "Garansi", value: "3 bulan" },
     examples: "PT Global Inti Solusindo",
   },
   order: {

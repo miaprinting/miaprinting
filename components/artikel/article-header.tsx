@@ -30,7 +30,7 @@ export function ArticleHeader({ article }: { article: Article }) {
   const facts = [
     { label: "Di foto", value: hero.subject },
     { label: "Bahan", value: service.material },
-    { label: "Garansi", value: service.warranty },
+    service.extra,
     {
       label: "Diperbarui",
       value: <time dateTime={updated}>{formatArticleDate(updated)}</time>,

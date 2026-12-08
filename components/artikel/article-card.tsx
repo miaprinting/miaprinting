@@ -24,7 +24,8 @@ const shopWidth =
 
 /**
  * Deretan toko. Barisnya tetap penuh berapa pun jumlah artikelnya: `children`
- * (toko kosong) mengisi sisa baris terakhir.
+ * (toko kosong) mengisi sisa baris terakhir. Tanpa `children`, dua artikel
+ * dibuat lebih lebar supaya memenuhi barisnya.
  *
  * @param eager - `true` bila deretannya di layar pertama: foto baris pertama
  *   langsung dimuat.
@@ -55,6 +56,7 @@ export function ArticleStreet({
           article={article}
           headingLevel={headingLevel}
           eager={eager && index < 3}
+          wide={!children && articles.length === 2}
         />
       ))}
       {children}
@@ -76,10 +78,13 @@ function ArticleShop({
   article,
   headingLevel: Heading,
   eager,
+  wide,
 }: {
   article: Article
   headingLevel: "h2" | "h3"
   eager: boolean
+  /** `true` bila tokonya melebar sampai setengah baris di layar lebar. */
+  wide: boolean
 }) {
   const { cover, sign, service } = article
 
@@ -87,7 +92,7 @@ function ArticleShop({
     <li
       data-wall={sign.wall}
       data-light={sign.light}
-      className={cn("relative flex", shopWidth)}
+      className={cn("relative flex", shopWidth, wide && "lg:grow")}
     >
       <Link
         href={articlePath(article.slug)}
@@ -99,7 +104,7 @@ function ArticleShop({
             alt={cover.alt}
             placeholder="blur"
             loading={eager ? "eager" : "lazy"}
-            sizes="(min-width: 1024px) 350px, (min-width: 640px) 50vw, 100vw"
+            sizes={`(min-width: 1024px) ${wide ? 540 : 350}px, (min-width: 640px) 50vw, 100vw`}
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-104 motion-reduce:transition-none"
           />
         </div>

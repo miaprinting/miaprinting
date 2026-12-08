@@ -1,0 +1,119 @@
+/**
+ * Urutan biaya cutting sticker dari yang paling hemat, digambar: tulisan satu
+ * warna di kaca, logo dua warna di mobil, dan rambu tiga warna. Bingkai dan
+ * pitanya dari `CostLevels`.
+ */
+import { CostLevels, type CostLevel } from "@/components/artikel/cost-levels"
+import {
+  BlueSheet,
+  RedSheet,
+  SIGN,
+  WhiteSheet,
+} from "@/components/artikel/safety-sign"
+
+/**
+ * @param levels - Tiga tingkat, urut dari yang paling hemat.
+ * @param caption - Keterangan di bawah ketiganya.
+ */
+export function StickerCostDrawing({
+  levels,
+  caption,
+}: {
+  levels: [CostLevel, CostLevel, CostLevel]
+  caption: string
+}) {
+  return (
+    <CostLevels
+      levels={levels}
+      drawings={[DoorDrawing, VanDrawing, SignDrawing]}
+      caption={caption}
+    />
+  )
+}
+
+function DoorDrawing() {
+  return (
+    <svg
+      viewBox="0 0 300 244"
+      role="img"
+      aria-label="Pintu kaca toko dengan tulisan jam buka satu warna"
+      className="drawing"
+    >
+      <rect className="drawing-wall" x={38} y={18} width={224} height={223} />
+      <rect className="drawing-glass" x={78} y={40} width={144} height={201} />
+      <path d="M211 132v42" strokeWidth={5} strokeLinecap="round" />
+      <g fill="var(--sticker-red)" stroke="none" className="sticker-text">
+        <text x={146} y={104} fontSize={36}>
+          BUKA
+        </text>
+        <text x={146} y={131} fontSize={18}>
+          08.00–20.00
+        </text>
+      </g>
+      <path className="drawing-ground" d="M6 241h288" />
+    </svg>
+  )
+}
+
+function VanDrawing() {
+  return (
+    <svg
+      viewBox="0 0 300 244"
+      role="img"
+      aria-label="Mobil boks dengan logo biru dan nama toko merah di sampingnya"
+      className="drawing"
+    >
+      <rect className="drawing-wall" x={22} y={86} width={178} height={122} rx={5} />
+      <path
+        className="drawing-wall"
+        d="M200 124h36q8 0 12 7l22 37q4 6 4 13v27h-74z"
+      />
+      <path className="drawing-glass" d="M212 136h21q4 0 6 4l17 28h-44z" />
+      {/* Logonya: rumah kecil dengan pintu. */}
+      <path
+        d="M70 116l27 23h-7v22H76v-12H64v12H50v-22h-7z"
+        fill="var(--sticker-blue)"
+        stroke="none"
+      />
+      <text
+        x={147}
+        y={153}
+        fontSize={38}
+        fill="var(--sticker-red)"
+        stroke="none"
+        className="sticker-text"
+      >
+        toko
+      </text>
+      {[72, 232].map((x) => (
+        <g key={x}>
+          <circle cx={x} cy={212} r={27} fill="var(--drawing-page)" />
+          <circle cx={x} cy={212} r={11} />
+        </g>
+      ))}
+      <path className="drawing-ground" d="M6 241h288" />
+    </svg>
+  )
+}
+
+/** Besar rambu dibanding ukuran aslinya di `safety-sign.tsx`. */
+const SIGN_SCALE = 0.72
+
+function SignDrawing() {
+  return (
+    <svg
+      viewBox="0 0 300 244"
+      role="img"
+      aria-label="Rambu No Smoking Area tiga warna: merah, biru, dan putih"
+      className="drawing"
+    >
+      <g
+        transform={`translate(${150 - (SIGN.width * SIGN_SCALE) / 2} 38) scale(${SIGN_SCALE})`}
+      >
+        <WhiteSheet />
+        <BlueSheet />
+        <RedSheet id="lubang-huruf-harga" />
+      </g>
+    </svg>
+  )
+}

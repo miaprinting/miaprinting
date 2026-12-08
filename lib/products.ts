@@ -74,8 +74,8 @@ export type Product = {
  * tidak dipotong, jadi selisih tinggi kecil di ujung kolom masih wajar.
  */
 export const PRODUCTS: Product[] = [
-  // Digital printing. Kolom kiri: 4:3 + 4:5 + 2:3; kanan: 2:3 + foto Stiker
-  // (±4:3) + 1:1.
+  // Digital printing. Kolom kiri: 4:3 + 4:5 + 2:3; kanan: 2:3 + foto Cutting
+  // Sticker (±4:3) + 1:1.
   {
     id: "spanduk",
     image: spanduk,
@@ -108,8 +108,10 @@ export const PRODUCTS: Product[] = [
     id: "stiker",
     image: stiker,
     line: "digital-printing",
-    title: "Stiker",
-    description: "Stiker vinyl yang dipotong sesuai bentuk desain.",
+    title: "Cutting Sticker",
+    description:
+      "Stiker warna yang dipotong mesin untuk rambu K3, kaca, dan kendaraan.",
+    article: "jasa-cutting-sticker-tangerang",
   },
   {
     id: "label",
@@ -274,7 +276,7 @@ export function getProduct(id: string): Product {
  */
 export const FEATURED_PRODUCTS: { id: string; example: string }[] = [
   { id: "spanduk", example: "1 lembar, 3 × 1 m, bahan flexi" },
-  { id: "stiker", example: "20 lembar A3 vinyl, potong bentuk" },
+  { id: "stiker", example: "10 rambu K3, 30 × 20 cm, tiga warna" },
   { id: "kartu-nama", example: "2 box (2 nama), kertas art carton" },
   { id: "brosur", example: "1.000 lembar A4, lipat 3" },
   { id: "x-banner", example: "2 set, 60 × 160 cm, dengan rangka" },
