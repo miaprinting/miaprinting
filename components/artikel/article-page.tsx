@@ -1,18 +1,16 @@
 /**
- * Halaman satu artikel (route `/artikel/[slug]`).
+ * Halaman satu artikel (`/artikel/[slug]` dan `/en/articles/[slug]`).
  *
- * Semua halaman artikel dibuat statis saat build dari `ARTICLES` di
- * `lib/articles.ts`; alamat yang tidak ada di daftar langsung 404. Urutan
- * isi halaman:
+ * Urutan isi halaman:
  *   1. Kepala: judul sebagai papan nama, tiga jawaban, dan foto berpenanda.
  *   2. Isi artikel, dengan daftar isi yang mengikuti posisi baca.
  *   3. Penutup: ajakan chat, ringkasan untuk diteruskan, dan alamat toko.
  *   4. Artikel lain (bila ada).
  *
  * Tampilannya bisa diganti malam atau siang lewat sakelar di kepala artikel.
+ * Semua teks mengikuti bahasa artikelnya (`article.locale`).
  */
 import type { Metadata } from "next"
-import { notFound } from "next/navigation"
 
 import { MoreArticles } from "@/components/artikel/article-card"
 import { ArticleClosing } from "@/components/artikel/article-closing"
@@ -23,57 +21,62 @@ import { ReadingBar } from "@/components/artikel/reading-bar"
 import { JsonLd } from "@/components/json-ld"
 import {
   ARTICLES,
-  articlePath,
+  articlePaths,
+  categoryLabel,
   formatArticleDate,
-  getArticle,
   toDateTime,
   type Article,
 } from "@/lib/articles"
 import { CONTACT, whatsappHref } from "@/lib/contact"
+import { localized } from "@/lib/i18n"
 import { orderTemplate } from "@/lib/order"
-import { BASE_OPEN_GRAPH, pageMetadata, SITE_NAME } from "@/lib/site"
+import { baseOpenGraph, pageMetadata, SITE_NAME } from "@/lib/site"
 import { getArticleJsonLd } from "@/lib/structured-data"
 
 /** `id` penanda akhir isi artikel, dibaca `ReadingBar`. */
 const END_ID = "akhir-artikel"
 
-/** Alamat di luar daftar artikel langsung 404, tidak dirender saat diminta. */
-export const dynamicParams = false
-
-/** Satu halaman statis untuk setiap artikel. */
-export function generateStaticParams() {
-  return ARTICLES.map(({ slug }) => ({ slug }))
-}
+const TEXT = localized(
+  {
+    team: `Tim ${CONTACT.name}`,
+    published: "Terbit",
+    reading: (minutes: number) => `${minutes} menit baca`,
+  },
+  {
+    team: `${CONTACT.name} team`,
+    published: "Published",
+    reading: (minutes: number) => `${minutes} min read`,
+  }
+)
 
 /**
- * Metadata halaman artikel: judul & deskripsi dari data artikel, ditambah
- * Open Graph jenis `article` (tanggal terbit dan gambar pratinjau sendiri).
+ * Metadata halaman artikel: judul & deskripsi dari data artikel, tautan ke
+ * versi bahasa lainnya, ditambah Open Graph jenis `article` (tanggal terbit
+ * dan gambar pratinjau sendiri).
  */
-export async function generateMetadata(
-  props: PageProps<"/artikel/[slug]">
-): Promise<Metadata> {
-  const { slug } = await props.params
-  const article = getArticle(slug)
-  if (!article) return {}
+export function articleMetadata(article: Article): Metadata {
+  const { locale } = article
+  const paths = articlePaths(article)
+  const base = pageMetadata({
+    locale,
+    title: article.seoTitle,
+    description: article.description,
+    paths,
+  })
 
-  const path = articlePath(slug)
   return {
-    ...pageMetadata({
-      title: article.seoTitle,
-      description: article.description,
-      path,
-    }),
+    ...base,
     // Ditulis ulang lengkap: objek `openGraph` halaman menggantikan seluruh
     // milik layout (lihat `pageMetadata()` di `lib/site.ts`).
     openGraph: {
-      ...BASE_OPEN_GRAPH,
+      ...baseOpenGraph(locale),
       type: "article",
       title: `${article.seoTitle} | ${SITE_NAME}`,
       description: article.description,
-      url: path,
+      url: paths[locale],
       publishedTime: toDateTime(article.publishedAt),
       modifiedTime: toDateTime(article.updatedAt ?? article.publishedAt),
-      section: article.category,
+      section: categoryLabel(article),
       images: {
         url: article.ogImage,
         width: 1200,
@@ -84,15 +87,11 @@ export async function generateMetadata(
   }
 }
 
-export default async function ArtikelDetailPage(
-  props: PageProps<"/artikel/[slug]">
-) {
-  const { slug } = await props.params
-  const article = getArticle(slug)
-  if (!article) notFound()
-
-  const { intro, sign, toc, order, Body } = article
-  const others = ARTICLES.filter((item) => item.slug !== slug).slice(0, 3)
+export function ArticlePage({ article }: { article: Article }) {
+  const { intro, sign, toc, order, Body, locale } = article
+  const others = ARTICLES[locale]
+    .filter((item) => item.slug !== article.slug)
+    .slice(0, 3)
 
   return (
     <ArticleShell wall={sign.wall} light={sign.light}>
@@ -119,7 +118,7 @@ export default async function ArtikelDetailPage(
         <ReadingBar
           items={toc}
           endId={END_ID}
-          chatHref={whatsappHref(orderTemplate(order))}
+          chatHref={whatsappHref(orderTemplate(order, locale))}
         />
       </OrderProvider>
 
@@ -150,17 +149,19 @@ function AmbientLights() {
 
 /** Baris penulis, tanggal terbit, dan waktu baca. */
 function ArticleMeta({ article }: { article: Article }) {
+  const text = TEXT[article.locale]
+
   return (
     <p className="mt-5 flex flex-wrap gap-x-1.5 text-[0.9375rem] leading-snug text-muted-foreground">
-      <span>Tim {CONTACT.name} ·</span>
+      <span>{text.team} ·</span>
       <span>
-        Terbit{" "}
+        {text.published}{" "}
         <time dateTime={article.publishedAt}>
-          {formatArticleDate(article.publishedAt)}
+          {formatArticleDate(article.publishedAt, article.locale)}
         </time>{" "}
         ·
       </span>
-      <span>{article.readingMinutes} menit baca</span>
+      <span>{text.reading(article.readingMinutes)}</span>
     </p>
   )
 }

@@ -18,8 +18,27 @@ import {
 } from "@/components/artikel/styles"
 import { ToolStatus } from "@/components/artikel/tool-status"
 import { WallSeams } from "@/components/artikel/wall-seams"
+import { useLocale } from "@/components/locale-provider"
+import { localized, type Locale, type Localized } from "@/lib/i18n"
 import { LIGHTS, textWidth, WALLS, type LightId, type WallId } from "@/lib/sign"
 import { cn } from "@/lib/utils"
+
+const TEXT = localized(
+  {
+    wall: "Dinding",
+    light: "Nyalanya",
+    add: "Masukkan ke pesan",
+    empty: "Tulis dulu namanya.",
+    note: "Gambaran saja. Bentuk hurufnya nanti mengikuti logo Anda.",
+  },
+  {
+    wall: "Wall",
+    light: "Light colour",
+    add: "Add to message",
+    empty: "Type the name first.",
+    note: "Just a preview. The real letters will follow your logo.",
+  }
+)
 
 /**
  * @param title - Judul kotaknya, mis. "Coba nama toko Anda".
@@ -42,6 +61,8 @@ export function TryName({
   light: LightId
 }) {
   const id = useId()
+  const locale = useLocale()
+  const text = TEXT[locale]
   const inputRef = useRef<HTMLInputElement>(null)
   const { values, setValue, setExtra } = useOrder()
   const name = values.name ?? ""
@@ -56,7 +77,8 @@ export function TryName({
       inputRef.current?.focus()
       return
     }
-    setExtra("Nyalanya", LIGHTS[light].toLowerCase())
+    // Baris pesannya memakai label pilihan ini, mis. "Nyalanya: putih".
+    setExtra(text.light, LIGHTS[light][locale].toLowerCase())
     setStatus("added")
   }
 
@@ -110,14 +132,16 @@ export function TryName({
           />
         </div>
         <Choice
-          legend="Dinding"
+          locale={locale}
+          legend={text.wall}
           name={`${id}-dinding`}
           options={WALLS}
           value={wall}
           onChange={setWall}
         />
         <Choice
-          legend="Nyalanya"
+          locale={locale}
+          legend={text.light}
           name={`${id}-nyala`}
           options={LIGHTS}
           value={light}
@@ -134,13 +158,11 @@ export function TryName({
             className={glassButtonClass}
           >
             <MessageSquarePlus aria-hidden />
-            Masukkan ke pesan
+            {text.add}
           </button>
         </div>
         <ToolStatus added={status === "added"}>
-          {status === "empty"
-            ? "Tulis dulu namanya."
-            : "Gambaran saja. Bentuk hurufnya nanti mengikuti logo Anda."}
+          {status === "empty" ? text.empty : text.note}
         </ToolStatus>
       </div>
     </section>
@@ -149,15 +171,17 @@ export function TryName({
 
 /** Satu baris pilihan berbentuk pil, dari daftar `id → nama`. */
 function Choice<Id extends string>({
+  locale,
   legend,
   name,
   options,
   value,
   onChange,
 }: {
+  locale: Locale
   legend: string
   name: string
-  options: Record<Id, string>
+  options: Record<Id, Localized>
   value: Id
   onChange: (value: Id) => void
 }) {
@@ -165,7 +189,7 @@ function Choice<Id extends string>({
     <fieldset className="min-w-0">
       <legend className={labelClass}>{legend}</legend>
       <div className="mt-2 flex flex-wrap gap-2">
-        {(Object.entries(options) as [Id, string][]).map(([id, label]) => (
+        {(Object.entries(options) as [Id, Localized][]).map(([id, label]) => (
           <label key={id} className={chipClass}>
             <input
               type="radio"
@@ -175,7 +199,7 @@ function Choice<Id extends string>({
               onChange={() => onChange(id)}
               className="sr-only"
             />
-            {label}
+            {label[locale]}
           </label>
         ))}
       </div>

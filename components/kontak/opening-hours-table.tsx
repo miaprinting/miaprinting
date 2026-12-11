@@ -7,22 +7,31 @@
  * di browser karena bergantung pada tanggal saat ini (lihat
  * `useCurrentMinute`). Bila jam buka belum diisi, tampil "Jam buka belum diisi".
  */
+import { useLocale } from "@/components/locale-provider"
 import { useCurrentMinute } from "@/hooks/use-current-minute"
 import { CONTACT } from "@/lib/contact"
+import { localized } from "@/lib/i18n"
 import { getShopTime, groupOpeningHours } from "@/lib/opening-hours"
 import { cn } from "@/lib/utils"
+
+const TEXT = localized(
+  { empty: "Jam buka belum diisi", today: "Hari ini" },
+  { empty: "Opening hours not yet added", today: "Today" }
+)
 
 /**
  * @param className - Class tambahan untuk daftar jam buka.
  */
 export function OpeningHoursTable({ className }: { className?: string }) {
+  const locale = useLocale()
+  const text = TEXT[locale]
   const now = useCurrentMinute()
   const opening = CONTACT.openingHours
 
   if (!opening) {
     return (
       <p className={cn("py-3 text-sm text-muted-foreground", className)}>
-        Jam buka belum diisi
+        {text.empty}
       </p>
     )
   }
@@ -31,7 +40,7 @@ export function OpeningHoursTable({ className }: { className?: string }) {
 
   return (
     <dl className={cn("divide-y divide-white/10 text-[0.9375rem]", className)}>
-      {groupOpeningHours(opening.days).map((group) => {
+      {groupOpeningHours(opening.days, locale).map((group) => {
         const isToday = today !== null && group.days.includes(today)
 
         return (
@@ -48,7 +57,7 @@ export function OpeningHoursTable({ className }: { className?: string }) {
               {group.label}
               {isToday && (
                 <span className="rounded-full bg-cyan-400/15 px-2 py-0.5 text-xs font-medium text-cyan-300">
-                  Hari ini
+                  {text.today}
                 </span>
               )}
             </dt>

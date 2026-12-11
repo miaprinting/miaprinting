@@ -9,13 +9,22 @@
  * setelah itu lencana muncul dengan animasi fade. Bila jam buka belum diisi,
  * komponen tidak menampilkan apa pun.
  */
+import { useLocale } from "@/components/locale-provider"
 import { useCurrentMinute } from "@/hooks/use-current-minute"
 import { CONTACT } from "@/lib/contact"
+import { localized } from "@/lib/i18n"
 import { getOpenStatus } from "@/lib/opening-hours"
 import { cn } from "@/lib/utils"
 
+/** Versi singkat status, untuk judul kartu Jam buka. */
+const COMPACT = localized(
+  { open: "Buka", closed: "Tutup" },
+  { open: "Open", closed: "Closed" }
+)
+
 /**
  * @param compact - Versi singkat ("Buka" / "Tutup") untuk judul kartu Jam buka.
+ *   Bahasanya mengikuti halaman (`useLocale()`).
  * @param className - Class tambahan untuk lencana.
  */
 export function OpenStatus({
@@ -25,11 +34,13 @@ export function OpenStatus({
   compact?: boolean
   className?: string
 }) {
+  const locale = useLocale()
   const now = useCurrentMinute()
   const opening = CONTACT.openingHours
   if (!opening || !now) return null
 
-  const status = getOpenStatus(opening, now)
+  const status = getOpenStatus(opening, now, locale)
+  const compactText = COMPACT[locale]
 
   return (
     <span
@@ -49,7 +60,11 @@ export function OpenStatus({
             : "bg-amber-400 ring-amber-400/20"
         )}
       />
-      {compact ? (status.isOpen ? "Buka" : "Tutup") : status.text}
+      {compact
+        ? status.isOpen
+          ? compactText.open
+          : compactText.closed
+        : status.text}
     </span>
   )
 }

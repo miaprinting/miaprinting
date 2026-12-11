@@ -19,21 +19,45 @@ import { OpenStatus } from "@/components/kontak/open-status"
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
 import { formatArticleDate, splitTitle, type Article } from "@/lib/articles"
 import { whatsappHref } from "@/lib/contact"
+import { localized, type Locale } from "@/lib/i18n"
+import { PAGES } from "@/lib/navigation"
 import { orderTemplate } from "@/lib/order"
 import { cn } from "@/lib/utils"
 
+const TEXT = localized(
+  {
+    subject: "Di foto",
+    material: "Bahan",
+    updated: "Diperbarui",
+    ask: "Tanya harga",
+    home: "Beranda",
+    articles: "Artikel",
+  },
+  {
+    subject: "In the photo",
+    material: "Material",
+    updated: "Updated",
+    ask: "Ask for a price",
+    home: "Home",
+    articles: "Articles",
+  }
+)
+
 export function ArticleHeader({ article }: { article: Article }) {
-  const { answers, hero, service } = article
+  const { answers, hero, service, locale } = article
+  const text = TEXT[locale]
   const [main, sub] = splitTitle(article.title)
   const updated = article.updatedAt ?? article.publishedAt
 
   const facts = [
-    { label: "Di foto", value: hero.subject },
-    { label: "Bahan", value: service.material },
+    { label: text.subject, value: hero.subject },
+    { label: text.material, value: service.material },
     service.extra,
     {
-      label: "Diperbarui",
-      value: <time dateTime={updated}>{formatArticleDate(updated)}</time>,
+      label: text.updated,
+      value: (
+        <time dateTime={updated}>{formatArticleDate(updated, locale)}</time>
+      ),
     },
   ]
 
@@ -44,7 +68,7 @@ export function ArticleHeader({ article }: { article: Article }) {
         {/* `pt-22`+ memberi ruang untuk Navbar yang mengambang (fixed). */}
         <div className="mx-auto w-full max-w-6xl px-4 pt-22 sm:px-6 lg:pt-24">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6">
-            <Breadcrumbs className="lg:col-span-2" />
+            <Breadcrumbs locale={locale} className="lg:col-span-2" />
             <LampSwitch className="max-lg:max-w-38 max-lg:text-right lg:col-start-2 lg:row-start-2 lg:self-end" />
             <h1 className="sign mt-4 text-[clamp(2.25rem,min(6vw,8.2svh),4.25rem)] leading-[1.06] max-lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:mt-3">
               <span className="block text-balance">{main}</span>
@@ -129,13 +153,13 @@ export function ArticleHeader({ article }: { article: Article }) {
             {/* Di bawah `lg` tombolnya ada di bar bawah layar. */}
             <div className="pane hidden items-center gap-3 border-t px-5 py-3 lg:col-start-2 lg:row-start-2 lg:flex lg:border-l">
               <a
-                href={whatsappHref(orderTemplate(article.order))}
+                href={whatsappHref(orderTemplate(article.order, locale))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(whatsappButtonClass, "px-5")}
               >
                 <WhatsAppIcon className="size-5" />
-                Tanya harga
+                {text.ask}
               </a>
               <OpenStatus
                 compact
@@ -152,7 +176,14 @@ export function ArticleHeader({ article }: { article: Article }) {
 }
 
 /** Jalur Beranda › Artikel. Judul artikelnya sudah tampil tepat di bawahnya. */
-function Breadcrumbs({ className }: { className?: string }) {
+function Breadcrumbs({
+  locale,
+  className,
+}: {
+  locale: Locale
+  className?: string
+}) {
+  const text = TEXT[locale]
   const linkClass =
     "rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-cyan-600/45 dark:focus-visible:ring-cyan-300/45"
 
@@ -160,16 +191,16 @@ function Breadcrumbs({ className }: { className?: string }) {
     <nav aria-label="Breadcrumb" className={className}>
       <ol className="flex items-center gap-1 text-[0.9375rem]">
         <li>
-          <Link href="/" className={linkClass}>
-            Beranda
+          <Link href={PAGES.home[locale]} className={linkClass}>
+            {text.home}
           </Link>
         </li>
         <li aria-hidden>
           <ChevronRight className="size-4 opacity-70" />
         </li>
         <li>
-          <Link href="/artikel" className={linkClass}>
-            Artikel
+          <Link href={PAGES.articles[locale]} className={linkClass}>
+            {text.articles}
           </Link>
         </li>
       </ol>

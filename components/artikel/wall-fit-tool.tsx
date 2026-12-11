@@ -20,8 +20,44 @@ import {
   labelClass,
 } from "@/components/artikel/styles"
 import { ToolStatus } from "@/components/artikel/tool-status"
+import { useLocale } from "@/components/locale-provider"
+import { localized, type Locale } from "@/lib/i18n"
 import { CAP_HEIGHT, formatMeters, textWidth } from "@/lib/sign"
 import { cn } from "@/lib/utils"
+
+const TEXT = localized(
+  {
+    title: "Muat tidak di dinding Anda?",
+    name: "Nama perusahaan",
+    width: "Lebar dinding",
+    add: "Masukkan ke pesan WhatsApp",
+    caption:
+      "Digambar berskala dengan orang setinggi 165 cm. Perbandingan logo dan hurufnya mengikuti PT Global Inti Solusindo.",
+    // Isian "Ukuran dinding" di formulir pesan.
+    size: (width: string) => `Lebar ${width}`,
+    logoAndName: "Logo dan nama",
+    logoOnly: "Logo saja",
+    letters: (cm: number) => `huruf ± ${cm} cm`,
+    logo: (cm: number) => `logo ± ${cm} cm`,
+    drawing: (width: string, name: string, letters: number, logo: number) =>
+      `Dinding selebar ${width}: dengan nama ${name} hurufnya kira-kira ${letters} cm, dengan logo saja logonya kira-kira ${logo} cm`,
+  },
+  {
+    title: "Will it fit on your wall?",
+    name: "Company name",
+    width: "Wall width",
+    add: "Add to WhatsApp message",
+    caption:
+      "Drawn to scale next to a person 165 cm tall. The logo-to-letter ratio follows PT Global Inti Solusindo.",
+    size: (width: string) => `Width ${width}`,
+    logoAndName: "Logo and name",
+    logoOnly: "Logo only",
+    letters: (cm: number) => `letters ± ${cm} cm`,
+    logo: (cm: number) => `logo ± ${cm} cm`,
+    drawing: (width: string, name: string, letters: number, logo: number) =>
+      `A wall ${width} wide: with the name ${name}, the letters are about ${letters} cm; with the logo only, the logo is about ${logo} cm`,
+  }
+)
 
 /** Lebar dinding yang bisa dipilih (m). */
 const WALL_WIDTH = { min: 1.5, max: 8, step: 0.5 }
@@ -37,13 +73,15 @@ const MAX_LOGO = 1.1
  */
 export function WallFitTool({ example }: { example: string }) {
   const id = useId()
+  const locale = useLocale()
+  const text = TEXT[locale]
   const { values, setValue } = useOrder()
   const name = values.name ?? ""
   const [width, setWidth] = useState(3)
   const [added, setAdded] = useState(false)
 
   function addToMessage() {
-    setValue("size", `Lebar ${formatMeters(width)}`)
+    setValue("size", text.size(formatMeters(width, locale)))
     setAdded(true)
   }
 
@@ -51,11 +89,11 @@ export function WallFitTool({ example }: { example: string }) {
     <div className="wide glass mt-9 grid overflow-hidden rounded-3xl lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
       <div className="flex flex-col items-start gap-5 p-5 sm:p-7">
         <h3 className="font-heading text-xl font-bold tracking-tight text-foreground">
-          Muat tidak di dinding Anda?
+          {text.title}
         </h3>
         <div className="w-full">
           <label htmlFor={`${id}-nama`} className={labelClass}>
-            Nama perusahaan
+            {text.name}
           </label>
           <input
             id={`${id}-nama`}
@@ -70,8 +108,8 @@ export function WallFitTool({ example }: { example: string }) {
         </div>
         <RulerSlider
           id={`${id}-lebar`}
-          label="Lebar dinding"
-          display={formatMeters(width)}
+          label={text.width}
+          display={formatMeters(width, locale)}
           {...WALL_WIDTH}
           value={width}
           onChange={(value) => {
@@ -85,16 +123,19 @@ export function WallFitTool({ example }: { example: string }) {
           className={glassButtonClass}
         >
           <MessageSquarePlus aria-hidden />
-          Masukkan ke pesan WhatsApp
+          {text.add}
         </button>
         <ToolStatus added={added} />
       </div>
 
       <figure className="flex flex-col border-(--line) max-lg:border-t lg:border-l">
-        <WallsDrawing name={name.trim() || example} meters={width} />
+        <WallsDrawing
+          locale={locale}
+          name={name.trim() || example}
+          meters={width}
+        />
         <figcaption className="mt-auto border-t border-(--line) px-5 py-3 text-[0.9375rem] leading-snug text-muted-foreground sm:px-7">
-          Digambar berskala dengan orang setinggi 165 cm. Perbandingan logo dan
-          hurufnya mengikuti PT Global Inti Solusindo.
+          {text.caption}
         </figcaption>
       </figure>
     </div>
@@ -108,7 +149,16 @@ const STAGE = { width: 640, height: 330 }
 const ROOM_HEIGHT = 2.8
 const GAP = 0.9
 
-function WallsDrawing({ name, meters }: { name: string; meters: number }) {
+function WallsDrawing({
+  locale,
+  name,
+  meters,
+}: {
+  locale: Locale
+  name: string
+  meters: number
+}) {
+  const text = TEXT[locale]
   // Nama mengisi paling banyak 80% dinding, dan logonya tidak lewat batas.
   const letters = Math.min(
     (meters * 0.8 * CAP_HEIGHT) / textWidth(name),
@@ -143,7 +193,12 @@ function WallsDrawing({ name, meters }: { name: string; meters: number }) {
       <svg
         viewBox={`0 0 ${STAGE.width} ${STAGE.height}`}
         role="img"
-        aria-label={`Dinding selebar ${formatMeters(meters)}: dengan nama ${name} hurufnya kira-kira ${Math.round(letters * 100)} cm, dengan logo saja logonya kira-kira ${Math.round(logoOnly * 100)} cm`}
+        aria-label={text.drawing(
+          formatMeters(meters, locale),
+          name,
+          Math.round(letters * 100),
+          Math.round(logoOnly * 100)
+        )}
         className="drawing"
       >
         {[left, right].map((x) => (
@@ -181,19 +236,19 @@ function WallsDrawing({ name, meters }: { name: string; meters: number }) {
         style={at(left + wall / 2, top - 8)}
         className="absolute -translate-x-1/2 -translate-y-full text-sm whitespace-nowrap sm:text-[0.9375rem]"
       >
-        Logo dan nama
+        {text.logoAndName}
       </span>
       <span
         style={at(right + wall / 2, top - 8)}
         className="absolute -translate-x-1/2 -translate-y-full text-sm whitespace-nowrap sm:text-[0.9375rem]"
       >
-        Logo saja
+        {text.logoOnly}
       </span>
       <span
         style={at(left + wall / 2, baseline + 8)}
         className={captionClass}
       >
-        huruf ± {Math.round(letters * 100)} cm
+        {text.letters(Math.round(letters * 100))}
       </span>
       <span
         style={at(
@@ -202,7 +257,7 @@ function WallsDrawing({ name, meters }: { name: string; meters: number }) {
         )}
         className={captionClass}
       >
-        logo ± {Math.round(logoOnly * 100)} cm
+        {text.logo(Math.round(logoOnly * 100))}
       </span>
     </div>
   )

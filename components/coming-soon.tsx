@@ -1,15 +1,28 @@
 /**
  * Isi sementara untuk halaman yang kontennya belum dibuat ("segera hadir").
  *
- * Saat ini dipakai oleh `/tentang` agar link di Navbar tidak berujung ke
- * halaman 404. Saat konten halaman sudah siap, ganti pemakaian komponen ini
- * di `page.tsx` halaman tersebut.
+ * Saat ini dipakai oleh `/tentang` dan `/en/about` agar link di Navbar tidak
+ * berujung ke halaman 404. Saat konten halaman sudah siap, ganti pemakaian
+ * komponen ini di `page.tsx` halaman tersebut.
  */
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
+import { localized, type Locale } from "@/lib/i18n"
+import { PAGES } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
+
+const TEXT = localized(
+  {
+    text: "Halaman ini sedang kami siapkan. Sementara itu, lihat apa saja yang bisa kami cetak di halaman Produk.",
+    products: "Lihat Produk",
+  },
+  {
+    text: "We are still preparing this page. In the meantime, see what we can print on the Products page.",
+    products: "See Products",
+  }
+)
 
 /**
  * Komponen halaman "segera hadir".
@@ -18,12 +31,14 @@ import { cn } from "@/lib/utils"
  * @param title - Judul utama halaman.
  *
  * @example
- * <ComingSoon eyebrow="Kontak" title="Hubungi Kami" />
+ * <ComingSoon locale="id" eyebrow="Kontak" title="Hubungi Kami" />
  */
 export function ComingSoon({
+  locale,
   eyebrow,
   title,
 }: {
+  locale: Locale
   eyebrow: string
   title: string
 }) {
@@ -41,15 +56,14 @@ export function ComingSoon({
           {title}
         </h1>
         <p className="mt-5 max-w-xl text-lg text-pretty text-muted-foreground">
-          Halaman ini sedang kami siapkan. Sementara itu, lihat apa saja yang
-          bisa kami cetak di halaman Produk.
+          {TEXT[locale].text}
         </p>
         {/* Tombol kaca, senada dengan `glassButtonClass` di
             `components/kontak/button-styles.ts`.
             `cn()` diperlukan agar class di sini menimpa class bawaan
             `buttonVariants` yang bentrok (mis. `rounded-lg`, `text-sm`). */}
         <Link
-          href="/produk"
+          href={PAGES.products[locale]}
           className={cn(
             buttonVariants({
               className:
@@ -57,7 +71,7 @@ export function ComingSoon({
             })
           )}
         >
-          Lihat Produk
+          {TEXT[locale].products}
           <ArrowRight
             data-icon="inline-end"
             className="transition-transform group-hover/button:translate-x-0.5"

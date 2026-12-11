@@ -7,32 +7,57 @@
  * maupun di browser.
  */
 import { DAYS, type Day, type DayHours, type OpeningHours } from "@/lib/contact"
+import { localized, type Locale, type Localized } from "@/lib/i18n"
 
 /** Nama hari untuk ditampilkan. */
-export const DAY_LABELS: Record<Day, string> = {
-  senin: "Senin",
-  selasa: "Selasa",
-  rabu: "Rabu",
-  kamis: "Kamis",
-  jumat: "Jumat",
-  sabtu: "Sabtu",
-  minggu: "Minggu",
+export const DAY_LABELS: Localized<Record<Day, string>> = {
+  id: {
+    senin: "Senin",
+    selasa: "Selasa",
+    rabu: "Rabu",
+    kamis: "Kamis",
+    jumat: "Jumat",
+    sabtu: "Sabtu",
+    minggu: "Minggu",
+  },
+  en: {
+    senin: "Monday",
+    selasa: "Tuesday",
+    rabu: "Wednesday",
+    kamis: "Thursday",
+    jumat: "Friday",
+    sabtu: "Saturday",
+    minggu: "Sunday",
+  },
 }
 
 /** Nama hari versi schema.org, untuk data terstruktur (JSON-LD). */
-export const SCHEMA_ORG_DAYS: Record<Day, string> = {
-  senin: "Monday",
-  selasa: "Tuesday",
-  rabu: "Wednesday",
-  kamis: "Thursday",
-  jumat: "Friday",
-  sabtu: "Saturday",
-  minggu: "Sunday",
-}
+export const SCHEMA_ORG_DAYS: Record<Day, string> = DAY_LABELS.en
 
-/** "08:00" → "08.00" (penulisan jam yang lazim di Indonesia). */
-export function formatTime(time: string): string {
-  return time.replace(":", ".")
+/** Teks status jam buka. */
+const TEXT = localized(
+  {
+    closed: "Tutup",
+    openNow: (close: string) => `Buka sekarang · tutup pukul ${close}`,
+    opensToday: (open: string) => `Tutup · buka hari ini pukul ${open}`,
+    opensOn: (when: string, open: string) => `Tutup · buka ${when} pukul ${open}`,
+    tomorrow: "besok",
+  },
+  {
+    closed: "Closed",
+    openNow: (close: string) => `Open now · closes at ${close}`,
+    opensToday: (open: string) => `Closed · opens today at ${open}`,
+    opensOn: (when: string, open: string) => `Closed · opens ${when} at ${open}`,
+    tomorrow: "tomorrow",
+  }
+)
+
+/**
+ * Jam untuk ditampilkan: "08.00" (penulisan yang lazim di Indonesia) atau
+ * "08:00" di halaman Inggris.
+ */
+export function formatTime(time: string, locale: Locale): string {
+  return locale === "id" ? time.replace(":", ".") : time
 }
 
 /** "HH:MM" → jumlah menit sejak tengah malam. */
@@ -61,8 +86,12 @@ export type HoursGroup = {
  * Kelompokkan hari-hari berurutan yang jam bukanya sama, mis.
  * Senin–Jumat 08.00 – 20.00, Sabtu 08.00 – 17.00, Minggu Tutup.
  */
-export function groupOpeningHours(days: Record<Day, DayHours>): HoursGroup[] {
+export function groupOpeningHours(
+  days: Record<Day, DayHours>,
+  locale: Locale
+): HoursGroup[] {
   const groups: { days: Day[]; hours: DayHours }[] = []
+  const labels = DAY_LABELS[locale]
 
   for (const day of DAYS) {
     const last = groups[groups.length - 1]
@@ -74,16 +103,16 @@ export function groupOpeningHours(days: Record<Day, DayHours>): HoursGroup[] {
   }
 
   return groups.map(({ days: groupDays, hours }) => {
-    const first = DAY_LABELS[groupDays[0]]
-    const last = DAY_LABELS[groupDays[groupDays.length - 1]]
+    const first = labels[groupDays[0]]
+    const last = labels[groupDays[groupDays.length - 1]]
 
     return {
       days: groupDays,
       hours,
       label: groupDays.length > 1 ? `${first} – ${last}` : first,
       text: hours
-        ? `${formatTime(hours.open)} – ${formatTime(hours.close)}`
-        : "Tutup",
+        ? `${formatTime(hours.open, locale)} – ${formatTime(hours.close, locale)}`
+        : TEXT[locale].closed,
     }
   })
 }
@@ -92,8 +121,11 @@ export function groupOpeningHours(days: Record<Day, DayHours>): HoursGroup[] {
  * Ringkasan jam buka dalam satu baris (dipakai Footer). Contoh:
  * "Senin – Jumat 08.00 – 20.00, Sabtu 08.00 – 17.00, Minggu Tutup".
  */
-export function summarizeOpeningHours(days: Record<Day, DayHours>): string {
-  return groupOpeningHours(days)
+export function summarizeOpeningHours(
+  days: Record<Day, DayHours>,
+  locale: Locale
+): string {
+  return groupOpeningHours(days, locale)
     .map((group) => `${group.label} ${group.text}`)
     .join(", ")
 }
@@ -141,22 +173,22 @@ export type OpenStatus = {
 }
 
 /** Hitung apakah toko sedang buka pada `date`, dan kapan buka/tutup berikutnya. */
-export function getOpenStatus(opening: OpeningHours, date: Date): OpenStatus {
+export function getOpenStatus(
+  opening: OpeningHours,
+  date: Date,
+  locale: Locale
+): OpenStatus {
+  const text = TEXT[locale]
+  const time = (value: string) => formatTime(value, locale)
   const { day, minutes } = getShopTime(date, opening.timeZone)
   const today = opening.days[day]
 
   if (today) {
     if (minutes >= toMinutes(today.open) && minutes < toMinutes(today.close)) {
-      return {
-        isOpen: true,
-        text: `Buka sekarang · tutup pukul ${formatTime(today.close)}`,
-      }
+      return { isOpen: true, text: text.openNow(time(today.close)) }
     }
     if (minutes < toMinutes(today.open)) {
-      return {
-        isOpen: false,
-        text: `Tutup · buka hari ini pukul ${formatTime(today.open)}`,
-      }
+      return { isOpen: false, text: text.opensToday(time(today.open)) }
     }
   }
 
@@ -166,13 +198,10 @@ export function getOpenStatus(opening: OpeningHours, date: Date): OpenStatus {
     const nextDay = DAYS[(todayIndex + offset) % DAYS.length]
     const hours = opening.days[nextDay]
     if (hours) {
-      const when = offset === 1 ? "besok" : DAY_LABELS[nextDay]
-      return {
-        isOpen: false,
-        text: `Tutup · buka ${when} pukul ${formatTime(hours.open)}`,
-      }
+      const when = offset === 1 ? text.tomorrow : DAY_LABELS[locale][nextDay]
+      return { isOpen: false, text: text.opensOn(when, time(hours.open)) }
     }
   }
 
-  return { isOpen: false, text: "Tutup" }
+  return { isOpen: false, text: text.closed }
 }

@@ -1,30 +1,58 @@
 /**
- * Halaman daftar artikel (route `/artikel`).
+ * Halaman daftar artikel (`/artikel` dan `/en/articles`).
  *
  * Artikel tampil sebagai deretan toko di satu jalan, terbaru di kiri. Daftar
- * artikelnya diambil dari `ARTICLES` di `lib/articles.ts`.
+ * artikelnya diambil dari `ARTICLES` di `lib/articles.ts`, sesuai bahasa
+ * halaman.
  */
+import type { Metadata } from "next"
+
 import { ArticleStreet, EmptyShop } from "@/components/artikel/article-card"
 import { ArticleShell } from "@/components/artikel/article-shell"
 import { LampSwitch } from "@/components/artikel/lamp-switch"
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
 import { ARTICLES } from "@/lib/articles"
 import { whatsappHref, whatsappMessage } from "@/lib/contact"
+import { localized, type Locale } from "@/lib/i18n"
+import { PAGES } from "@/lib/navigation"
 import { pageMetadata } from "@/lib/site"
 
-export const metadata = pageMetadata({
-  title: "Artikel Reklame & Percetakan di Tangerang",
-  description:
-    "Panduan layanan, contoh hasil kerja, dan tips memesan reklame dan produk cetak dari Mia Printing, percetakan di Pasar Kemis, Tangerang.",
-  path: "/artikel",
-})
-
-/** Chat untuk yang pertanyaannya belum ada artikelnya. */
-const CHAT_HREF = whatsappHref(
-  whatsappMessage("saya mau bertanya soal cetak.")
+const TEXT = localized(
+  {
+    metaTitle: "Artikel Reklame & Percetakan di Tangerang",
+    metaDescription:
+      "Panduan layanan, contoh hasil kerja, dan tips memesan reklame dan produk cetak dari Mia Printing, percetakan di Pasar Kemis, Tangerang.",
+    title: "Contoh pekerjaan kami dan cara memesannya",
+    lead: "Setiap artikel membahas satu layanan dari pekerjaan yang sudah jadi: bahannya, lamanya, dan apa yang membuat harganya beda.",
+    // Chat untuk yang pertanyaannya belum ada artikelnya.
+    message: "saya mau bertanya soal cetak.",
+    chat: "Tanya lewat WhatsApp",
+  },
+  {
+    metaTitle: "Signage & Printing Articles, Tangerang",
+    metaDescription:
+      "Service guides, examples of our work and tips on ordering signage and print from Mia Printing, a print shop in Pasar Kemis, Tangerang.",
+    title: "Examples of our work and how to order them",
+    lead: "Each article covers one service through a finished job: the materials, how long it takes, and what makes the price differ.",
+    message: "I have a question about printing.",
+    chat: "Ask on WhatsApp",
+  }
 )
 
-export default function ArtikelPage() {
+/** Metadata halaman daftar artikel dalam satu bahasa. */
+export function articleListMetadata(locale: Locale): Metadata {
+  return pageMetadata({
+    locale,
+    title: TEXT[locale].metaTitle,
+    description: TEXT[locale].metaDescription,
+    paths: PAGES.articles,
+  })
+}
+
+export function ArticleListPage({ locale }: { locale: Locale }) {
+  const text = TEXT[locale]
+  const chatHref = whatsappHref(whatsappMessage(locale, text.message))
+
   return (
     <ArticleShell wall="gelap" light="putih">
       {/* Cahaya dekoratif cyan & magenta (warna tinta cetak). */}
@@ -42,18 +70,21 @@ export default function ArtikelPage() {
         <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <div className="max-w-2xl">
             <h1 className="font-heading text-4xl leading-[1.1] font-bold tracking-tight text-balance sm:text-5xl sm:leading-[1.1]">
-              Contoh pekerjaan kami dan cara memesannya
+              {text.title}
             </h1>
             <p className="mt-5 text-lg text-pretty text-muted-foreground">
-              Setiap artikel membahas satu layanan dari pekerjaan yang sudah
-              jadi: bahannya, lamanya, dan apa yang membuat harganya beda.
+              {text.lead}
             </p>
           </div>
           <LampSwitch className="max-sm:flex-row-reverse" />
         </header>
 
-        <ArticleStreet articles={ARTICLES} eager className="mt-12 sm:mt-14">
-          <EmptyShop chatHref={CHAT_HREF} />
+        <ArticleStreet
+          articles={ARTICLES[locale]}
+          eager
+          className="mt-12 sm:mt-14"
+        >
+          <EmptyShop locale={locale} chatHref={chatHref} />
         </ArticleStreet>
       </div>
       <div aria-hidden className="pavement" />
@@ -65,13 +96,13 @@ export default function ArtikelPage() {
         className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-neutral-950/75 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md sm:hidden"
       >
         <a
-          href={CHAT_HREF}
+          href={chatHref}
           target="_blank"
           rel="noopener noreferrer"
           className="flex h-12 items-center justify-center gap-2.5 rounded-full bg-[#25D366] font-semibold text-[#03200d] outline-none focus-visible:ring-3 focus-visible:ring-white/70"
         >
           <WhatsAppIcon className="size-5" />
-          Tanya lewat WhatsApp
+          {text.chat}
         </a>
       </div>
     </ArticleShell>

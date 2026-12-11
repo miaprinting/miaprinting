@@ -18,6 +18,29 @@ import {
   WhiteSheet,
 } from "@/components/artikel/safety-sign"
 import { glassButtonClass } from "@/components/artikel/styles"
+import { useLocale } from "@/components/locale-provider"
+import { localized } from "@/lib/i18n"
+
+const TEXT = localized(
+  {
+    apart: "Pisahkan lagi",
+    stack: "Tumpuk jadi satu",
+    stacked:
+      "Rambu No Smoking Area yang sudah jadi, merah dan biru di atas dasar putih",
+    separated:
+      "Rambu No Smoking Area dipisah menjadi tiga lembar: stiker merah di atas, stiker biru di tengah, stiker putih di bawah",
+    sheet: "1 lembar",
+  },
+  {
+    apart: "Separate them again",
+    stack: "Stack them together",
+    stacked:
+      "The finished No Smoking Area sign, red and blue on a white base",
+    separated:
+      "The No Smoking Area sign split into three sheets: red sticker on top, blue sticker in the middle, white sticker at the bottom",
+    sheet: "1 sheet",
+  }
+)
 
 /** Ukuran bidang gambar, dalam satuan SVG. */
 const STAGE = { width: 620, height: 432 }
@@ -85,6 +108,7 @@ export function ColorLayers({
   children: ReactNode
 }) {
   const [stacked, setStacked] = useState(false)
+  const text = TEXT[useLocale()]
 
   return (
     <div className="wide glass mt-9 grid overflow-hidden rounded-3xl lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
@@ -115,7 +139,7 @@ export function ColorLayers({
           className={glassButtonClass}
         >
           {stacked ? <UnfoldVertical aria-hidden /> : <Layers aria-hidden />}
-          {stacked ? "Pisahkan lagi" : "Tumpuk jadi satu"}
+          {stacked ? text.apart : text.stack}
         </button>
       </div>
 
@@ -127,11 +151,7 @@ export function ColorLayers({
           <svg
             viewBox={`0 0 ${STAGE.width} ${STAGE.height}`}
             role="img"
-            aria-label={
-              stacked
-                ? "Rambu No Smoking Area yang sudah jadi, merah dan biru di atas dasar putih"
-                : "Rambu No Smoking Area dipisah menjadi tiga lembar: stiker merah di atas, stiker biru di tengah, stiker putih di bawah"
-            }
+            aria-label={stacked ? text.stacked : text.separated}
             className="drawing"
           >
             <path className="color-layers-apart drawing-guide" d={GUIDES} />
@@ -160,7 +180,7 @@ export function ColorLayers({
               <span className="block font-semibold text-foreground">
                 {color}
               </span>
-              <span className="text-muted-foreground">1 lembar</span>
+              <span className="text-muted-foreground">{text.sheet}</span>
             </span>
           ))}
         </div>

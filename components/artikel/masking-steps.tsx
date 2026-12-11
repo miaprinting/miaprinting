@@ -4,6 +4,7 @@
  *
  * Gambarnya tetap; teksnya dikirim dari artikel.
  */
+import { localized, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 /** Satu langkah. */
@@ -11,14 +12,44 @@ export type MaskingStep = { title: string; text: string }
 
 const DRAWINGS = [WipeDrawing, StickDrawing, RubDrawing, PeelDrawing]
 
+/** Tulisan contoh dan keterangan setiap gambar, urut seperti `DRAWINGS`. */
+const TEXT = localized(
+  {
+    letters: "BUKA",
+    drawings: [
+      "Lap mengusap kaca sampai bersih",
+      "Kertas belakang stiker dikupas dari pojoknya",
+      "Kartu digosokkan di atas masking, dari tengah ke kedua tepinya",
+      "Masking ditarik rebah dari kiri ke kanan, hurufnya tertinggal di kaca",
+    ],
+  },
+  {
+    letters: "OPEN",
+    drawings: [
+      "A cloth wiping the glass clean",
+      "The sticker's backing paper being peeled from one corner",
+      "A card rubbed over the masking, from the centre out to both edges",
+      "The masking pulled back low from left to right, leaving the letters on the glass",
+    ],
+  }
+)
+
+/** Isi satu gambar: keterangannya dan tulisan contohnya. */
+type DrawingProps = { label: string; letters: string }
+
 /**
+ * @param locale - Bahasa artikel, untuk tulisan di gambar.
  * @param steps - Empat langkah, dengan urutan yang sama seperti gambarnya.
  */
 export function MaskingSteps({
+  locale,
   steps,
 }: {
+  locale: Locale
   steps: [MaskingStep, MaskingStep, MaskingStep, MaskingStep]
 }) {
+  const drawing = TEXT[locale]
+
   return (
     <ol className="wide glass mt-9 grid list-none overflow-hidden rounded-3xl sm:grid-cols-2 lg:grid-cols-4">
       {steps.map(({ title, text }, index) => {
@@ -36,7 +67,10 @@ export function MaskingSteps({
             )}
           >
             <div className="border-(--line) p-3 pr-0 sm:border-b sm:px-5 sm:pt-5 sm:pb-4">
-              <Drawing />
+              <Drawing
+                label={drawing.drawings[index]}
+                letters={drawing.letters}
+              />
             </div>
             <div className="p-4 sm:p-5 sm:pt-4">
               <h3 className="font-heading text-lg leading-snug font-bold tracking-tight text-foreground">
@@ -68,7 +102,7 @@ function Pane() {
 }
 
 /** Tulisan contohnya. */
-function Letters() {
+function Letters({ children }: { children: string }) {
   return (
     <text
       x={120}
@@ -79,17 +113,17 @@ function Letters() {
       stroke="none"
       className="sticker-text"
     >
-      BUKA
+      {children}
     </text>
   )
 }
 
-function WipeDrawing() {
+function WipeDrawing({ label }: DrawingProps) {
   return (
     <svg
       viewBox="0 0 240 148"
       role="img"
-      aria-label="Lap mengusap kaca sampai bersih"
+      aria-label={label}
       className="drawing"
     >
       <Pane />
@@ -123,12 +157,12 @@ function WipeDrawing() {
   )
 }
 
-function StickDrawing() {
+function StickDrawing({ label, letters }: DrawingProps) {
   return (
     <svg
       viewBox="0 0 240 148"
       role="img"
-      aria-label="Kertas belakang stiker dikupas dari pojoknya"
+      aria-label={label}
       className="drawing"
     >
       {/* Kertas belakangnya, sudah lepas dari sisi kanan dan menjuntai. */}
@@ -140,24 +174,24 @@ function StickDrawing() {
       />
       {/* Maskingnya, dengan huruf di baliknya. */}
       <rect x={38} y={34} width={164} height={72} fill="var(--sticker-mask)" />
-      <Letters />
+      <Letters>{letters}</Letters>
       <path className="drawing-arrow" d="M188 118Q166 132 130 138" />
       <path className="drawing-arrow" d="M138 130l-9 8 11 5" />
     </svg>
   )
 }
 
-function RubDrawing() {
+function RubDrawing({ label, letters }: DrawingProps) {
   return (
     <svg
       viewBox="0 0 240 148"
       role="img"
-      aria-label="Kartu digosokkan di atas masking, dari tengah ke kedua tepinya"
+      aria-label={label}
       className="drawing"
     >
       <Pane />
       <rect x={38} y={38} width={164} height={72} fill="var(--sticker-mask)" />
-      <Letters />
+      <Letters>{letters}</Letters>
       <path
         className="drawing-tool"
         d="M112 22l26 6-16 84-26-6z"
@@ -170,16 +204,16 @@ function RubDrawing() {
   )
 }
 
-function PeelDrawing() {
+function PeelDrawing({ label, letters }: DrawingProps) {
   return (
     <svg
       viewBox="0 0 240 148"
       role="img"
-      aria-label="Masking ditarik rebah dari kiri ke kanan, hurufnya tertinggal di kaca"
+      aria-label={label}
       className="drawing"
     >
       <Pane />
-      <Letters />
+      <Letters>{letters}</Letters>
       <rect x={152} y={38} width={50} height={72} fill="var(--sticker-mask)" />
       {/* Bagian yang sudah lepas, dilipat rebah ke kanan. */}
       <path

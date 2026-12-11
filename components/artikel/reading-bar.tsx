@@ -17,9 +17,28 @@
 import { useEffect, useRef, useState } from "react"
 import { List, X } from "lucide-react"
 
+import { useLocale } from "@/components/locale-provider"
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
 import type { TocItem } from "@/lib/articles"
+import { localized } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
+
+const TEXT = localized(
+  {
+    toc: "Daftar isi",
+    ask: "Tanya harga",
+    contents: "Isi",
+    inArticle: "Di artikel ini",
+    close: "Tutup daftar isi",
+  },
+  {
+    toc: "Contents",
+    ask: "Ask for a price",
+    contents: "Contents",
+    inArticle: "In this article",
+    close: "Close contents",
+  }
+)
 
 /** Gulir sekecil ini (px) belum dianggap berganti arah. */
 const DIRECTION_THRESHOLD = 8
@@ -89,6 +108,7 @@ export function ReadingBar({
   endId: string
   chatHref: string
 }) {
+  const text = TEXT[useLocale()]
   const { index, finished } = useReadingPosition(items, endId)
   const sheetRef = useRef<HTMLDialogElement>(null)
   const visible = index >= 0 && !finished
@@ -96,7 +116,7 @@ export function ReadingBar({
   return (
     <>
       <nav
-        aria-label="Daftar isi"
+        aria-label={text.toc}
         className={cn(
           "fixed top-20 left-1/2 z-30 hidden h-12.5 -translate-x-1/2 items-center gap-3 rounded-full border border-white/10 bg-neutral-950/75 pr-1.5 pl-3 text-white shadow-lg shadow-black/20 backdrop-blur-md transition-[translate,opacity,visibility] duration-300 motion-reduce:transition-none lg:flex in-data-[reading=down]:-translate-y-16",
           !visible && "invisible opacity-0"
@@ -140,7 +160,7 @@ export function ReadingBar({
           className="inline-flex h-9.5 shrink-0 items-center gap-2 rounded-full bg-[#25D366] px-4 text-sm font-semibold text-[#03200d] transition-colors outline-none hover:bg-[#45e285] focus-visible:ring-3 focus-visible:ring-white/70"
         >
           <WhatsAppIcon className="size-4.5" />
-          Tanya harga
+          {text.ask}
         </a>
       </nav>
 
@@ -153,7 +173,7 @@ export function ReadingBar({
           className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/10 px-5 font-medium outline-none focus-visible:ring-3 focus-visible:ring-cyan-300/60"
         >
           <List aria-hidden className="size-5" />
-          Isi
+          {text.contents}
         </button>
         <a
           href={chatHref}
@@ -162,13 +182,13 @@ export function ReadingBar({
           className="inline-flex h-12 flex-1 items-center justify-center gap-2.5 rounded-full bg-[#25D366] font-semibold text-[#03200d] outline-none focus-visible:ring-3 focus-visible:ring-white/70"
         >
           <WhatsAppIcon className="size-5" />
-          Tanya harga
+          {text.ask}
         </a>
       </div>
 
       <dialog
         ref={sheetRef}
-        aria-label="Daftar isi"
+        aria-label={text.toc}
         // Ketuk di luar lembarnya menutup dialog.
         onClick={(event) => {
           if (event.target === event.currentTarget) sheetRef.current?.close()
@@ -177,11 +197,11 @@ export function ReadingBar({
       >
         <div className="px-5 pt-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
           <div className="flex items-center justify-between">
-            <p className="font-heading text-lg font-bold">Di artikel ini</p>
+            <p className="font-heading text-lg font-bold">{text.inArticle}</p>
             <button
               type="button"
               onClick={() => sheetRef.current?.close()}
-              aria-label="Tutup daftar isi"
+              aria-label={text.close}
               className="-mr-2 flex size-11 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-cyan-300/60"
             >
               <X aria-hidden className="size-5" />

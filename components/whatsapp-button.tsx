@@ -3,9 +3,10 @@
 /**
  * Tombol WhatsApp mengambang (floating action button).
  *
- * Dirender sekali di `app/layout.tsx`, sehingga tampil di pojok kanan bawah
- * pada setiap halaman. Membuka chat ke nomor WhatsApp di `lib/contact.ts`
- * dengan pesan pembuka yang sudah terisi.
+ * Dirender sekali di root layout setiap bahasa (`RootDocument`), sehingga
+ * tampil di pojok kanan bawah pada setiap halaman. Membuka chat ke nomor
+ * WhatsApp di `lib/contact.ts` dengan pesan pembuka yang sudah terisi, dalam
+ * bahasa halaman.
  *
  * Halaman artikel punya bar sendiri di dasar layar berisi tombol chat
  * (`ReadingBar`, dan bar di daftar artikel), jadi di sana tombol bulat ini
@@ -17,9 +18,17 @@
 import type { ComponentProps } from "react"
 import { useSelectedLayoutSegments } from "next/navigation"
 
+import { useLocale } from "@/components/locale-provider"
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
-import { CONTACT, whatsappHref } from "@/lib/contact"
+import { whatsappHref, whatsappMessage } from "@/lib/contact"
+import { localized } from "@/lib/i18n"
+import { PAGES } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
+
+const TEXT = localized(
+  { message: "saya mau bertanya.", label: "Chat via WhatsApp" },
+  { message: "I have a question.", label: "Chat on WhatsApp" }
+)
 
 /**
  * Komponen tombol chat WhatsApp.
@@ -27,14 +36,27 @@ import { cn } from "@/lib/utils"
  * Berupa link (`<a>`) ke wa.me yang dibuka di tab baru. Menerima semua props
  * bawaan elemen `<a>`, dan `className` dari luar digabung dengan class
  * default melalui `cn()`.
+ *
+ * @param articleSlugs - Slug semua artikel bahasa ini. Alamat artikel yang
+ *   tidak ada (halaman 404) tetap mendapat tombol ini.
  */
-export function WhatsAppButton({ className, ...props }: ComponentProps<"a">) {
-  // Bagian rute yang tampil, mis. ["artikel", "<slug>"]. Bukan alamatnya,
-  // supaya halaman 404 di bawah `/artikel/` tetap punya tombol ini.
-  const [section, slug] = useSelectedLayoutSegments()
-  const isArticleList = section === "artikel" && !slug
+export function WhatsAppButton({
+  articleSlugs,
+  className,
+  ...props
+}: ComponentProps<"a"> & { articleSlugs: string[] }) {
+  const locale = useLocale()
+  const text = TEXT[locale]
+  // Bagian rute yang tampil, mis. ["artikel", "<slug>"] atau
+  // ["en", "articles", "<slug>"].
+  const segments = useSelectedLayoutSegments()
+  const [section, slug] = locale === "en" ? segments.slice(1) : segments
+  // Nama folder daftar artikel, mis. "artikel" dari "/artikel".
+  const articleSection = PAGES.articles[locale].split("/").pop()
+  const inArticles = section === articleSection
+  const isArticleList = inArticles && !slug
 
-  if (section === "artikel" && slug) {
+  if (inArticles && slug && articleSlugs.includes(slug)) {
     return <BarSpace className="lg:hidden" />
   }
 
@@ -42,11 +64,11 @@ export function WhatsAppButton({ className, ...props }: ComponentProps<"a">) {
     <>
       {isArticleList && <BarSpace className="sm:hidden" />}
       <a
-        href={whatsappHref(`Halo ${CONTACT.name}, saya mau bertanya.`)}
+        href={whatsappHref(whatsappMessage(locale, text.message))}
         target="_blank"
         rel="noopener noreferrer"
         // Tombol hanya berisi ikon, jadi label ini yang dibacakan screen reader.
-        aria-label="Chat via WhatsApp"
+        aria-label={text.label}
         className={cn(
           // `fixed` + `z-50`: menempel di pojok kanan bawah, di atas konten lain.
           // `#25D366` adalah warna hijau resmi WhatsApp.

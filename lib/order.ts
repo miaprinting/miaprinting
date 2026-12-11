@@ -6,10 +6,12 @@
  * di bagian "Cara pesan" yang menyusun pesannya sambil diisi.
  *
  * `opening` sebaiknya berbeda di setiap artikel, supaya admin bisa mengenali
- * dan menghitung chat dari artikel mana.
+ * dan menghitung chat dari artikel mana. Isian ditulis dalam bahasa
+ * artikelnya, dan salam pembukanya mengikuti `locale`.
  */
 import { whatsappMessage } from "@/lib/contact"
 import { formatLongDate, parseDateInput } from "@/lib/dates"
+import type { Locale, Localized } from "@/lib/i18n"
 import { lowerFirst } from "@/lib/typography"
 
 /** Satu isian: teks bebas, pilihan, atau tanggal. */
@@ -33,25 +35,44 @@ export type OrderField = {
 export type Order = {
   opening: string
   fields: OrderField[]
-  /** Yang dikirim menyusul di chat. Bawaannya "Foto dan logonya". */
+  /**
+   * Yang dikirim menyusul di chat. Bawaannya "Foto dan logonya" (artikel
+   * Indonesia) atau "the photos and logo" (artikel Inggris).
+   */
   files?: string
 }
 
-/** Jawaban untuk pilihan yang belum diketahui pelanggan. */
-export const UNKNOWN = "Belum tahu"
+/**
+ * `id` judul bagian "Cara pesan" di isi artikel. Alat bantu menautkan ke
+ * sini setelah hasilnya dimasukkan ke pesan, jadi setiap artikel harus
+ * memakai id ini untuk `<H2>` bagian itu.
+ */
+export const ORDER_SECTION_ID: Localized = {
+  id: "cara-pesan",
+  en: "how-to-order",
+}
+
+/**
+ * Jawaban untuk pilihan yang belum diketahui pelanggan. Pakai `UNKNOWN.id`
+ * di artikel Indonesia dan `UNKNOWN.en` di artikel Inggris.
+ */
+export const UNKNOWN: Localized = { id: "Belum tahu", en: "Not sure yet" }
+
+const UNKNOWN_VALUES: readonly string[] = Object.values(UNKNOWN)
 
 /**
  * Pesan yang belum diisi, untuk tombol "Tanya harga". Pilihannya ditulis di
  * dalam kurung, mis. "Dipasang di (fasad / tiang):".
  */
-export function orderTemplate({ opening, fields }: Order): string {
+export function orderTemplate({ opening, fields }: Order, locale: Locale): string {
   return whatsappMessage(
+    locale,
     opening,
     fields.flatMap((field) => {
       if (field.type === "date") return []
       if (field.type === "text") return [`${field.line}:`]
       const options = field.options
-        .filter((option) => option !== UNKNOWN)
+        .filter((option) => !UNKNOWN_VALUES.includes(option))
         .map(lowerFirst)
       return [`${field.line} (${options.join(" / ")}):`]
     })
@@ -78,16 +99,17 @@ export function initialValues({ fields }: Order): Record<string, string> {
 export function orderMessage(
   { opening, fields }: Order,
   values: Record<string, string>,
-  extras: Record<string, string>
+  extras: Record<string, string>,
+  locale: Locale
 ): string {
   const lines = fields.flatMap((field) => {
     const value = (values[field.id] ?? "").trim()
     if (field.type !== "date") return [`${field.line}: ${value}`.trim()]
     const date = parseDateInput(value)
-    return date ? [`${field.line}: ${formatLongDate(date)}`] : []
+    return date ? [`${field.line}: ${formatLongDate(date, locale)}`] : []
   })
   const extraLines = Object.entries(extras).map(
     ([line, value]) => `${line}: ${value}`
   )
-  return whatsappMessage(opening, [...lines, ...extraLines])
+  return whatsappMessage(locale, opening, [...lines, ...extraLines])
 }

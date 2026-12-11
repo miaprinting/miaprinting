@@ -11,9 +11,10 @@ import Link from "next/link"
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 
 import { CONTACT, formatAddress } from "@/lib/contact"
-import { NAV_ITEMS } from "@/lib/navigation"
+import { localized, type Locale } from "@/lib/i18n"
+import { NAV_ITEMS, PAGES } from "@/lib/navigation"
 import { summarizeOpeningHours } from "@/lib/opening-hours"
-import { SERVICE_LINES } from "@/lib/service-lines"
+import { SERVICE_LINES, serviceLineHref } from "@/lib/service-lines"
 import { cn } from "@/lib/utils"
 import logoLatarGelap from "@/public/logo-mia-printing-latar-gelap.svg"
 
@@ -23,6 +24,39 @@ import logoLatarGelap from "@/public/logo-mia-printing-latar-gelap.svg"
  */
 const LOGO: StaticImageData = logoLatarGelap
 
+const TEXT = localized(
+  {
+    tagline:
+      "Satu tempat untuk semua kebutuhan cetak Anda, untuk perusahaan maupun personal.",
+    footerNav: "Navigasi footer",
+    nav: "Navigasi",
+    services: "Layanan",
+    contact: "Kontak",
+    address: "Alamat",
+    hours: "Jam buka",
+    noAddress: "Alamat belum diisi",
+    noWhatsapp: "Nomor WhatsApp belum diisi",
+    noEmail: "Email belum diisi",
+    noHours: "Jam buka belum diisi",
+    rights: "Hak cipta dilindungi.",
+  },
+  {
+    tagline:
+      "One place for all your printing needs, for companies and individuals.",
+    footerNav: "Footer navigation",
+    nav: "Navigation",
+    services: "Services",
+    contact: "Contact",
+    address: "Address",
+    hours: "Opening hours",
+    noAddress: "Address not yet added",
+    noWhatsapp: "WhatsApp number not yet added",
+    noEmail: "Email not yet added",
+    noHours: "Opening hours not yet added",
+    rights: "All rights reserved.",
+  }
+)
+
 /**
  * Data kontak yang tampil di kolom Kontak.
  *
@@ -30,28 +64,29 @@ const LOGO: StaticImageData = logoLatarGelap
  * agar alamat, nomor, dan jam buka selalu identik di seluruh situs. Data
  * yang belum diisi di sana tampil sebagai "... belum diisi".
  */
-const CONTACTS = [
-  {
-    icon: MapPin,
-    label: "Alamat",
-    value: CONTACT.address
-      ? formatAddress(CONTACT.address)
-      : "Alamat belum diisi",
-  },
-  {
-    icon: Phone,
-    label: "WhatsApp",
-    value: CONTACT.whatsapp?.display ?? "Nomor WhatsApp belum diisi",
-  },
-  { icon: Mail, label: "Email", value: CONTACT.email ?? "Email belum diisi" },
-  {
-    icon: Clock,
-    label: "Jam buka",
-    value: CONTACT.openingHours
-      ? summarizeOpeningHours(CONTACT.openingHours.days)
-      : "Jam buka belum diisi",
-  },
-]
+function getContacts(locale: Locale) {
+  const text = TEXT[locale]
+  return [
+    {
+      icon: MapPin,
+      label: text.address,
+      value: CONTACT.address ? formatAddress(CONTACT.address) : text.noAddress,
+    },
+    {
+      icon: Phone,
+      label: "WhatsApp",
+      value: CONTACT.whatsapp?.display ?? text.noWhatsapp,
+    },
+    { icon: Mail, label: "Email", value: CONTACT.email ?? text.noEmail },
+    {
+      icon: Clock,
+      label: text.hours,
+      value: CONTACT.openingHours
+        ? summarizeOpeningHours(CONTACT.openingHours.days, locale)
+        : text.noHours,
+    },
+  ]
+}
 
 /** Gaya link di footer: abu-abu, menjadi putih saat di-hover. */
 const linkClass =
@@ -62,10 +97,17 @@ const linkClass =
  *
  * Menerima semua props bawaan elemen `<footer>`; `className` dari luar
  * digabung dengan class default melalui `cn()`.
+ *
+ * @param locale - Bahasa halaman.
  */
-export function Footer({ className, ...props }: ComponentProps<"footer">) {
+export function Footer({
+  locale,
+  className,
+  ...props
+}: ComponentProps<"footer"> & { locale: Locale }) {
   // Dihitung saat halaman dirender (saat build untuk halaman statis).
   const year = new Date().getFullYear()
+  const text = TEXT[locale]
 
   return (
     <footer
@@ -98,24 +140,23 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
           <div className="grid grid-cols-2 gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
             <div className="col-span-2 max-w-xs lg:col-span-1">
               <Link
-                href="/"
+                href={PAGES.home[locale]}
                 className="inline-block rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <Image src={LOGO} alt="Mia Printing" className="h-20 w-auto" />
               </Link>
               <p className="mt-4 text-sm text-pretty text-muted-foreground">
-                Satu tempat untuk semua kebutuhan cetak Anda, untuk perusahaan
-                maupun personal.
+                {text.tagline}
               </p>
             </div>
 
-            <nav aria-label="Navigasi footer">
-              <h2 className="text-sm font-semibold">Navigasi</h2>
+            <nav aria-label={text.footerNav}>
+              <h2 className="text-sm font-semibold">{text.nav}</h2>
               <ul className="mt-4 flex flex-col gap-3 text-sm">
                 {NAV_ITEMS.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className={linkClass}>
-                      {item.label}
+                  <li key={item.page}>
+                    <Link href={PAGES[item.page][locale]} className={linkClass}>
+                      {item.label[locale]}
                     </Link>
                   </li>
                 ))}
@@ -123,13 +164,16 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
             </nav>
 
             <div>
-              <h2 className="text-sm font-semibold">Layanan</h2>
+              <h2 className="text-sm font-semibold">{text.services}</h2>
               <ul className="mt-4 flex flex-col gap-3 text-sm">
                 {/* Tiap lini membuka bagiannya di halaman Produk. */}
                 {SERVICE_LINES.map((line) => (
                   <li key={line.id}>
-                    <Link href={`/produk#${line.id}`} className={linkClass}>
-                      {line.name}
+                    <Link
+                      href={serviceLineHref(line.id, locale)}
+                      className={linkClass}
+                    >
+                      {line.name[locale]}
                     </Link>
                   </li>
                 ))}
@@ -137,9 +181,9 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
             </div>
 
             <div className="col-span-2 lg:col-span-1">
-              <h2 className="text-sm font-semibold">Kontak</h2>
+              <h2 className="text-sm font-semibold">{text.contact}</h2>
               <ul className="mt-4 flex flex-col gap-3 text-sm text-muted-foreground">
-                {CONTACTS.map(({ icon: Icon, label, value }) => (
+                {getContacts(locale).map(({ icon: Icon, label, value }) => (
                   <li key={label} className="flex items-start gap-3">
                     <Icon aria-hidden className="mt-0.5 size-4 shrink-0" />
                     <span>
@@ -155,7 +199,9 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
           </div>
 
           <div className="mt-10 border-t border-white/10 pt-6 text-sm text-muted-foreground">
-            <p>© {year} Mia Printing. Hak cipta dilindungi.</p>
+            <p>
+              © {year} Mia Printing. {text.rights}
+            </p>
           </div>
         </div>
       </div>

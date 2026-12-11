@@ -8,8 +8,18 @@ import { useId } from "react"
 
 import { useOrder } from "@/components/artikel/order-context"
 import { inputClass, labelClass } from "@/components/artikel/styles"
+import { useLocale } from "@/components/locale-provider"
+import { localized } from "@/lib/i18n"
 import { lettersOf } from "@/lib/sign"
 import { cn } from "@/lib/utils"
+
+const TEXT = localized<{ label: string; letters: (count: number) => string }>(
+  { label: "Nama perusahaan Anda", letters: () => "huruf" },
+  {
+    label: "Your company name",
+    letters: (count) => (count === 1 ? "letter" : "letters"),
+  }
+)
 
 /**
  * @param example - Nama yang dihitung selama isiannya kosong.
@@ -23,6 +33,7 @@ export function LetterCount({
   reference: string
 }) {
   const id = useId()
+  const text = TEXT[useLocale()]
   const { values, setValue } = useOrder()
   const name = values.name ?? ""
 
@@ -30,7 +41,7 @@ export function LetterCount({
     <div className="wide glass mt-9 flex flex-col gap-6 rounded-3xl p-5 sm:p-7">
       <div className="w-full max-w-md">
         <label htmlFor={id} className={labelClass}>
-          Nama perusahaan Anda
+          {text.label}
         </label>
         <input
           id={id}
@@ -43,13 +54,24 @@ export function LetterCount({
           className={cn(inputClass, "mt-2")}
         />
       </div>
-      <LetterRow name={name.trim() || example} lit />
-      <LetterRow name={reference} />
+      <LetterRow name={name.trim() || example} unit={text.letters} lit />
+      <LetterRow name={reference} unit={text.letters} />
     </div>
   )
 }
 
-function LetterRow({ name, lit = false }: { name: string; lit?: boolean }) {
+/**
+ * @param unit - Kata satuannya menurut jumlah huruf, mis. "huruf".
+ */
+function LetterRow({
+  name,
+  unit,
+  lit = false,
+}: {
+  name: string
+  unit: (count: number) => string
+  lit?: boolean
+}) {
   const letters = lettersOf(name)
 
   return (
@@ -58,7 +80,7 @@ function LetterRow({ name, lit = false }: { name: string; lit?: boolean }) {
         <span className="font-heading text-4xl font-bold tabular-nums">
           {letters.length}
         </span>{" "}
-        huruf
+        {unit(letters.length)}
         <span className="sr-only">: {name}</span>
       </p>
       <ol aria-hidden className="flex list-none flex-wrap gap-1.5">

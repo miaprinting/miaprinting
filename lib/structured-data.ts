@@ -1,24 +1,34 @@
 /**
  * Data terstruktur (schema.org, format JSON-LD) untuk mesin pencari.
  *
- * `getSiteJsonLd()` dirender sekali di root layout lewat `<JsonLd>`,
- * sehingga ada di SEMUA halaman. Isinya dua entitas:
+ * `getSiteJsonLd()` dirender sekali di root layout setiap bahasa lewat
+ * `<JsonLd>`, sehingga ada di SEMUA halaman. Isinya dua entitas:
  *   - `WebSite`: membantu Google menampilkan nama situs "Mia Printing" di
  *     hasil pencarian.
  *   - `LocalBusiness`: nama, logo, alamat, telepon, koordinat, jam buka
  *     toko, dan daftar lini layanan, untuk SEO lokal (Google Maps,
  *     "percetakan terdekat").
+ * Kedua entitas memakai `@id` yang sama di halaman Indonesia dan Inggris,
+ * karena situs dan tokonya memang sama; hanya teksnya yang mengikuti bahasa
+ * halaman.
  *
  * Semua data dibaca dari `lib/contact.ts` dan `lib/site.ts`. Hasilnya bisa
  * dicek di https://search.google.com/test/rich-results.
  */
-import { articlePath, toDateTime, type Article } from "@/lib/articles"
+import {
+  articlePath,
+  categoryLabel,
+  toDateTime,
+  type Article,
+} from "@/lib/articles"
 import { CONTACT, instagramHref } from "@/lib/contact"
+import { INTL_LOCALE, localized, LOCALES, type Locale } from "@/lib/i18n"
+import { PAGES } from "@/lib/navigation"
 import { groupOpeningHours, SCHEMA_ORG_DAYS } from "@/lib/opening-hours"
-import { SERVICE_LINES } from "@/lib/service-lines"
+import { SERVICE_LINES, serviceLineHref } from "@/lib/service-lines"
 import {
   LOGO_PATH,
-  OG_IMAGE,
+  ogImage,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
@@ -28,6 +38,16 @@ import {
 const WEBSITE_ID = `${SITE_URL}/#website`
 const BUSINESS_ID = `${SITE_URL}/#bisnis`
 
+const TEXT = localized(
+  { services: `Layanan ${SITE_NAME}`, home: "Beranda", articles: "Artikel" },
+  { services: `${SITE_NAME} services`, home: "Home", articles: "Articles" }
+)
+
+/** URL absolut dari alamat relatif, mis. `/artikel/x` → `https://.../artikel/x`. */
+function absoluteUrl(path: string): string {
+  return path === "/" ? SITE_URL : `${SITE_URL}${path}`
+}
+
 /** Entitas `WebSite`. */
 function getWebSite() {
   return {
@@ -35,7 +55,7 @@ function getWebSite() {
     "@id": WEBSITE_ID,
     url: SITE_URL,
     name: SITE_NAME,
-    inLanguage: "id-ID",
+    inLanguage: LOCALES.map((locale) => INTL_LOCALE[locale]),
     publisher: { "@id": BUSINESS_ID },
   }
 }
@@ -47,7 +67,7 @@ function getWebSite() {
  * Rating Google sengaja tidak dimasukkan: ulasan dari pihak ketiga tidak
  * boleh ditandai sebagai rating milik sendiri.
  */
-function getLocalBusiness() {
+function getLocalBusiness(locale: Locale) {
   const { address, phone, whatsapp, email, instagram, maps, openingHours } =
     CONTACT
   if (!address) return null
@@ -58,11 +78,11 @@ function getLocalBusiness() {
     "@type": "LocalBusiness",
     "@id": BUSINESS_ID,
     name: SITE_NAME,
-    description: SITE_DESCRIPTION,
+    description: SITE_DESCRIPTION[locale],
     url: SITE_URL,
     // Logo lengkap berlatar putih; Google memakainya sebagai logo usaha.
-    logo: `${SITE_URL}${LOGO_PATH}`,
-    image: `${SITE_URL}${OG_IMAGE.url}`,
+    logo: absoluteUrl(LOGO_PATH),
+    image: absoluteUrl(ogImage(locale).url),
     address: {
       "@type": "PostalAddress",
       streetAddress: address.street,
@@ -80,14 +100,14 @@ function getLocalBusiness() {
     // Produk. Membantu mesin pencari memahami apa saja yang dikerjakan.
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: `Layanan ${SITE_NAME}`,
+      name: TEXT[locale].services,
       itemListElement: SERVICE_LINES.map((line) => ({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: line.name,
-          description: line.description,
-          url: `${SITE_URL}/produk#${line.id}`,
+          name: line.name[locale],
+          description: line.description[locale],
+          url: absoluteUrl(serviceLineHref(line.id, locale)),
         },
       })),
     },
@@ -96,7 +116,8 @@ function getLocalBusiness() {
     ...(openingHours
       ? {
           openingHoursSpecification: groupOpeningHours(
-            openingHours.days
+            openingHours.days,
+            locale
           ).flatMap(({ days, hours }) =>
             hours
               ? [
@@ -114,18 +135,13 @@ function getLocalBusiness() {
   }
 }
 
-/** Seluruh data terstruktur situs dalam satu `@graph`. */
-export function getSiteJsonLd() {
-  const business = getLocalBusiness()
+/** Seluruh data terstruktur situs dalam satu `@graph`, dalam bahasa halaman. */
+export function getSiteJsonLd(locale: Locale) {
+  const business = getLocalBusiness(locale)
   return {
     "@context": "https://schema.org",
     "@graph": business ? [getWebSite(), business] : [getWebSite()],
   }
-}
-
-/** URL absolut dari alamat relatif, mis. `/artikel/x` → `https://.../artikel/x`. */
-function absoluteUrl(path: string): string {
-  return `${SITE_URL}${path}`
 }
 
 /**
@@ -140,7 +156,9 @@ function absoluteUrl(path: string): string {
  * (lewat `@id`), jadi artikel tercatat sebagai karya Mia Printing.
  */
 export function getArticleJsonLd(article: Article) {
-  const url = absoluteUrl(articlePath(article.slug))
+  const { locale } = article
+  const url = absoluteUrl(articlePath(article))
+  const text = TEXT[locale]
 
   return {
     "@context": "https://schema.org",
@@ -159,8 +177,8 @@ export function getArticleJsonLd(article: Article) {
         ],
         datePublished: toDateTime(article.publishedAt),
         dateModified: toDateTime(article.updatedAt ?? article.publishedAt),
-        inLanguage: "id-ID",
-        articleSection: article.category,
+        inLanguage: INTL_LOCALE[locale],
+        articleSection: categoryLabel(article),
         author: {
           "@type": "Organization",
           "@id": BUSINESS_ID,
@@ -173,8 +191,8 @@ export function getArticleJsonLd(article: Article) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { name: "Beranda", url: SITE_URL },
-          { name: "Artikel", url: absoluteUrl("/artikel") },
+          { name: text.home, url: absoluteUrl(PAGES.home[locale]) },
+          { name: text.articles, url: absoluteUrl(PAGES.articles[locale]) },
           { name: article.seoTitle, url },
         ].map(({ name, url: item }, index) => ({
           "@type": "ListItem",

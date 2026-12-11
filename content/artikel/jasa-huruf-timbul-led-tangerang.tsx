@@ -46,6 +46,7 @@ const ALT_HASIL =
 
 export const article: Article = {
   slug: "jasa-huruf-timbul-led-tangerang",
+  locale: "id",
   title: "Jasa Huruf Timbul LED di Tangerang: 21 Huruf Terpasang Setengah Hari",
   name: "Huruf timbul LED untuk kantor",
   seoTitle: "Jasa Huruf Timbul LED Tangerang untuk Kantor",
@@ -53,7 +54,7 @@ export const article: Article = {
     "Huruf timbul LED untuk logo kantor, dibuat dan dipasang Mia Printing di Pasar Kemis, Tangerang. Estimasi 1 sampai 2 minggu, bisa pasang malam hari.",
   intro:
     "Nama PT Global Inti Solusindo ada 21 huruf, dan setiap hurufnya punya kabel sendiri. Di foto ini kabelnya tidak kelihatan karena semuanya kami masukkan ke dalam dinding. Memasangnya setengah hari, dan dari harga disetujui sampai terpasang biasanya 1 sampai 2 minggu. Toko kami di Pasar Kemis, Tangerang.",
-  category: "Layanan",
+  category: "layanan",
   line: "reklame",
   publishedAt: "2026-12-06",
   updatedAt: "2026-12-07",
@@ -127,7 +128,7 @@ export const article: Article = {
         type: "choice",
         label: "Dindingnya",
         line: "Dinding",
-        options: ["Bata", "Partisi", UNKNOWN],
+        options: ["Bata", "Partisi", UNKNOWN.id],
       },
       {
         id: "size",

@@ -21,22 +21,54 @@ import {
   ghostButtonClass,
   glassButtonClass,
 } from "@/components/kontak/button-styles"
-import { CONTACT, directionsHref, formatAddress } from "@/lib/contact"
+import { useLocale } from "@/components/locale-provider"
+import {
+  CONTACT,
+  directionsHref,
+  formatAddress,
+  mapEmbedUrl,
+} from "@/lib/contact"
+import { localized } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
+
+const TEXT = localized(
+  {
+    landmark: "Patokan",
+    parking: "Parkir",
+    map: (name: string) => `Peta lokasi ${name} di Google Maps`,
+    noAddress: "Alamat belum diisi",
+    route: "Rute di Google Maps",
+    google: "Lihat lokasi di Google",
+    copied: "Alamat tersalin",
+    copy: "Salin alamat",
+  },
+  {
+    landmark: "Landmark",
+    parking: "Parking",
+    map: (name: string) => `Map of ${name} on Google Maps`,
+    noAddress: "Address not yet added",
+    route: "Directions on Google Maps",
+    google: "View on Google",
+    copied: "Address copied",
+    copy: "Copy address",
+  }
+)
 
 /**
  * @param className - Class tambahan untuk kartu.
  */
 export function MapCard({ className }: { className?: string }) {
   const [copied, setCopied] = useState(false)
+  const locale = useLocale()
+  const text = TEXT[locale]
 
   const { name, landmark, parking, maps } = CONTACT
   const address = CONTACT.address ? formatAddress(CONTACT.address) : null
-  const embedSrc = maps.embedUrl
+  const embedSrc = mapEmbedUrl(locale)
   const routeHref = directionsHref()
   const notes = [
-    landmark && `Patokan: ${landmark}`,
-    parking && `Parkir: ${parking}`,
+    landmark && `${text.landmark}: ${landmark[locale]}`,
+    parking && `${text.parking}: ${parking[locale]}`,
   ]
     .filter(Boolean)
     .join(" · ")
@@ -67,7 +99,7 @@ export function MapCard({ className }: { className?: string }) {
         {embedSrc ? (
           <iframe
             src={embedSrc}
-            title={`Peta lokasi ${name} di Google Maps`}
+            title={text.map(name)}
             loading="lazy"
             // Sama dengan kode sematan bawaan Google Maps.
             referrerPolicy="strict-origin-when-cross-origin"
@@ -84,7 +116,7 @@ export function MapCard({ className }: { className?: string }) {
         <div>
           <h3 className="font-heading text-xl font-bold">{name}</h3>
           <p className="mt-2 font-medium text-pretty">
-            {address ?? "Alamat belum diisi"}
+            {address ?? text.noAddress}
           </p>
           {notes && (
             <p className="mt-1 text-sm text-pretty text-muted-foreground">
@@ -103,7 +135,7 @@ export function MapCard({ className }: { className?: string }) {
                 className={glassButtonClass}
               >
                 <Navigation aria-hidden />
-                Rute di Google Maps
+                {text.route}
               </a>
             )}
             {maps.url && (
@@ -115,7 +147,7 @@ export function MapCard({ className }: { className?: string }) {
                 className={routeHref ? ghostButtonClass : glassButtonClass}
               >
                 <ExternalLink aria-hidden />
-                Lihat lokasi di Google
+                {text.google}
               </a>
             )}
             {address && (
@@ -125,7 +157,7 @@ export function MapCard({ className }: { className?: string }) {
                 className={ghostButtonClass}
               >
                 {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
-                {copied ? "Alamat tersalin" : "Salin alamat"}
+                {copied ? text.copied : text.copy}
               </button>
             )}
           </div>
@@ -133,7 +165,7 @@ export function MapCard({ className }: { className?: string }) {
 
         {/* Mengumumkan hasil salin kepada pengguna screen reader. */}
         <p aria-live="polite" className="sr-only">
-          {copied ? "Alamat tersalin" : ""}
+          {copied ? text.copied : ""}
         </p>
       </div>
     </article>

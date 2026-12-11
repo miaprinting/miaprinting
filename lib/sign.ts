@@ -5,25 +5,26 @@
  * di server dan di browser. Gambar alat bantu ikut dirender di server dan
  * tidak bergeser saat halaman aktif.
  */
+import { INTL_LOCALE, type Locale, type Localized } from "@/lib/i18n"
 
 /**
  * Dinding tempat huruf timbul dipasang, beserta namanya di alat "Coba nama".
  * Warnanya ada di `components/artikel/sign.css` (`[data-wall]`).
  */
 export const WALLS = {
-  cokelat: "Cokelat",
-  merah: "Merah",
-  putih: "Putih",
-  gelap: "Gelap",
-} as const
+  cokelat: { id: "Cokelat", en: "Brown" },
+  merah: { id: "Merah", en: "Red" },
+  putih: { id: "Putih", en: "White" },
+  gelap: { id: "Gelap", en: "Dark" },
+} as const satisfies Record<string, Localized>
 
 export type WallId = keyof typeof WALLS
 
 /** Warna nyala huruf. Baru dua warna yang ada di foto hasil kerja. */
 export const LIGHTS = {
-  putih: "Putih",
-  hijau: "Hijau",
-} as const
+  putih: { id: "Putih", en: "White" },
+  hijau: { id: "Hijau", en: "Green" },
+} as const satisfies Record<string, Localized>
 
 export type LightId = keyof typeof LIGHTS
 
@@ -76,10 +77,11 @@ export function lettersOf(text: string): string[] {
 /**
  * Ukuran untuk ditampilkan.
  *
- * @example formatMeters(0.9) // "90 cm"
- * @example formatMeters(1.85) // "1,9 m"
+ * @example formatMeters(0.9, "id") // "90 cm"
+ * @example formatMeters(1.85, "id") // "1,9 m"
+ * @example formatMeters(1.85, "en") // "1.9 m"
  */
-export function formatMeters(meters: number): string {
+export function formatMeters(meters: number, locale: Locale): string {
   if (meters < 1) return `${Math.round(meters * 100)} cm`
-  return `${meters.toLocaleString("id-ID", { maximumFractionDigits: 1 })} m`
+  return `${meters.toLocaleString(INTL_LOCALE[locale], { maximumFractionDigits: 1 })} m`
 }

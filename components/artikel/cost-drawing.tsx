@@ -7,23 +7,53 @@
  */
 import { CostLevels, type CostLevel } from "@/components/artikel/cost-levels"
 import { DrawingPerson } from "@/components/artikel/drawing-person"
+import { localized, type Locale } from "@/lib/i18n"
 
 const SCALE = 22
 const GROUND = 240
 
+/** Teks di dalam dan di bawah gambar. */
+const TEXT = localized(
+  {
+    caption: "Ketiga gambar memakai skala yang sama.",
+    shop: "toko",
+    ladder: "Papan nama di atas lantai satu, dipasang dengan tangga",
+    scaffolding: "Papan nama di lantai tiga, dipasang dengan scaffolding",
+    pole: "Pole sign: papan nama di atas tiang tinggi di samping bangunan",
+  },
+  {
+    caption: "All three drawings use the same scale.",
+    shop: "shop",
+    ladder: "A sign above the ground floor, put up with a ladder",
+    scaffolding:
+      "A sign at the top of a three-storey building, put up with scaffolding",
+    pole: "Pole sign: a sign on a tall pole beside the building",
+  }
+)
+
+type Text = (typeof TEXT)["id"]
+
 /**
+ * @param locale - Bahasa artikel, untuk tulisan di gambar.
  * @param levels - Tiga tingkat, urut dari yang paling hemat.
  */
 export function CostDrawing({
+  locale,
   levels,
 }: {
+  locale: Locale
   levels: [CostLevel, CostLevel, CostLevel]
 }) {
+  const text = TEXT[locale]
   return (
     <CostLevels
       levels={levels}
-      drawings={[LadderDrawing, ScaffoldingDrawing, PoleDrawing]}
-      caption="Ketiga gambar memakai skala yang sama."
+      drawings={[
+        <LadderDrawing key="tangga" text={text} />,
+        <ScaffoldingDrawing key="scaffolding" text={text} />,
+        <PoleDrawing key="tiang" text={text} />,
+      ]}
+      caption={text.caption}
     />
   )
 }
@@ -63,18 +93,18 @@ function Ground() {
   return <path className="drawing-ground" d="M6 241h288" />
 }
 
-function LadderDrawing() {
+function LadderDrawing({ text }: { text: Text }) {
   return (
     <svg
       viewBox="0 0 300 244"
       role="img"
-      aria-label="Papan nama di atas lantai satu, dipasang dengan tangga"
+      aria-label={text.ladder}
       className="drawing"
     >
       <Shophouse x={120} floors={2} />
       <rect className="drawing-board" x={128} y={166} width={76} height={18} />
       <text className="drawing-sign" x={166} y={179.5} fontSize={13}>
-        toko
+        {text.shop}
       </text>
       <path className="drawing-tool" d="M84 240l33-74M95 240l33-74" />
       <path
@@ -87,18 +117,18 @@ function LadderDrawing() {
   )
 }
 
-function ScaffoldingDrawing() {
+function ScaffoldingDrawing({ text }: { text: Text }) {
   return (
     <svg
       viewBox="0 0 300 244"
       role="img"
-      aria-label="Papan nama di lantai tiga, dipasang dengan scaffolding"
+      aria-label={text.scaffolding}
       className="drawing"
     >
       <Shophouse x={120} floors={3} />
       <rect className="drawing-board" x={126} y={36} width={80} height={18} />
       <text className="drawing-sign" x={166} y={49.5} fontSize={13}>
-        toko
+        {text.shop}
       </text>
       <path
         className="drawing-tool"
@@ -114,12 +144,12 @@ function ScaffoldingDrawing() {
   )
 }
 
-function PoleDrawing() {
+function PoleDrawing({ text }: { text: Text }) {
   return (
     <svg
       viewBox="0 0 300 244"
       role="img"
-      aria-label="Pole sign: papan nama di atas tiang tinggi di samping bangunan"
+      aria-label={text.pole}
       className="drawing"
     >
       <Shophouse x={176} floors={2} />
@@ -130,7 +160,7 @@ function PoleDrawing() {
       />
       <rect className="drawing-board" x={40} y={14} width={116} height={44} />
       <text className="drawing-sign" x={98} y={45} fontSize={29}>
-        toko
+        {text.shop}
       </text>
       <DrawingPerson x={56} y={GROUND} scale={SCALE} />
       <Ground />

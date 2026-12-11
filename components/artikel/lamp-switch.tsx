@@ -7,8 +7,15 @@
  * Teks dan posisi sakelarnya mengikuti class `dark` lewat CSS, bukan lewat
  * state, supaya sudah benar sejak halaman pertama kali digambar.
  */
+import { useLocale } from "@/components/locale-provider"
 import { toggleArticleMode } from "@/hooks/use-article-mode"
+import { localized } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
+
+const TEXT = localized(
+  { on: "Nyalakan lampunya", off: "Matikan lampunya" },
+  { on: "Turn the lights on", off: "Turn the lights off" }
+)
 
 /** Lama animasi berkedip di `sign.css`, ditambah sedikit jeda. */
 const FLICKER_MS = 900
@@ -25,6 +32,8 @@ function handleClick() {
  * @param className - Class tambahan untuk tombol.
  */
 export function LampSwitch({ className }: { className?: string }) {
+  const text = TEXT[useLocale()]
+
   return (
     <button
       type="button"
@@ -34,8 +43,8 @@ export function LampSwitch({ className }: { className?: string }) {
         className
       )}
     >
-      <span className="dark:hidden">Nyalakan lampunya</span>
-      <span className="hidden dark:inline">Matikan lampunya</span>
+      <span className="dark:hidden">{text.on}</span>
+      <span className="hidden dark:inline">{text.off}</span>
       <span
         aria-hidden
         className="lamp-switch-plate group-hover:bg-white/60 dark:group-hover:bg-white/20"

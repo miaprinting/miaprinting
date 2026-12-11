@@ -48,6 +48,7 @@ const ALT_BRIGHT =
 
 export const article: Article = {
   slug: "jasa-papan-nama-toko-tangerang",
+  locale: "id",
   title: "Jasa Papan Nama Toko di Tangerang, dari Huruf sampai Tiangnya",
   name: "Papan nama toko",
   seoTitle: "Jasa Papan Nama Toko & Pole Sign Tangerang",
@@ -55,7 +56,7 @@ export const article: Article = {
     "Huruf timbul LED dan pole sign untuk toko. Huruf, papan, sampai tiangnya dikerjakan Mia Printing di Pasar Kemis, Tangerang. Estimasi 2 sampai 4 minggu.",
   intro:
     "Untuk Optik Tangsel, kami membuat hurufnya, papannya, sampai mendirikan tiangnya. Papan nama toko seperti ini biasanya butuh 2 sampai 4 minggu sejak harganya disetujui, jadi kalau toko Anda punya tanggal buka, pesannya jangan mepet. Toko kami di Pasar Kemis, Tangerang.",
-  category: "Layanan",
+  category: "layanan",
   line: "reklame",
   publishedAt: "2026-12-06",
   updatedAt: "2026-12-07",
@@ -134,7 +135,7 @@ export const article: Article = {
         type: "choice",
         label: "Dipasang di",
         line: "Dipasang di",
-        options: ["Fasad", "Tiang", UNKNOWN],
+        options: ["Fasad", "Tiang", UNKNOWN.id],
       },
       {
         id: "address",
@@ -285,6 +286,7 @@ function Body() {
         seberapa repot memasangnya.
       </P>
       <CostDrawing
+        locale="id"
         levels={[
           {
             note: "Paling hemat",
@@ -319,6 +321,7 @@ function Body() {
 
       <H2 id="kapan-tidak-perlu-pole-sign">Kapan tidak perlu pole sign</H2>
       <PoleSignDrawing
+        locale="id"
         facade="Kalau toko Anda di deretan ruko dan orang lewat persis di depannya, jangan pasang pole sign dulu. Papan nama di fasad sudah cukup, dan uangnya lebih berguna untuk memperbesar huruf."
         pole="Pole sign baru terasa gunanya kalau bangunannya agak masuk dari jalan atau tertutup pohon, sehingga tulisan di fasad baru terbaca setelah orang sampai di depan."
       />

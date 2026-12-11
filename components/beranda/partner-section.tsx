@@ -30,18 +30,72 @@ import {
   whatsappHref,
   whatsappMessage,
 } from "@/lib/contact"
+import { localized, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-/** Pesan WhatsApp permintaan penawaran perusahaan. */
-const QUOTE_MESSAGE = whatsappMessage(
-  "saya dari perusahaan dan mau minta penawaran resmi.",
-  [
-    "Nama perusahaan:",
-    "Kebutuhan:",
-    "Perkiraan jumlah:",
-    "Dibutuhkan tanggal:",
-    "Penawaran dikirim ke email:",
-  ]
+const TEXT = localized(
+  {
+    badge: "Untuk perusahaan, pabrik & instansi",
+    title: "Siap jadi rekanan perusahaan",
+    lead: "Dari kartu nama karyawan dan stiker rambu K3 sampai huruf timbul di lobi. Dokumen yang biasa diminta tim pengadaan siap kami kirim.",
+    quote: "Minta penawaran resmi",
+    po: "Kirim PO lewat email",
+    poSubject: "Permintaan penawaran / PO – [nama perusahaan]",
+    // Pesan WhatsApp permintaan penawaran perusahaan.
+    quoteOpening: "saya dari perusahaan dan mau minta penawaran resmi.",
+    quoteFields: [
+      "Nama perusahaan:",
+      "Kebutuhan:",
+      "Perkiraan jumlah:",
+      "Dibutuhkan tanggal:",
+      "Penawaran dikirim ke email:",
+    ],
+    quotation: "Penawaran resmi (PDF)",
+    quotationDetail:
+      "Spesifikasi dan harga per item, siap dilampirkan ke pengajuan internal.",
+    invoice: "Invoice",
+    invoiceByEmail: "Dikirim lewat email untuk proses pembayaran.",
+    invoiceSent: "Dikirim untuk proses pembayaran.",
+    poEmail: "PO lewat email",
+    legal: "Legalitas usaha",
+    taxInvoice: "Faktur pajak",
+    taxInvoiceDetail:
+      "Usaha berstatus PKP; faktur pajak diterbitkan bersama invoice.",
+    paymentTerms: "Tempo pembayaran",
+    profile: "Company profile",
+    profileLink: "Unduh PDF untuk pendaftaran vendor",
+  },
+  {
+    badge: "For companies, factories & institutions",
+    title: "Ready to be your company's print vendor",
+    lead: "From staff business cards and K3 safety sign stickers to 3D letters in the lobby. We can send the documents your procurement team usually asks for.",
+    quote: "Request a formal quotation",
+    po: "Send a PO by email",
+    poSubject: "Quotation request / PO – [company name]",
+    quoteOpening:
+      "I am writing from a company and would like a formal quotation.",
+    quoteFields: [
+      "Company name:",
+      "What we need:",
+      "Estimated quantity:",
+      "Needed by:",
+      "Send the quotation to (email):",
+    ],
+    quotation: "Formal quotation (PDF)",
+    quotationDetail:
+      "Specifications and price per item, ready to attach to your internal request.",
+    invoice: "Invoice",
+    invoiceByEmail: "Sent by email for payment processing.",
+    invoiceSent: "Sent for payment processing.",
+    poEmail: "PO by email",
+    legal: "Business registration",
+    taxInvoice: "Tax invoice (faktur pajak)",
+    taxInvoiceDetail:
+      "We are a registered taxable business (PKP); tax invoices are issued with the invoice.",
+    paymentTerms: "Payment terms",
+    profile: "Company profile",
+    profileLink: "Download the PDF for vendor registration",
+  }
 )
 
 /** Gaya link di atas latar navy. */
@@ -52,12 +106,13 @@ const linkClass =
  * Dokumen & ketentuan yang tersedia, urut dari yang paling sering diminta.
  * `wide`: kartu selebar dua kolom, untuk isi panjang seperti alamat email.
  */
-function getDocuments(): {
+function getDocuments(locale: Locale): {
   icon: LucideIcon
   title: string
   detail: ReactNode
   wide?: boolean
 }[] {
+  const text = TEXT[locale]
   const { email } = CONTACT
   const { nib, npwp, taxableEntrepreneur, paymentTerms, companyProfileUrl } =
     COMPANY
@@ -68,21 +123,19 @@ function getDocuments(): {
   return [
     {
       icon: FileText,
-      title: "Penawaran resmi (PDF)",
-      detail: "Spesifikasi dan harga per item, siap dilampirkan ke pengajuan internal.",
+      title: text.quotation,
+      detail: text.quotationDetail,
     },
     {
       icon: Receipt,
-      title: "Invoice",
-      detail: email
-        ? "Dikirim lewat email untuk proses pembayaran."
-        : "Dikirim untuk proses pembayaran.",
+      title: text.invoice,
+      detail: email ? text.invoiceByEmail : text.invoiceSent,
     },
     ...(email
       ? [
           {
             icon: Mail,
-            title: "PO lewat email",
+            title: text.poEmail,
             detail: (
               <a href={emailHref(email)} className={linkClass}>
                 {email}
@@ -92,26 +145,30 @@ function getDocuments(): {
           },
         ]
       : []),
-    ...(legal
-      ? [{ icon: BadgeCheck, title: "Legalitas usaha", detail: legal }]
-      : []),
+    ...(legal ? [{ icon: BadgeCheck, title: text.legal, detail: legal }] : []),
     ...(taxableEntrepreneur
       ? [
           {
             icon: Receipt,
-            title: "Faktur pajak",
-            detail: "Usaha berstatus PKP; faktur pajak diterbitkan bersama invoice.",
+            title: text.taxInvoice,
+            detail: text.taxInvoiceDetail,
           },
         ]
       : []),
     ...(paymentTerms
-      ? [{ icon: CalendarDays, title: "Tempo pembayaran", detail: paymentTerms }]
+      ? [
+          {
+            icon: CalendarDays,
+            title: text.paymentTerms,
+            detail: paymentTerms[locale],
+          },
+        ]
       : []),
     ...(companyProfileUrl
       ? [
           {
             icon: Download,
-            title: "Company profile",
+            title: text.profile,
             detail: (
               <a
                 href={companyProfileUrl}
@@ -119,7 +176,7 @@ function getDocuments(): {
                 rel="noopener noreferrer"
                 className={linkClass}
               >
-                Unduh PDF untuk pendaftaran vendor
+                {text.profileLink}
               </a>
             ),
             wide: true,
@@ -129,15 +186,18 @@ function getDocuments(): {
   ]
 }
 
+/**
+ * @param locale - Bahasa halaman.
+ */
 export function PartnerSection({
+  locale,
   className,
   ...props
-}: ComponentProps<"section">) {
+}: ComponentProps<"section"> & { locale: Locale }) {
+  const text = TEXT[locale]
   const { email } = CONTACT
   const poHref = email
-    ? `${emailHref(email)}?subject=${encodeURIComponent(
-        "Permintaan penawaran / PO – [nama perusahaan]"
-      )}`
+    ? `${emailHref(email)}?subject=${encodeURIComponent(text.poSubject)}`
     : null
 
   return (
@@ -166,40 +226,40 @@ export function PartnerSection({
                   aria-hidden
                   className="size-1.5 rounded-full bg-[#ED1C24]"
                 />
-                Untuk perusahaan, pabrik & instansi
+                {text.badge}
               </p>
               <h2
                 id="rekanan-judul"
                 className="mt-6 font-heading text-3xl font-bold tracking-tight text-balance sm:text-4xl"
               >
-                Siap jadi rekanan perusahaan
+                {text.title}
               </h2>
               <p className="mt-4 max-w-md text-lg text-pretty text-muted-foreground">
-                Dari kartu nama karyawan dan stiker rambu K3 sampai huruf timbul
-                di lobi. Dokumen yang biasa diminta tim pengadaan siap kami
-                kirim.
+                {text.lead}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
-                  href={whatsappHref(QUOTE_MESSAGE)}
+                  href={whatsappHref(
+                    whatsappMessage(locale, text.quoteOpening, text.quoteFields)
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={whatsappButtonClass}
                 >
                   <WhatsAppIcon className="size-5" />
-                  Minta penawaran resmi
+                  {text.quote}
                 </a>
                 {poHref && (
                   <a href={poHref} className={cn(glassButtonClass, "h-12 px-5")}>
                     <Mail aria-hidden />
-                    Kirim PO lewat email
+                    {text.po}
                   </a>
                 )}
               </div>
             </div>
 
             <ul className="grid content-start gap-3 sm:grid-cols-2">
-              {getDocuments().map(({ icon: Icon, title, detail, wide }) => (
+              {getDocuments(locale).map(({ icon: Icon, title, detail, wide }) => (
                 <li
                   key={title}
                   className={cn(

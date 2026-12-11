@@ -15,6 +15,7 @@ import { useId } from "react"
 
 import { useOrder } from "@/components/artikel/order-context"
 import { inputClass, labelClass } from "@/components/artikel/styles"
+import { useLocale } from "@/components/locale-provider"
 import { useCurrentMinute } from "@/hooks/use-current-minute"
 import {
   addDays,
@@ -24,7 +25,33 @@ import {
   parseDateInput,
   toDateInput,
 } from "@/lib/dates"
+import { localized } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
+
+const TEXT = localized(
+  {
+    chat: "Chat kami paling lambat",
+    approve: "Harga disetujui paling lambat",
+    weeks: (fastest: number, slowest: number) =>
+      `${fastest} sampai ${slowest} minggu`,
+    work: "Dibuat dan dipasang",
+    tooSoon: (fastest: number) =>
+      `Waktunya kurang dari ${fastest} minggu. Chat dulu dan tanyakan jadwalnya.`,
+    basis: (fastest: number, slowest: number) =>
+      `Dihitung dari perkiraan ${fastest} sampai ${slowest} minggu sejak harga disetujui.`,
+  },
+  {
+    chat: "Chat with us by",
+    approve: "Approve the price by",
+    weeks: (fastest: number, slowest: number) =>
+      `${fastest} to ${slowest} weeks`,
+    work: "Made and installed",
+    tooSoon: (fastest: number) =>
+      `That is less than ${fastest} ${fastest === 1 ? "week" : "weeks"} away. Chat with us first and ask about the schedule.`,
+    basis: (fastest: number, slowest: number) =>
+      `Based on an estimate of ${fastest} to ${slowest} weeks from price approval.`,
+  }
+)
 
 /** Contoh tanggal yang tampil pertama: sekian minggu setelah waktu terlama. */
 const EXAMPLE_MARGIN_WEEKS = 4
@@ -51,6 +78,8 @@ export function Schedule({
   chatMonthBefore?: boolean
 }) {
   const id = useId()
+  const locale = useLocale()
+  const text = TEXT[locale]
   const now = useCurrentMinute()
   const { values, setValue } = useOrder()
   const picked = values.date ?? ""
@@ -74,21 +103,21 @@ export function Schedule({
     ...(chatMonthBefore
       ? [
           {
-            title: chat && formatLongDate(chat),
-            text: "Chat kami paling lambat",
+            title: chat && formatLongDate(chat, locale),
+            text: text.chat,
           },
         ]
       : []),
     {
-      title: approval && formatLongDate(approval),
-      text: "Harga disetujui paling lambat",
+      title: approval && formatLongDate(approval, locale),
+      text: text.approve,
     },
     {
-      title: `${fastest} sampai ${slowest} minggu`,
-      text: "Dibuat dan dipasang",
+      title: text.weeks(fastest, slowest),
+      text: text.work,
       work: true,
     },
-    { title: date && formatLongDate(date), text: done },
+    { title: date && formatLongDate(date, locale), text: done },
   ]
 
   return (
@@ -108,9 +137,9 @@ export function Schedule({
       </div>
 
       <ol className="mt-8 flex list-none flex-col gap-5 md:flex-row md:gap-0">
-        {steps.map(({ title, text, work }, index) => (
+        {steps.map(({ title, text: label, work }, index) => (
           <li
-            key={text}
+            key={label}
             className={cn(
               "relative pl-9 leading-snug md:pt-7 md:pr-4 md:pl-0",
               work ? "md:flex-[1.5]" : "md:flex-1"
@@ -136,7 +165,7 @@ export function Schedule({
             <p className="min-h-[1.375em] font-heading text-lg font-bold tracking-tight">
               {title}
             </p>
-            <p className="text-[0.9375rem] text-muted-foreground">{text}</p>
+            <p className="text-[0.9375rem] text-muted-foreground">{label}</p>
           </li>
         ))}
       </ol>
@@ -145,9 +174,7 @@ export function Schedule({
         role="status"
         className="mt-6 text-[0.9375rem] leading-snug text-pretty text-muted-foreground"
       >
-        {tooSoon
-          ? `Waktunya kurang dari ${fastest} minggu. Chat dulu dan tanyakan jadwalnya.`
-          : `Dihitung dari perkiraan ${fastest} sampai ${slowest} minggu sejak harga disetujui.`}
+        {tooSoon ? text.tooSoon(fastest) : text.basis(fastest, slowest)}
       </p>
     </div>
   )

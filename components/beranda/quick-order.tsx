@@ -17,15 +17,69 @@ import { useId, useState } from "react"
 import { ArrowRight, ChevronDown } from "lucide-react"
 
 import { whatsappButtonClass } from "@/components/kontak/button-styles"
+import { useLocale } from "@/components/locale-provider"
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
 import { whatsappHref, whatsappMessage } from "@/lib/contact"
+import { parseDateInput } from "@/lib/dates"
+import { INTL_LOCALE, localized, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 /** Satu pilihan produk: nama dan contoh isian jumlah & ukuran. */
 export type QuickOrderOption = { title: string; example: string }
 
-/** Pilihan untuk produk di luar daftar. */
-const OTHER = "Lainnya"
+const TEXT = localized(
+  {
+    title: "Pesan cepat",
+    lead: "Isi tiga hal, pesan WhatsApp tersusun otomatis.",
+    time: "± 1 menit",
+    product: "1. Mau cetak apa?",
+    // Pilihan untuk produk di luar daftar.
+    other: "Lainnya",
+    amount: "2. Jumlah & ukuran",
+    amountPlaceholder: "Produk, ukuran, dan jumlah",
+    date: "3. Dibutuhkan tanggal",
+    file: "File desain",
+    hasFile: "File sudah ada",
+    noFile: "Belum ada desain",
+    preview: "Lihat pesan yang akan terkirim",
+    send: "Kirim ke WhatsApp",
+    note: "Bertanya dulu tidak mengikat. Pesan masih bisa diubah sebelum dikirim.",
+    opening: "saya mau pesan cetak.",
+    lines: {
+      product: "Produk",
+      amount: "Jumlah & ukuran",
+      date: "Dibutuhkan tanggal",
+      file: "File desain",
+      ready: "sudah ada",
+      help: "belum ada, perlu dibantu",
+    },
+  },
+  {
+    title: "Quick order",
+    lead: "Fill in three things, and the WhatsApp message is written for you.",
+    time: "± 1 minute",
+    product: "1. What would you like to print?",
+    other: "Other",
+    amount: "2. Quantity & size",
+    amountPlaceholder: "Product, size and quantity",
+    date: "3. Needed by",
+    file: "Design file",
+    hasFile: "I have the file",
+    noFile: "No design yet",
+    preview: "See the message that will be sent",
+    send: "Send to WhatsApp",
+    note: "Asking first is no obligation. You can still edit the message before sending it.",
+    opening: "I would like to place a print order.",
+    lines: {
+      product: "Product",
+      amount: "Quantity & size",
+      date: "Needed by",
+      file: "Design file",
+      ready: "ready",
+      help: "not yet, I need help",
+    },
+  }
+)
 
 /** Gaya kolom isian di atas latar gelap. `text-base` mencegah zoom otomatis di iPhone. */
 const inputClass =
@@ -35,16 +89,16 @@ const inputClass =
 const chipClass =
   "inline-flex h-10 cursor-pointer items-center rounded-full border border-white/15 bg-white/5 px-3.5 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 has-checked:border-cyan-300 has-checked:bg-cyan-300/15 has-checked:text-white has-focus-visible:ring-3 has-focus-visible:ring-cyan-300/40"
 
-/** "2026-12-11" → "Jumat, 11 Desember 2026". */
-function formatDate(value: string): string {
-  const [year, month, day] = value.split("-").map(Number)
-  if (!year || !month || !day) return ""
-  return new Intl.DateTimeFormat("id-ID", {
+/** "2026-12-11" → "Jumat, 11 Desember 2026" (atau "Friday 11 December 2026"). */
+function formatDate(value: string, locale: Locale): string {
+  const date = parseDateInput(value)
+  if (!date) return ""
+  return new Intl.DateTimeFormat(INTL_LOCALE[locale], {
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
-  }).format(new Date(year, month - 1, day))
+  }).format(date)
 }
 
 /**
@@ -59,18 +113,21 @@ export function QuickOrder({
   className?: string
 }) {
   const id = useId()
-  const titles = [...options.map((option) => option.title), OTHER]
+  const locale = useLocale()
+  const text = TEXT[locale]
+  const lines = text.lines
+  const titles = [...options.map((option) => option.title), text.other]
   const [product, setProduct] = useState(titles[0])
   const [amount, setAmount] = useState("")
   const [date, setDate] = useState("")
   const [hasFile, setHasFile] = useState(true)
 
   const selected = options.find((option) => option.title === product)
-  const message = whatsappMessage("saya mau pesan cetak.", [
-    `Produk: ${product === OTHER ? "" : product}`,
-    `Jumlah & ukuran: ${amount.trim()}`,
-    `Dibutuhkan tanggal: ${date ? formatDate(date) : ""}`,
-    `File desain: ${hasFile ? "sudah ada" : "belum ada, perlu dibantu"}`,
+  const message = whatsappMessage(locale, text.opening, [
+    `${lines.product}: ${product === text.other ? "" : product}`,
+    `${lines.amount}: ${amount.trim()}`,
+    `${lines.date}: ${date ? formatDate(date, locale) : ""}`,
+    `${lines.file}: ${hasFile ? lines.ready : lines.help}`,
   ])
 
   return (
@@ -83,14 +140,12 @@ export function QuickOrder({
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="font-heading text-xl font-bold text-white">
-            Pesan cepat
+            {text.title}
           </h2>
-          <p className="mt-1 text-sm text-white/65">
-            Isi tiga hal, pesan WhatsApp tersusun otomatis.
-          </p>
+          <p className="mt-1 text-sm text-white/65">{text.lead}</p>
         </div>
         <span className="shrink-0 rounded-full bg-[#25D366]/15 px-2.5 py-1 text-xs font-semibold text-[#6ff29b]">
-          ± 1 menit
+          {text.time}
         </span>
       </div>
 
@@ -98,7 +153,7 @@ export function QuickOrder({
           tombol panah dan dibacakan screen reader sebagai satu grup. */}
       <fieldset className="mt-6 min-w-0">
         <legend className="text-sm font-semibold text-white">
-          1. Mau cetak apa?
+          {text.product}
         </legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {titles.map((title) => (
@@ -123,7 +178,7 @@ export function QuickOrder({
             htmlFor={`${id}-jumlah`}
             className="text-sm font-semibold text-white"
           >
-            2. Jumlah & ukuran
+            {text.amount}
           </label>
           <input
             id={`${id}-jumlah`}
@@ -131,7 +186,7 @@ export function QuickOrder({
             value={amount}
             onChange={(event) => setAmount(event.target.value)}
             placeholder={
-              selected ? selected.example : "Produk, ukuran, dan jumlah"
+              selected ? selected.example : text.amountPlaceholder
             }
             className={inputClass}
           />
@@ -141,7 +196,7 @@ export function QuickOrder({
             htmlFor={`${id}-tanggal`}
             className="text-sm font-semibold text-white"
           >
-            3. Dibutuhkan tanggal
+            {text.date}
           </label>
           {/* `color-scheme: dark` agar ikon kalender bawaan browser terlihat. */}
           <input
@@ -155,11 +210,11 @@ export function QuickOrder({
       </div>
 
       <fieldset className="mt-5">
-        <legend className="sr-only">File desain</legend>
+        <legend className="sr-only">{text.file}</legend>
         <div className="grid grid-cols-2 gap-1 rounded-full border border-white/15 bg-white/5 p-1 text-sm">
           {[
-            { value: true, label: "File sudah ada" },
-            { value: false, label: "Belum ada desain" },
+            { value: true, label: text.hasFile },
+            { value: false, label: text.noFile },
           ].map((option) => (
             <label
               key={option.label}
@@ -182,7 +237,7 @@ export function QuickOrder({
       {/* Pratinjau pesan, tertutup secara bawaan agar kartu tetap ringkas. */}
       <details className="group mt-5 rounded-2xl border border-white/10 bg-black/25">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium text-white/80 outline-none focus-visible:ring-3 focus-visible:ring-cyan-300/40 [&::-webkit-details-marker]:hidden">
-          Lihat pesan yang akan terkirim
+          {text.preview}
           <ChevronDown
             aria-hidden
             className="size-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
@@ -203,14 +258,14 @@ export function QuickOrder({
         )}
       >
         <WhatsAppIcon className="size-5" />
-        Kirim ke WhatsApp
+        {text.send}
         <ArrowRight
           data-icon="inline-end"
           className="transition-transform group-hover/button:translate-x-0.5"
         />
       </a>
       <p className="mt-3 text-center text-xs text-white/55">
-        Bertanya dulu tidak mengikat. Pesan masih bisa diubah sebelum dikirim.
+        {text.note}
       </p>
     </div>
   )

@@ -1,10 +1,9 @@
 /**
- * Halaman 404 ("halaman tidak ditemukan").
+ * Isi halaman 404 ("halaman tidak ditemukan") untuk kedua bahasa.
  *
- * File `not-found.tsx` di root folder `app/` dipakai Next.js untuk SEMUA
- * alamat yang tidak cocok dengan halaman mana pun, dan juga saat fungsi
- * `notFound()` dipanggil. Halaman ini dirender di dalam root layout (Navbar,
- * Footer, dan tombol WhatsApp tetap tampil), dan Next.js otomatis menambahkan
+ * Dipakai `app/(id)/not-found.tsx` dan `app/(en)/en/not-found.tsx`. Halaman
+ * ini dirender di dalam root layout bahasanya (Navbar, Footer, dan tombol
+ * WhatsApp tetap tampil), dan Next.js otomatis menambahkan
  * `<meta name="robots" content="noindex">` agar tidak diindeks mesin pencari.
  *
  * Menggantikan halaman 404 bawaan Next.js yang berbahasa Inggris dan
@@ -16,17 +15,36 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
+import { localized, type Locale } from "@/lib/i18n"
+import { PAGES } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
+
+const TEXT = localized(
+  {
+    title: "Halaman Tidak Ditemukan",
+    text: "Alamat yang Anda buka tidak ada atau sudah dipindahkan. Kembali ke beranda, atau lihat apa saja yang bisa kami cetak.",
+    home: "Kembali ke Beranda",
+    products: "Lihat Produk",
+  },
+  {
+    title: "Page Not Found",
+    text: "The address you opened does not exist or has moved. Go back to the home page, or see what we can print.",
+    home: "Back to Home",
+    products: "See Products",
+  }
+)
 
 /**
  * Judul tab sendiri, agar tidak sama dengan judul beranda (diwarisi dari
- * root layout). Menjadi "Halaman Tidak Ditemukan | Mia Printing".
+ * root layout). Menjadi mis. "Halaman Tidak Ditemukan | Mia Printing".
  */
-export const metadata: Metadata = {
-  title: "Halaman Tidak Ditemukan",
+export function notFoundMetadata(locale: Locale): Metadata {
+  return { title: TEXT[locale].title }
 }
 
-export default function NotFound() {
+export function NotFoundPage({ locale }: { locale: Locale }) {
+  const text = TEXT[locale]
+
   return (
     // Latar gelap (class `dark`) seperti halaman Produk & Kontak, agar teks
     // putih Navbar kaca tetap terbaca.
@@ -38,11 +56,10 @@ export default function NotFound() {
           Error 404
         </p>
         <h1 className="mt-3 max-w-2xl font-heading text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-          Halaman Tidak Ditemukan
+          {text.title}
         </h1>
         <p className="mt-5 max-w-xl text-lg text-pretty text-muted-foreground">
-          Alamat yang Anda buka tidak ada atau sudah dipindahkan. Kembali ke
-          beranda, atau lihat apa saja yang bisa kami cetak.
+          {text.text}
         </p>
 
         {/* Tombol: bertumpuk di mobile, sejajar mulai breakpoint `sm`.
@@ -50,7 +67,7 @@ export default function NotFound() {
             `ghostButtonClass` di `components/kontak/button-styles.ts`. */}
         <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
           <Link
-            href="/"
+            href={PAGES.home[locale]}
             className={cn(
               buttonVariants({
                 className:
@@ -58,10 +75,10 @@ export default function NotFound() {
               })
             )}
           >
-            Kembali ke Beranda
+            {text.home}
           </Link>
           <Link
-            href="/produk"
+            href={PAGES.products[locale]}
             className={cn(
               buttonVariants({
                 variant: "ghost",
@@ -70,7 +87,7 @@ export default function NotFound() {
               })
             )}
           >
-            Lihat Produk
+            {text.products}
             <ArrowRight
               data-icon="inline-end"
               className="transition-transform group-hover/button:translate-x-0.5"

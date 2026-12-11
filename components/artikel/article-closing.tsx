@@ -18,19 +18,43 @@ import {
   formatAddress,
   whatsappHref,
 } from "@/lib/contact"
+import { localized } from "@/lib/i18n"
+import { LOCATION_ID, PAGES } from "@/lib/navigation"
 import { summarizeOpeningHours } from "@/lib/opening-hours"
 import { orderTemplate } from "@/lib/order"
-import { SERVICE_LINES } from "@/lib/service-lines"
+import { getServiceLine, serviceLineHref } from "@/lib/service-lines"
 import { SITE_URL } from "@/lib/site"
+
+const TEXT = localized(
+  {
+    ask: "Tanya harga",
+    forward: "Teruskan ringkasannya",
+    products: (line: string) => `Lihat produk ${line}`,
+    facebook: "Bagikan ke Facebook",
+    shop: (place: string) => `Toko kami di ${place}`,
+    route: "Rute di Google Maps",
+    map: "Lihat petanya",
+  },
+  {
+    ask: "Ask for a price",
+    forward: "Forward the summary",
+    products: (line: string) => `See ${line} products`,
+    facebook: "Share on Facebook",
+    shop: (place: string) => `Our shop in ${place}`,
+    route: "Directions on Google Maps",
+    map: "See the map",
+  }
+)
 
 const textLinkClass =
   "inline-flex items-center gap-1.5 rounded-sm font-medium underline decoration-current/35 underline-offset-4 transition-colors outline-none hover:decoration-current focus-visible:ring-3 focus-visible:ring-cyan-600/45 dark:focus-visible:ring-cyan-300/45 [&_svg]:size-4"
 
 export function ArticleClosing({ article }: { article: Article }) {
-  const { cta } = article
+  const { cta, locale } = article
+  const text = TEXT[locale]
   const { address, area, openingHours } = CONTACT
-  const line = SERVICE_LINES.find(({ id }) => id === article.line)
-  const url = `${SITE_URL}${articlePath(article.slug)}`
+  const line = getServiceLine(article.line)
+  const url = `${SITE_URL}${articlePath(article)}`
   const routeHref = directionsHref()
 
   return (
@@ -52,13 +76,13 @@ export function ArticleClosing({ article }: { article: Article }) {
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
-                  href={whatsappHref(orderTemplate(article.order))}
+                  href={whatsappHref(orderTemplate(article.order, locale))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={whatsappButtonClass}
                 >
                   <WhatsAppIcon className="size-5" />
-                  Tanya harga
+                  {text.ask}
                 </a>
                 {/* Link WhatsApp tanpa nomor: pembaca memilih sendiri
                     penerimanya, mis. atasan atau rekan usaha. */}
@@ -69,36 +93,37 @@ export function ArticleClosing({ article }: { article: Article }) {
                   className={glassButtonClass}
                 >
                   <Forward aria-hidden />
-                  Teruskan ringkasannya
+                  {text.forward}
                 </a>
               </div>
               {cta.note && (
                 <p className="pane-muted mt-3 text-[0.9375rem]">{cta.note}</p>
               )}
               <p className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-8 text-[0.9375rem]">
-                {line && (
-                  <Link href={`/produk#${line.id}`} className={textLinkClass}>
-                    Lihat produk {line.name}
-                    <ArrowRight aria-hidden />
-                  </Link>
-                )}
+                <Link
+                  href={serviceLineHref(line.id, locale)}
+                  className={textLinkClass}
+                >
+                  {text.products(line.name[locale])}
+                  <ArrowRight aria-hidden />
+                </Link>
                 <a
                   href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={textLinkClass}
                 >
-                  Bagikan ke Facebook
+                  {text.facebook}
                 </a>
               </p>
             </div>
 
             <div
-              id="lokasi"
+              id={LOCATION_ID[locale]}
               className="pane flex scroll-mt-28 flex-col items-start border-t p-5 sm:p-8 lg:border-t-0 lg:border-l"
             >
               <h3 className="font-heading text-xl leading-snug font-bold tracking-tight">
-                Toko kami di {area ?? address?.city}
+                {text.shop(area ?? address?.city ?? "Tangerang")}
               </h3>
               <p className="mt-2.5 leading-relaxed text-pretty">{cta.visit}</p>
               {address && (
@@ -109,7 +134,7 @@ export function ArticleClosing({ article }: { article: Article }) {
               {openingHours && (
                 <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.9375rem]">
                   <OpenStatus className="border-foreground/15 bg-foreground/5" />
-                  {summarizeOpeningHours(openingHours.days)}
+                  {summarizeOpeningHours(openingHours.days, locale)}
                 </p>
               )}
               <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
@@ -121,12 +146,15 @@ export function ArticleClosing({ article }: { article: Article }) {
                     className={textLinkClass}
                   >
                     <Navigation aria-hidden />
-                    Rute di Google Maps
+                    {text.route}
                   </a>
                 )}
-                <Link href="/kontak#lokasi" className={textLinkClass}>
+                <Link
+                  href={`${PAGES.contact[locale]}#${LOCATION_ID[locale]}`}
+                  className={textLinkClass}
+                >
                   <MapPin aria-hidden />
-                  Lihat petanya
+                  {text.map}
                 </Link>
               </p>
             </div>

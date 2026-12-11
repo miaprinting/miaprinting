@@ -17,10 +17,24 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
-import { articlePath, getArticle } from "@/lib/articles"
+import { articleFromIdSlug, articlePath } from "@/lib/articles"
+import { localized, type Locale } from "@/lib/i18n"
 import { PRODUCTS } from "@/lib/products"
 import type { ServiceLineId } from "@/lib/service-lines"
 import { cn } from "@/lib/utils"
+
+const TEXT = localized(
+  {
+    more: "Selengkapnya",
+    moreLabel: (product: string, article: string) =>
+      `Selengkapnya tentang ${product}: ${article}`,
+  },
+  {
+    more: "Read more",
+    moreLabel: (product: string, article: string) =>
+      `More about ${product}: ${article}`,
+  }
+)
 
 /**
  * Komponen galeri produk untuk satu lini layanan.
@@ -28,16 +42,19 @@ import { cn } from "@/lib/utils"
  * Menerima semua props bawaan elemen `<div>`; `className` dari luar digabung
  * dengan class default melalui `cn()`.
  *
+ * @param locale - Bahasa halaman.
  * @param line - Lini layanan yang produknya ditampilkan.
  *
  * @example
- * <ProductGallery line="offset" className="mt-8" />
+ * <ProductGallery locale="id" line="offset" className="mt-8" />
  */
 export function ProductGallery({
+  locale,
   line,
   className,
   ...props
-}: ComponentProps<"div"> & { line: ServiceLineId }) {
+}: ComponentProps<"div"> & { locale: Locale; line: ServiceLineId }) {
+  const text = TEXT[locale]
   const products = PRODUCTS.filter((product) => product.line === line)
 
   return (
@@ -48,21 +65,23 @@ export function ProductGallery({
       {...props}
     >
       {products.map((product) => {
-        // Artikel terkait (bila ada), ditampilkan sebagai link di pojok foto.
+        // Artikel terkait dalam bahasa halaman (bila ada), ditampilkan
+        // sebagai link di pojok foto.
         const article = product.article
-          ? getArticle(product.article)
+          ? articleFromIdSlug(product.article, locale)
           : undefined
+        const title = product.title[locale]
 
         return (
           <figure
-            key={product.title}
+            key={product.id}
             // `break-inside-avoid` mencegah satu kartu terpotong ke dua kolom.
             // `group` dipakai untuk efek hover pada gambar di dalamnya.
             className="group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-card"
           >
             <Image
               src={product.image}
-              alt={product.title}
+              alt={title}
               placeholder="blur"
               // Lebar tampil tiap kolom: ±360px di `lg` (galeri mengisi 2/3
               // kontainer), setengah layar di `sm`, dan selebar layar di mobile.
@@ -76,11 +95,11 @@ export function ProductGallery({
                 tertutup keterangan. */}
             {article && (
               <Link
-                href={articlePath(article.slug)}
-                aria-label={`Selengkapnya tentang ${product.title}: ${article.title}`}
+                href={articlePath(article)}
+                aria-label={text.moreLabel(title, article.title)}
                 className="absolute top-3 right-3 z-10 inline-flex h-9 items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-3.5 text-sm font-medium text-white backdrop-blur-md transition-colors outline-none hover:bg-black/65 focus-visible:ring-3 focus-visible:ring-white/50"
               >
-                Selengkapnya
+                {text.more}
                 <ArrowRight aria-hidden className="size-4" />
               </Link>
             )}
@@ -89,10 +108,10 @@ export function ProductGallery({
                 tetap terbaca di atas foto apa pun. */}
             <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/50 to-transparent p-5 pt-16">
               <h3 className="font-heading text-lg font-bold text-white">
-                {product.title}
+                {title}
               </h3>
               <p className="mt-1 text-sm text-pretty text-white/75">
-                {product.description}
+                {product.description[locale]}
               </p>
             </figcaption>
           </figure>

@@ -20,19 +20,56 @@ import {
   labelClass,
 } from "@/components/artikel/styles"
 import { ToolStatus } from "@/components/artikel/tool-status"
+import { useLocale } from "@/components/locale-provider"
+import { localized, type Locale } from "@/lib/i18n"
 import { CAP_HEIGHT, formatMeters, letterHeight, textWidth } from "@/lib/sign"
 import { cn } from "@/lib/utils"
 
 /** Jarak baca yang bisa dipilih (m). */
 const DISTANCE = { min: 10, max: 80, step: 5 }
 
-const EXAMPLE = "Toko Anda"
+const TEXT = localized(
+  {
+    title: "Setinggi apa hurufnya?",
+    name: "Nama toko",
+    // Nama yang digambar selama isiannya kosong.
+    example: "Toko Anda",
+    distance: "Dibaca dari jarak",
+    meters: (meters: number) => `${meters} meter`,
+    add: "Masukkan ke pesan WhatsApp",
+    caption:
+      "Digambar berskala dengan orang setinggi 165 cm. Lebar tulisan tergantung bentuk hurufnya.",
+    // Baris tambahan di pesan WhatsApp.
+    line: "Dibaca dari",
+    lineValue: (meters: number, height: number) =>
+      `${meters} meter, tinggi huruf kira-kira ${height} cm`,
+    drawing: (name: string, height: number) =>
+      `Nama ${name} setinggi ${height} cm di fasad, dibandingkan dengan tinggi orang`,
+  },
+  {
+    title: "How tall should the letters be?",
+    name: "Shop name",
+    example: "Your Shop",
+    distance: "Read from a distance of",
+    meters: (meters: number) => `${meters} metres`,
+    add: "Add to WhatsApp message",
+    caption:
+      "Drawn to scale next to a person 165 cm tall. The width depends on the shape of the letters.",
+    line: "Read from",
+    lineValue: (meters: number, height: number) =>
+      `${meters} metres, letters about ${height} cm tall`,
+    drawing: (name: string, height: number) =>
+      `The name ${name}, ${height} cm tall on the facade, compared with a person's height`,
+  }
+)
 
 /**
  * @param children - Patokan ukurannya, dari teks artikel.
  */
 export function LetterHeightTool({ children }: { children: ReactNode }) {
   const id = useId()
+  const locale = useLocale()
+  const text = TEXT[locale]
   const { values, setValue, setExtra } = useOrder()
   const name = values.name ?? ""
   const [distance, setDistance] = useState(30)
@@ -40,10 +77,7 @@ export function LetterHeightTool({ children }: { children: ReactNode }) {
   const height = letterHeight(distance)
 
   function addToMessage() {
-    setExtra(
-      "Dibaca dari",
-      `${distance} meter, tinggi huruf kira-kira ${height} cm`
-    )
+    setExtra(text.line, text.lineValue(distance, height))
     setAdded(true)
   }
 
@@ -52,7 +86,7 @@ export function LetterHeightTool({ children }: { children: ReactNode }) {
       <div className="flex flex-col items-start gap-5 p-5 sm:p-7">
         <div>
           <h3 className="font-heading text-xl font-bold tracking-tight text-foreground">
-            Setinggi apa hurufnya?
+            {text.title}
           </h3>
           <p className="mt-2 text-base leading-relaxed text-pretty">
             {children}
@@ -60,7 +94,7 @@ export function LetterHeightTool({ children }: { children: ReactNode }) {
         </div>
         <div className="w-full">
           <label htmlFor={`${id}-nama`} className={labelClass}>
-            Nama toko
+            {text.name}
           </label>
           <input
             id={`${id}-nama`}
@@ -68,15 +102,15 @@ export function LetterHeightTool({ children }: { children: ReactNode }) {
             value={name}
             maxLength={26}
             autoComplete="off"
-            placeholder={EXAMPLE}
+            placeholder={text.example}
             onChange={(event) => setValue("name", event.target.value)}
             className={cn(inputClass, "mt-2")}
           />
         </div>
         <RulerSlider
           id={`${id}-jarak`}
-          label="Dibaca dari jarak"
-          display={`${distance} meter`}
+          label={text.distance}
+          display={text.meters(distance)}
           {...DISTANCE}
           value={distance}
           onChange={(value) => {
@@ -90,16 +124,19 @@ export function LetterHeightTool({ children }: { children: ReactNode }) {
           className={glassButtonClass}
         >
           <MessageSquarePlus aria-hidden />
-          Masukkan ke pesan WhatsApp
+          {text.add}
         </button>
         <ToolStatus added={added} />
       </div>
 
       <figure className="flex flex-col border-(--line) max-lg:border-t lg:border-l">
-        <FacadeDrawing name={name.trim() || EXAMPLE} centimeters={height} />
+        <FacadeDrawing
+          locale={locale}
+          name={name.trim() || text.example}
+          centimeters={height}
+        />
         <figcaption className="mt-auto border-t border-(--line) px-5 py-3 text-[0.9375rem] leading-snug text-muted-foreground sm:px-7">
-          Digambar berskala dengan orang setinggi 165 cm. Lebar tulisan
-          tergantung bentuk hurufnya.
+          {text.caption}
         </figcaption>
       </figure>
     </div>
@@ -113,9 +150,11 @@ const STAGE = { width: 640, height: 380 }
 const LABEL_SPACE = 96
 
 function FacadeDrawing({
+  locale,
   name,
   centimeters,
 }: {
+  locale: Locale
   name: string
   centimeters: number
 }) {
@@ -152,7 +191,7 @@ function FacadeDrawing({
       <svg
         viewBox={`0 0 ${STAGE.width} ${STAGE.height}`}
         role="img"
-        aria-label={`Nama ${name} setinggi ${centimeters} cm di fasad, dibandingkan dengan tinggi orang`}
+        aria-label={TEXT[locale].drawing(name, centimeters)}
         className="drawing"
       >
         <rect
@@ -204,7 +243,7 @@ function FacadeDrawing({
         style={at(center, widthLine - 8)}
         className="absolute -translate-x-1/2 -translate-y-full font-semibold whitespace-nowrap text-(--accent-ink)"
       >
-        ± {formatMeters(width)}
+        ± {formatMeters(width, locale)}
       </span>
       <span
         style={at(heightLine + 13, (top + baseline) / 2)}

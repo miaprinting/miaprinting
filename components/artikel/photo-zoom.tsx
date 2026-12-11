@@ -11,7 +11,22 @@ import { useRef, useState, type MouseEvent } from "react"
 import Image, { type StaticImageData } from "next/image"
 import { X, ZoomIn } from "lucide-react"
 
+import { useLocale } from "@/components/locale-provider"
+import { localized } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
+
+const TEXT = localized(
+  {
+    open: (alt: string) => `Perbesar foto: ${alt}`,
+    dialog: "Foto diperbesar",
+    close: "Tutup foto",
+  },
+  {
+    open: (alt: string) => `Enlarge photo: ${alt}`,
+    dialog: "Enlarged photo",
+    close: "Close photo",
+  }
+)
 
 /** Perbesaran saat foto diketuk, dibanding ukuran pas layar. */
 const CLOSE_UP = 2.4
@@ -32,6 +47,7 @@ export function PhotoZoom({
   caption?: string
   className?: string
 }) {
+  const text = TEXT[useLocale()]
   const dialogRef = useRef<HTMLDialogElement>(null)
   const areaRef = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
@@ -70,7 +86,7 @@ export function PhotoZoom({
       <button
         type="button"
         onClick={show}
-        aria-label={`Perbesar foto: ${alt}`}
+        aria-label={text.open(alt)}
         className={cn(
           "absolute top-3 right-3 z-1 flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-neutral-950/60 text-white backdrop-blur-md transition-colors outline-none hover:bg-neutral-950/80 focus-visible:ring-3 focus-visible:ring-cyan-300/70",
           className
@@ -81,7 +97,7 @@ export function PhotoZoom({
 
       <dialog
         ref={dialogRef}
-        aria-label="Foto diperbesar"
+        aria-label={text.dialog}
         onClose={() => setOpen(false)}
         className="m-0 h-dvh max-h-none w-screen max-w-none bg-neutral-950 text-white backdrop:bg-black/80 open:grid open:grid-rows-[minmax(0,1fr)_auto]"
       >
@@ -126,7 +142,7 @@ export function PhotoZoom({
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
-              aria-label="Tutup foto"
+              aria-label={text.close}
               className="absolute top-4 right-4 flex size-12 cursor-pointer items-center justify-center rounded-full bg-white text-neutral-950 outline-none focus-visible:ring-4 focus-visible:ring-cyan-300"
             >
               <X aria-hidden className="size-5.5" />

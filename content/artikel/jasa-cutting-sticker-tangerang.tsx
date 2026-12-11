@@ -42,6 +42,7 @@ const ALT_RAMBU =
 
 export const article: Article = {
   slug: "jasa-cutting-sticker-tangerang",
+  locale: "id",
   title: "Jasa Cutting Sticker di Tangerang: Rambu K3 Tanpa Dicetak",
   name: "Cutting sticker",
   seoTitle: "Jasa Cutting Sticker Tangerang & Rambu K3",
@@ -49,7 +50,7 @@ export const article: Article = {
     "Cutting sticker untuk rambu K3, kaca, kendaraan, dan label mesin. Dipotong per warna di Pasar Kemis, Tangerang. Biasanya jadi 1 sampai 2 hari kerja.",
   intro:
     "Rambu di foto ini pesanan sebuah pabrik, dan tidak ada yang dicetak. Merah dan birunya dipotong mesin dari lembaran stiker warna, lalu ditempel bertumpuk di atas stiker putih. Itu yang disebut cutting sticker, dan biasanya jadi dalam 1 sampai 2 hari kerja. Toko kami di Pasar Kemis, Tangerang.",
-  category: "Layanan",
+  category: "layanan",
   line: "digital-printing",
   publishedAt: "2026-12-08",
   readingMinutes: 4,
@@ -149,7 +150,7 @@ export const article: Article = {
         type: "choice",
         label: "Pemasangan",
         line: "Pemasangan",
-        options: ["Ditempel sendiri", "Dipasang tim Mia Printing", UNKNOWN],
+        options: ["Ditempel sendiri", "Dipasang tim Mia Printing", UNKNOWN.id],
       },
       {
         id: "address",
@@ -244,6 +245,7 @@ function Body() {
         berpengaruh ukuran stikernya dan seberapa kecil hurufnya.
       </P>
       <StickerCostDrawing
+        locale="id"
         levels={[
           {
             note: "Paling hemat",
@@ -298,6 +300,7 @@ function Body() {
         begini.
       </P>
       <MaskingSteps
+        locale="id"
         steps={[
           {
             title: "Bersihkan",

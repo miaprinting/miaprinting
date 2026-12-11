@@ -3,10 +3,12 @@
  *
  * Dipakai halaman Produk (galeri masonry per lini, lewat `ProductGallery`)
  * dan Beranda (produk pilihan + pemesan cepat), sehingga nama, deskripsi,
- * dan foto produk selalu sama di kedua halaman.
+ * dan foto produk selalu sama di kedua halaman. Nama dan deskripsi ditulis
+ * dalam bahasa Indonesia dan Inggris (`{ id, en }`).
  */
 import type { StaticImageData } from "next/image"
 
+import type { Localized } from "@/lib/i18n"
 import type { ServiceLineId } from "@/lib/service-lines"
 // Satu file gambar per produk. Sebagian besar masih placeholder (bertuliskan
 // "CONTOH · rasio"); yang sudah foto asli: `kaos.webp`, `stiker.webp`, dan
@@ -49,22 +51,27 @@ export type Product = {
   /** Lini layanan yang mengerjakannya; menentukan bagiannya di halaman Produk. */
   line: ServiceLineId
   /** Nama produk; juga dipakai sebagai teks `alt` gambar. */
-  title: string
+  title: Localized
   /** Deskripsi singkat satu kalimat. */
-  description: string
+  description: Localized
   /**
-   * Slug artikel tentang produk ini di `lib/articles.ts` (opsional). Bila
-   * ada, kartunya di halaman Produk menampilkan link ke artikelnya.
+   * Slug artikel (bahasa Indonesia) tentang produk ini di `lib/articles.ts`
+   * (opsional). Bila ada, kartunya di halaman Produk menampilkan link ke
+   * artikelnya, dalam bahasa halaman bila terjemahannya sudah ada.
    */
   article?: string
   /**
    * Harga mulai dari untuk ukuran & bahan standar, mis.
-   * `{ amount: "Rp25.000", unit: "/m²" }`. Selama kosong, Beranda hanya
-   * menampilkan tombol "Tanya harga". Isi hanya dengan harga yang berlaku.
+   * `{ amount: "Rp25.000", unit: { id: "/m²", en: "/m²" } }`. Selama kosong,
+   * Beranda hanya menampilkan tombol "Tanya harga". Isi hanya dengan harga
+   * yang berlaku.
    */
-  priceFrom?: { amount: string; unit: string }
-  /** Perkiraan waktu pengerjaan, mis. "1–2 hari kerja". Kosong = tidak tampil. */
-  leadTime?: string
+  priceFrom?: { amount: string; unit: Localized }
+  /**
+   * Perkiraan waktu pengerjaan, mis.
+   * `{ id: "1–2 hari kerja", en: "1–2 working days" }`. Kosong = tidak tampil.
+   */
+  leadTime?: Localized
 }
 
 /**
@@ -80,131 +87,184 @@ export const PRODUCTS: Product[] = [
     id: "spanduk",
     image: spanduk,
     line: "digital-printing",
-    title: "Spanduk",
-    description: "Promosi acara, toko, dan kampanye dalam ukuran besar.",
+    title: { id: "Spanduk", en: "Banners" },
+    description: {
+      id: "Promosi acara, toko, dan kampanye dalam ukuran besar.",
+      en: "Large-format promotion for events, shops and campaigns.",
+    },
   },
   {
     id: "baliho",
     image: baliho,
     line: "digital-printing",
-    title: "Baliho",
-    description: "Cetak ukuran besar untuk kampanye dan reklame di jalan.",
+    title: { id: "Baliho", en: "Roadside banners" },
+    description: {
+      id: "Cetak ukuran besar untuk kampanye dan reklame di jalan.",
+      en: "Large prints for campaigns and advertising by the road.",
+    },
   },
   {
     id: "x-banner",
     image: xBanner,
     line: "digital-printing",
-    title: "X-Banner",
-    description: "Banner portabel berangka X untuk pameran dan depan toko.",
+    title: { id: "X-Banner", en: "X-banners" },
+    description: {
+      id: "Banner portabel berangka X untuk pameran dan depan toko.",
+      en: "Portable banners on an X-shaped stand, for exhibitions and shopfronts.",
+    },
   },
   {
     id: "roll-up-banner",
     image: rollUpBanner,
     line: "digital-printing",
-    title: "Roll Up Banner",
-    description: "Banner gulung yang praktis dibawa dan cepat dipasang.",
+    title: { id: "Roll Up Banner", en: "Roll-up banners" },
+    description: {
+      id: "Banner gulung yang praktis dibawa dan cepat dipasang.",
+      en: "Banners that roll up, easy to carry and quick to set up.",
+    },
   },
   {
     id: "stiker",
     image: stiker,
     line: "digital-printing",
-    title: "Cutting Sticker",
-    description:
-      "Stiker warna yang dipotong mesin untuk rambu K3, kaca, dan kendaraan.",
+    title: { id: "Cutting Sticker", en: "Cutting stickers" },
+    description: {
+      id: "Stiker warna yang dipotong mesin untuk rambu K3, kaca, dan kendaraan.",
+      en: "Colour stickers cut by machine, for K3 safety signs, glass and vehicles.",
+    },
     article: "jasa-cutting-sticker-tangerang",
   },
   {
     id: "label",
     image: label,
     line: "digital-printing",
-    title: "Label",
-    description: "Label produk untuk kemasan, botol, dan toples.",
+    title: { id: "Label", en: "Labels" },
+    description: {
+      id: "Label produk untuk kemasan, botol, dan toples.",
+      en: "Product labels for packaging, bottles and jars.",
+    },
   },
   // Offset. Kolom kiri: 3:4 + 4:5 + 3:2 + 4:5; kanan: 1:1 + 2:3 + 3:2 + 3:4.
   {
     id: "brosur",
     image: brosur,
     line: "offset",
-    title: "Brosur",
-    description: "Brosur lipat untuk memperkenalkan produk dan layanan.",
+    title: { id: "Brosur", en: "Brochures" },
+    description: {
+      id: "Brosur lipat untuk memperkenalkan produk dan layanan.",
+      en: "Folded brochures to introduce your products and services.",
+    },
   },
   {
     id: "flyer",
     image: flyer,
     line: "offset",
-    title: "Flyer",
-    description: "Selebaran promosi untuk dibagikan dalam jumlah besar.",
+    title: { id: "Flyer", en: "Flyers" },
+    description: {
+      id: "Selebaran promosi untuk dibagikan dalam jumlah besar.",
+      en: "Promotional leaflets to hand out in large numbers.",
+    },
   },
   {
     id: "kartu-nama",
     image: kartuNama,
     line: "offset",
-    title: "Kartu Nama",
-    description: "Pilihan kertas dan finishing untuk kartu nama karyawan.",
+    title: { id: "Kartu Nama", en: "Business cards" },
+    description: {
+      id: "Pilihan kertas dan finishing untuk kartu nama karyawan.",
+      en: "A choice of paper and finishes for staff business cards.",
+    },
   },
   {
     id: "kalender",
     image: kalender,
     line: "offset",
-    title: "Kalender",
-    description: "Kalender dinding dan meja untuk hadiah klien.",
+    title: { id: "Kalender", en: "Calendars" },
+    description: {
+      id: "Kalender dinding dan meja untuk hadiah klien.",
+      en: "Wall and desk calendars as gifts for clients.",
+    },
   },
   {
     id: "kemasan",
     image: kemasan,
     line: "offset",
-    title: "Kemasan",
-    description: "Box produk dengan logo dan desain brand Anda.",
+    title: { id: "Kemasan", en: "Packaging" },
+    description: {
+      id: "Box produk dengan logo dan desain brand Anda.",
+      en: "Product boxes with your logo and brand design.",
+    },
   },
   {
     id: "paper-bag",
     image: paperBag,
     line: "offset",
-    title: "Paper Bag",
-    description: "Tas kertas berlogo untuk toko dan acara.",
+    title: { id: "Paper Bag", en: "Paper bags" },
+    description: {
+      id: "Tas kertas berlogo untuk toko dan acara.",
+      en: "Paper bags with your logo, for shops and events.",
+    },
   },
   {
     id: "buku",
     image: buku,
     line: "offset",
-    title: "Buku",
-    description: "Buku dan katalog dengan hasil cetak yang rapi.",
+    title: { id: "Buku", en: "Books" },
+    description: {
+      id: "Buku dan katalog dengan hasil cetak yang rapi.",
+      en: "Books and catalogues, neatly printed.",
+    },
   },
   {
     id: "company-profile",
     image: companyProfile,
     line: "offset",
-    title: "Company Profile",
-    description: "Company profile untuk memperkenalkan perusahaan Anda.",
+    title: { id: "Company Profile", en: "Company profiles" },
+    description: {
+      id: "Company profile untuk memperkenalkan perusahaan Anda.",
+      en: "Company profiles to introduce your business.",
+    },
   },
   // Sablon. Kolom kiri: foto Kaos (±1:1) + 1:1; kanan: 4:3 + 2:3.
   {
     id: "kaos",
     image: kaos,
     line: "sablon",
-    title: "Kaos",
-    description: "Sablon kaos untuk komunitas dan acara.",
+    title: { id: "Kaos", en: "T-shirts" },
+    description: {
+      id: "Sablon kaos untuk komunitas dan acara.",
+      en: "Screen-printed T-shirts for communities and events.",
+    },
   },
   {
     id: "seragam",
     image: seragam,
     line: "sablon",
-    title: "Seragam",
-    description: "Seragam kantor dan komunitas dengan logo Anda.",
+    title: { id: "Seragam", en: "Uniforms" },
+    description: {
+      id: "Seragam kantor dan komunitas dengan logo Anda.",
+      en: "Office and community uniforms with your logo.",
+    },
   },
   {
     id: "totebag",
     image: totebag,
     line: "sablon",
-    title: "Totebag",
-    description: "Totebag kain dengan sablon desain Anda sendiri.",
+    title: { id: "Totebag", en: "Tote bags" },
+    description: {
+      id: "Totebag kain dengan sablon desain Anda sendiri.",
+      en: "Fabric tote bags, screen-printed with your own design.",
+    },
   },
   {
     id: "merchandise",
     image: merchandise,
     line: "sablon",
-    title: "Merchandise",
-    description: "Souvenir berlogo untuk acara dan hadiah klien.",
+    title: { id: "Merchandise", en: "Merchandise" },
+    description: {
+      id: "Souvenir berlogo untuk acara dan hadiah klien.",
+      en: "Souvenirs with your logo, for events and client gifts.",
+    },
   },
   // Reklame. Kolom kiri: foto Neon Box (±11:8) + Huruf Timbul (16:9) + Huruf
   // Timbul Toko (9:16); kanan: foto Papan Nama (4:3) + Pole Sign (3:4) +
@@ -213,47 +273,65 @@ export const PRODUCTS: Product[] = [
     id: "neon-box",
     image: neonBox,
     line: "reklame",
-    title: "Neon Box",
-    description: "Papan nama menyala yang tetap terlihat di malam hari.",
+    title: { id: "Neon Box", en: "Neon box" },
+    description: {
+      id: "Papan nama menyala yang tetap terlihat di malam hari.",
+      en: "A lit signboard that stays visible at night.",
+    },
   },
   {
     id: "huruf-timbul",
     image: hurufTimbul,
     line: "reklame",
-    title: "Huruf Timbul",
-    description: "Huruf akrilik berlampu LED untuk logo di dalam kantor.",
+    title: { id: "Huruf Timbul", en: "3D letters" },
+    description: {
+      id: "Huruf akrilik berlampu LED untuk logo di dalam kantor.",
+      en: "Acrylic letters with LED lights, for logos inside offices.",
+    },
     article: "jasa-huruf-timbul-led-tangerang",
   },
   {
     id: "huruf-timbul-toko",
     image: hurufTimbulToko,
     line: "reklame",
-    title: "Huruf Timbul Toko",
-    description: "Huruf akrilik dan galvanis berlampu LED untuk fasad toko.",
+    title: { id: "Huruf Timbul Toko", en: "Shopfront 3D letters" },
+    description: {
+      id: "Huruf akrilik dan galvanis berlampu LED untuk fasad toko.",
+      en: "Acrylic and galvanised letters with LED lights, for shop facades.",
+    },
     article: "jasa-papan-nama-toko-tangerang",
   },
   {
     id: "papan-nama",
     image: papanNama,
     line: "reklame",
-    title: "Papan Nama",
-    description: "Papan nama usaha untuk depan toko dan kantor.",
+    title: { id: "Papan Nama", en: "Signboards" },
+    description: {
+      id: "Papan nama usaha untuk depan toko dan kantor.",
+      en: "Business signboards for shopfronts and offices.",
+    },
     article: "jasa-papan-nama-toko-tangerang",
   },
   {
     id: "pole-sign",
     image: poleSign,
     line: "reklame",
-    title: "Pole Sign",
-    description: "Papan nama di atas tiang. Huruf, papan, dan tiangnya kami buat.",
+    title: { id: "Pole Sign", en: "Pole signs" },
+    description: {
+      id: "Papan nama di atas tiang. Huruf, papan, dan tiangnya kami buat.",
+      en: "A signboard on top of a pole. We make the letters, the board and the pole.",
+    },
     article: "jasa-papan-nama-toko-tangerang",
   },
   {
     id: "billboard",
     image: billboard,
     line: "reklame",
-    title: "Billboard",
-    description: "Reklame luar ruang berukuran besar di pinggir jalan.",
+    title: { id: "Billboard", en: "Billboards" },
+    description: {
+      id: "Reklame luar ruang berukuran besar di pinggir jalan.",
+      en: "Large outdoor advertising by the roadside.",
+    },
   },
 ]
 
@@ -274,13 +352,58 @@ export function getProduct(id: string): Product {
  * di pemesan cepat. `example` adalah contoh isian jumlah & ukuran (placeholder
  * kolom isian), bukan penawaran.
  */
-export const FEATURED_PRODUCTS: { id: string; example: string }[] = [
-  { id: "spanduk", example: "1 lembar, 3 × 1 m, bahan flexi" },
-  { id: "stiker", example: "10 rambu K3, 30 × 20 cm, tiga warna" },
-  { id: "kartu-nama", example: "2 box (2 nama), kertas art carton" },
-  { id: "brosur", example: "1.000 lembar A4, lipat 3" },
-  { id: "x-banner", example: "2 set, 60 × 160 cm, dengan rangka" },
-  { id: "kaos", example: "24 pcs (S 6, M 10, L 8), sablon depan" },
-  { id: "kemasan", example: "500 box, 15 × 10 × 5 cm" },
-  { id: "neon-box", example: "1 unit 2 × 1 m untuk depan toko" },
+export const FEATURED_PRODUCTS: { id: string; example: Localized }[] = [
+  {
+    id: "spanduk",
+    example: {
+      id: "1 lembar, 3 × 1 m, bahan flexi",
+      en: "1 piece, 3 × 1 m, flexi material",
+    },
+  },
+  {
+    id: "stiker",
+    example: {
+      id: "10 rambu K3, 30 × 20 cm, tiga warna",
+      en: "10 K3 signs, 30 × 20 cm, three colours",
+    },
+  },
+  {
+    id: "kartu-nama",
+    example: {
+      id: "2 box (2 nama), kertas art carton",
+      en: "2 boxes (2 names), art carton paper",
+    },
+  },
+  {
+    id: "brosur",
+    example: {
+      id: "1.000 lembar A4, lipat 3",
+      en: "1,000 A4 sheets, folded in three",
+    },
+  },
+  {
+    id: "x-banner",
+    example: {
+      id: "2 set, 60 × 160 cm, dengan rangka",
+      en: "2 sets, 60 × 160 cm, with stand",
+    },
+  },
+  {
+    id: "kaos",
+    example: {
+      id: "24 pcs (S 6, M 10, L 8), sablon depan",
+      en: "24 pcs (S 6, M 10, L 8), printed on the front",
+    },
+  },
+  {
+    id: "kemasan",
+    example: { id: "500 box, 15 × 10 × 5 cm", en: "500 boxes, 15 × 10 × 5 cm" },
+  },
+  {
+    id: "neon-box",
+    example: {
+      id: "1 unit 2 × 1 m untuk depan toko",
+      en: "1 unit, 2 × 1 m, for a shopfront",
+    },
+  },
 ]

@@ -4,12 +4,14 @@
  *
  * Tanggal hari raya mengikuti SKB libur nasional & cuti bersama 2027; awal
  * Ramadan masih prakiraan (menunggu sidang isbat). Perbarui daftar ini
- * setahun sekali, dan tambahkan musim baru di urutan yang benar.
+ * setahun sekali, dan tambahkan musim baru di urutan yang benar. Teksnya
+ * ditulis dalam bahasa Indonesia dan Inggris (`{ id, en }`).
  *
  * TODO: isi `deadline` (batas pesan yang disarankan) sesuai kapasitas
  * produksi. Selama `null`, batas pesan tidak ditampilkan.
  */
 import { CONTACT } from "@/lib/contact"
+import type { Localized } from "@/lib/i18n"
 
 /** Satu momen di kalender musim cetak. */
 export type Season = {
@@ -19,16 +21,19 @@ export type Season = {
   /** Hari H atau akhir momen (YYYY-MM-DD); sesudahnya momen tidak tampil lagi. */
   end: string
   /** Label tanggal untuk ditampilkan, mis. "12 Jan – 12 Feb 2027". */
-  when: string
-  title: string
+  when: Localized
+  title: Localized
   /** Produk yang biasa dicari pada momen ini (semuanya ada di katalog). */
-  products: string
+  products: Localized
   /** Pembeli utama. */
-  audience: string
-  /** Batas pesan yang disarankan, mis. "18 Desember". `null` = tidak tampil. */
-  deadline: string | null
+  audience: Localized
+  /**
+   * Batas pesan yang disarankan, mis. `{ id: "18 Desember", en: "18 December" }`.
+   * `null` = tidak tampil.
+   */
+  deadline: Localized | null
   /** Catatan tambahan, mis. libur panjang. */
-  note?: string
+  note?: Localized
 }
 
 export const SEASONS: Season[] = [
@@ -36,62 +41,106 @@ export const SEASONS: Season[] = [
     id: "akhir-tahun-2026",
     start: "2026-11-01",
     end: "2026-12-31",
-    when: "Desember 2026",
-    title: "Kalender 2027 & akhir tahun",
-    products: "Kalender dinding & meja, kemasan hampers, spanduk promo",
-    audience: "Perusahaan, toko, UMKM",
+    when: { id: "Desember 2026", en: "December 2026" },
+    title: {
+      id: "Kalender 2027 & akhir tahun",
+      en: "2027 calendars & year end",
+    },
+    products: {
+      id: "Kalender dinding & meja, kemasan hampers, spanduk promo",
+      en: "Wall & desk calendars, hamper packaging, promo banners",
+    },
+    audience: {
+      id: "Perusahaan, toko, UMKM",
+      en: "Companies, shops, small businesses",
+    },
     deadline: null,
   },
   {
     id: "bulan-k3-2027",
     start: "2026-12-14",
     end: "2027-02-12",
-    when: "12 Jan – 12 Feb 2027",
-    title: "Bulan K3 Nasional",
-    products: "Stiker rambu K3, spanduk apel K3, banner safety talk",
-    audience: "Pabrik & kawasan industri",
+    when: { id: "12 Jan – 12 Feb 2027", en: "12 Jan – 12 Feb 2027" },
+    title: { id: "Bulan K3 Nasional", en: "National K3 Month" },
+    products: {
+      id: "Stiker rambu K3, spanduk apel K3, banner safety talk",
+      en: "K3 safety sign stickers, K3 assembly banners, safety talk banners",
+    },
+    audience: {
+      id: "Pabrik & kawasan industri",
+      en: "Factories & industrial estates",
+    },
     deadline: null,
   },
   {
     id: "imlek-2027",
     start: "2027-01-11",
     end: "2027-02-06",
-    when: "6 Februari 2027",
-    title: "Imlek",
-    products: "Spanduk promo, kemasan, stiker segel",
-    audience: "Toko & usaha kuliner",
+    when: { id: "6 Februari 2027", en: "6 February 2027" },
+    title: { id: "Imlek", en: "Chinese New Year" },
+    products: {
+      id: "Spanduk promo, kemasan, stiker segel",
+      en: "Promo banners, packaging, seal stickers",
+    },
+    audience: {
+      id: "Toko & usaha kuliner",
+      en: "Shops & food businesses",
+    },
     deadline: null,
   },
   {
     id: "ramadan-lebaran-2027",
     start: "2027-01-18",
     end: "2027-03-11",
-    when: "±8 Feb – 11 Mar 2027",
-    title: "Ramadan & Lebaran",
-    products:
-      "Spanduk Ramadan, menu buka puasa, label takjil, paper bag & kemasan hampers",
-    audience: "Usaha kuliner, masjid, perusahaan",
+    when: { id: "±8 Feb – 11 Mar 2027", en: "±8 Feb – 11 Mar 2027" },
+    title: { id: "Ramadan & Lebaran", en: "Ramadan & Eid" },
+    products: {
+      id: "Spanduk Ramadan, menu buka puasa, label takjil, paper bag & kemasan hampers",
+      en: "Ramadan banners, iftar menus, labels for iftar snacks, paper bags & hamper packaging",
+    },
+    audience: {
+      id: "Usaha kuliner, masjid, perusahaan",
+      en: "Food businesses, mosques, companies",
+    },
     deadline: null,
-    note: "Libur panjang Nyepi & Lebaran: 6–15 Maret",
+    note: {
+      id: "Libur panjang Nyepi & Lebaran: 6–15 Maret",
+      en: "Long holiday for Nyepi & Eid: 6–15 March",
+    },
   },
   {
     id: "wisuda-2027",
     start: "2027-04-15",
     end: "2027-07-31",
-    when: "Mei – Juli 2027",
-    title: "Wisuda & tahun ajaran baru",
-    products: "X-banner, buku, seragam, kaos angkatan",
-    audience: "Sekolah, kampus, panitia",
+    when: { id: "Mei – Juli 2027", en: "May – July 2027" },
+    title: {
+      id: "Wisuda & tahun ajaran baru",
+      en: "Graduation & the new school year",
+    },
+    products: {
+      id: "X-banner, buku, seragam, kaos angkatan",
+      en: "X-banners, books, uniforms, class T-shirts",
+    },
+    audience: {
+      id: "Sekolah, kampus, panitia",
+      en: "Schools, universities, event committees",
+    },
     deadline: null,
   },
   {
     id: "agustusan-2027",
     start: "2027-07-12",
     end: "2027-08-17",
-    when: "17 Agustus 2027",
-    title: "HUT RI ke-82",
-    products: "Spanduk, kaos lomba, baliho & X-banner acara",
-    audience: "RT/RW, kantor, sekolah",
+    when: { id: "17 Agustus 2027", en: "17 August 2027" },
+    title: { id: "HUT RI ke-82", en: "82nd Independence Day" },
+    products: {
+      id: "Spanduk, kaos lomba, baliho & X-banner acara",
+      en: "Banners, T-shirts for competitions, roadside banners & X-banners for events",
+    },
+    audience: {
+      id: "RT/RW, kantor, sekolah",
+      en: "Neighbourhood associations (RT/RW), offices, schools",
+    },
     deadline: null,
   },
 ]

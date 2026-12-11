@@ -207,11 +207,11 @@ Dua tes untuk kalimat yang meragukan:
 Setiap artikel punya kata kunci sendiri supaya tidak berebut tempat di Google.
 Tambahkan baris setiap ada artikel baru:
 
-| Artikel                           | Kata kunci                                |
-| --------------------------------- | ----------------------------------------- |
-| `jasa-huruf-timbul-led-tangerang` | jasa huruf timbul LED Tangerang (kantor)  |
-| `jasa-papan-nama-toko-tangerang`  | jasa papan nama toko Tangerang, pole sign |
-| `jasa-cutting-sticker-tangerang`  | jasa cutting sticker Tangerang, rambu K3  |
+| Artikel                           | Kata kunci                                | Versi Inggris (`en/`)                         |
+| --------------------------------- | ----------------------------------------- | --------------------------------------------- |
+| `jasa-huruf-timbul-led-tangerang` | jasa huruf timbul LED Tangerang (kantor)  | `3d-led-letters-tangerang`: 3D LED letters    |
+| `jasa-papan-nama-toko-tangerang`  | jasa papan nama toko Tangerang, pole sign | `shop-signs-tangerang`: shop signs, pole sign |
+| `jasa-cutting-sticker-tangerang`  | jasa cutting sticker Tangerang, rambu K3  | `cutting-sticker-tangerang`: cutting sticker  |
 
 Langkah teknisnya ada di komentar `lib/articles.ts`.
 
@@ -236,6 +236,7 @@ sed '1,/^ \*\//d' content/artikel/<slug>.tsx | grep -nEi "jujurnya|bukan sekadar
       dan HP, di mode malam dan siang (sakelar di samping judul).
 - [ ] Hal yang belum pasti sudah ditanyakan langsung ke pemilik. Jangan ditulis di
       file atau komentar kode, karena repo ini publik.
+- [ ] Versi Inggrisnya ikut diperbarui (bagian 9), atau sengaja belum dibuat.
 
 ## 8. Setelah tayang
 
@@ -244,6 +245,46 @@ menghitung chat dari artikel mana. Sebulan setelah tayang, bandingkan jumlah cha
 itu dengan jumlah kunjungan di Vercel Analytics, dan tanyakan ke admin pertanyaan
 apa yang masih berulang. Pertanyaan yang berulang berarti belum terjawab di
 artikel. Tambahkan jawabannya, lalu isi `updatedAt`.
+
+## 9. Versi bahasa Inggris
+
+Setiap artikel boleh punya terjemahan Inggris di `content/artikel/en/`, tampil di
+`/en/articles/<slug>`. Terjemahan boleh menyusul: selama belum ada, artikelnya
+hanya tampil di situs Indonesia.
+
+- Faktanya sama persis dengan versi Indonesia. Jangan menambah janji atau
+  menghapus fakta. Kalau versi Indonesia berubah, ubah juga versi Inggrisnya dan
+  `updatedAt` keduanya.
+- Salin file Inggris yang sudah ada, lalu isi `slug` Inggris (huruf kecil, ada
+  "tangerang"), `locale: "en"`, dan teksnya. Foto, angka penanda, `sign`, dan
+  `ogImage` sama dengan versi Indonesia; hanya teks penandanya yang diterjemahkan.
+- Pasangkan di `ARTICLE_SETS` (`lib/articles.ts`) sebagai `en`. Sitemap, tautan
+  `hreflang`, dan tombol ganti bahasa mengikuti otomatis.
+- Pilihan "Belum tahu" memakai `UNKNOWN.en`, dan gambar `CostDrawing`,
+  `PoleSignDrawing`, `StickerCostDrawing`, serta `MaskingSteps` diberi
+  `locale="en"`. Teks di dalam alat bantu lain mengikuti bahasa halaman sendiri.
+- `id` judul bagian ditulis dalam bahasa Inggris. Bagian cara pesan wajib
+  `how-to-order` (`ORDER_SECTION_ID` di `lib/order.ts`), karena alat bantu
+  menautkan ke sana.
+- Link ke artikel atau halaman lain memakai alamat Inggrisnya, mis.
+  `/en/articles/...` dan `/en/products#...`.
+
+Gayanya sama lugasnya, dalam bahasa Inggris yang sederhana. Tulis untuk pembaca
+yang bahasa Inggrisnya bukan bahasa ibu:
+
+- Ejaan Inggris Britania: colour, metre, galvanised, centre.
+- Tulis lengkap, tanpa singkatan seperti don't dan can't: do not, cannot.
+- Istilah tetap: "cutting sticker" (jangan "vinyl sticker"), "pole sign",
+  "3D letters" untuk huruf timbul, "K3 safety signs" untuk rambu K3. Nama klien
+  dan nama tempat tidak diterjemahkan.
+- Pesan WhatsApp di artikel Inggris juga berbahasa Inggris, dengan kalimat
+  pembuka yang berbeda dari versi Indonesianya.
+
+Perintah ini tidak boleh menampilkan apa pun:
+
+```bash
+sed '1,/^ \*\//d' content/artikel/en/<slug>.tsx | grep -nEi "\bbest\b|trusted|professional|premium|quality|affordable|\bsolution|not just|not only|seamless|—|[a-z]!"
+```
 
 ## Dasar panduan ini
 

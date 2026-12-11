@@ -7,18 +7,27 @@
  * `backdrop-blur`, sehingga isi halaman di belakangnya terlihat samar dan
  * teks putihnya tetap terbaca di atas bagian berlatar gelap maupun terang
  * (Beranda punya keduanya). Di layar kecil (< `md`), daftar menu
- * disembunyikan di balik tombol hamburger.
+ * disembunyikan di balik tombol hamburger, tetapi tautan ganti bahasa tetap
+ * kelihatan di bilahnya.
  *
  * Komponen ini adalah Client Component (`"use client"`) karena menyimpan
- * state buka/tutup menu mobile.
+ * state buka/tutup menu mobile dan membaca alamat halaman yang sedang tampil.
  */
 import { useState, type ComponentProps } from "react"
 import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
-import { Menu, X } from "lucide-react"
+import { usePathname } from "next/navigation"
+import { Globe, Menu, X } from "lucide-react"
 
 import { Button, buttonVariants } from "@/components/ui/button"
-import { NAV_ITEMS } from "@/lib/navigation"
+import {
+  HTML_LANG,
+  LANGUAGE_NAME,
+  localized,
+  otherLocale,
+  type Locale,
+} from "@/lib/i18n"
+import { NAV_ITEMS, PAGES } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 import logoLatarGelap from "@/public/logo-mia-printing-latar-gelap.svg"
 
@@ -27,6 +36,11 @@ import logoLatarGelap from "@/public/logo-mia-printing-latar-gelap.svg"
  * Impor `.svg` bertipe `any` di Next.js, jadi tipenya ditegaskan di sini.
  */
 const LOGO: StaticImageData = logoLatarGelap
+
+const TEXT = localized(
+  { nav: "Navigasi utama", open: "Buka menu", close: "Tutup menu" },
+  { nav: "Main navigation", open: "Open menu", close: "Close menu" }
+)
 
 /**
  * Efek kaca yang dipakai bersama oleh bilah utama dan panel menu mobile.
@@ -73,14 +87,72 @@ function NavItem({
 }
 
 /**
+ * Tautan ke halaman yang sama dalam bahasa lain. Memakai `<a>` biasa karena
+ * setiap bahasa punya root layout sendiri, jadi halamannya dimuat ulang
+ * penuh. Teksnya ditulis dalam bahasa tujuan ("English" di halaman
+ * Indonesia), seperti lazimnya pemilih bahasa.
+ *
+ * @param href - Alamat tujuan, dari `languageLinks`.
+ */
+function LanguageLink({
+  locale,
+  href,
+  className,
+}: {
+  locale: Locale
+  href: string
+  className?: string
+}) {
+  const target = otherLocale(locale)
+
+  return (
+    <a
+      href={href}
+      hrefLang={HTML_LANG[target]}
+      lang={HTML_LANG[target]}
+      className={cn(
+        buttonVariants({ variant: "ghost" }),
+        "h-10 gap-1.5 rounded-full border border-white/15 px-3.5 text-sm",
+        itemColors,
+        className
+      )}
+    >
+      <Globe aria-hidden className="size-4" />
+      {LANGUAGE_NAME[target]}
+    </a>
+  )
+}
+
+/**
  * Komponen Navbar.
  *
  * Menerima semua props bawaan elemen `<header>`; `className` dari luar
  * digabung dengan class default melalui `cn()`.
+ *
+ * @param locale - Bahasa halaman.
+ * @param languageLinks - Peta alamat → alamat yang sama di bahasa lain
+ *   (`getLanguageLinks()`). Alamat yang tidak ada di peta, mis. halaman 404,
+ *   menuju beranda bahasa lain.
  */
-export function Navbar({ className, ...props }: ComponentProps<"header">) {
+export function Navbar({
+  locale,
+  languageLinks,
+  className,
+  ...props
+}: ComponentProps<"header"> & {
+  locale: Locale
+  languageLinks: Record<string, string>
+}) {
   /** `true` saat panel menu mobile sedang terbuka. */
   const [open, setOpen] = useState(false)
+  const pathname = usePathname()
+  const text = TEXT[locale]
+  const items = NAV_ITEMS.map(({ page, label }) => ({
+    label: label[locale],
+    href: PAGES[page][locale],
+  }))
+  const languageHref =
+    languageLinks[pathname] ?? PAGES.home[otherLocale(locale)]
 
   return (
     <header
@@ -98,7 +170,7 @@ export function Navbar({ className, ...props }: ComponentProps<"header">) {
       )}
       {...props}
     >
-      <nav aria-label="Navigasi utama" className="mx-auto max-w-5xl">
+      <nav aria-label={text.nav} className="mx-auto max-w-5xl">
         <div
           className={cn(
             glass,
@@ -110,7 +182,7 @@ export function Navbar({ className, ...props }: ComponentProps<"header">) {
               disajikan apa adanya (Next.js otomatis memakai `unoptimized`);
               `loading="eager"` karena logo selalu tampil di layar pertama. */}
           <Link
-            href="/"
+            href={PAGES.home[locale]}
             onNavigate={() => setOpen(false)}
             className="rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-white/50"
           >
@@ -124,31 +196,39 @@ export function Navbar({ className, ...props }: ComponentProps<"header">) {
             />
           </Link>
 
-          {/* Menu desktop: tampil sejajar mulai breakpoint `md`. */}
+          {/* Menu desktop: tampil sejajar mulai breakpoint `md`, ditutup
+              tautan ganti bahasa. */}
           <ul className="hidden items-center gap-1 md:flex">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.label}>
+            {items.map((item) => (
+              <li key={item.href}>
                 <NavItem
                   {...item}
                   className={cn("h-10 rounded-full px-4 text-sm", itemColors)}
                 />
               </li>
             ))}
+            <li className="ml-1">
+              <LanguageLink locale={locale} href={languageHref} />
+            </li>
           </ul>
 
-          {/* Tombol hamburger: hanya di mobile. `aria-expanded:*` menimpa
-              warna bawaan varian `ghost` saat menu terbuka. */}
-          <Button
-            variant="ghost"
-            size="icon-lg"
-            aria-label={open ? "Tutup menu" : "Buka menu"}
-            aria-expanded={open}
-            aria-controls="menu-mobile"
-            onClick={() => setOpen((value) => !value)}
-            className="size-10 rounded-full text-white hover:bg-white/10 hover:text-white aria-expanded:bg-white/10 aria-expanded:text-white md:hidden dark:hover:bg-white/10"
-          >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </Button>
+          {/* Di mobile: tautan ganti bahasa selalu kelihatan, lalu tombol
+              hamburger. `aria-expanded:*` menimpa warna bawaan varian `ghost`
+              saat menu terbuka. */}
+          <div className="flex items-center gap-1.5 md:hidden">
+            <LanguageLink locale={locale} href={languageHref} />
+            <Button
+              variant="ghost"
+              size="icon-lg"
+              aria-label={open ? text.close : text.open}
+              aria-expanded={open}
+              aria-controls="menu-mobile"
+              onClick={() => setOpen((value) => !value)}
+              className="size-10 rounded-full text-white hover:bg-white/10 hover:text-white aria-expanded:bg-white/10 aria-expanded:text-white dark:hover:bg-white/10"
+            >
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </Button>
+          </div>
         </div>
 
         {/* Panel menu mobile: muncul di bawah bilah saat hamburger ditekan,
@@ -161,8 +241,8 @@ export function Navbar({ className, ...props }: ComponentProps<"header">) {
             open ? "flex" : "hidden"
           )}
         >
-          {NAV_ITEMS.map((item) => (
-            <li key={item.label}>
+          {items.map((item) => (
+            <li key={item.href}>
               <NavItem
                 {...item}
                 className={cn(

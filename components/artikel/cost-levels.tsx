@@ -6,7 +6,7 @@
  * Gambarnya dari `CostDrawing` (papan nama toko) dan `StickerCostDrawing`
  * (cutting sticker).
  */
-import type { ComponentType, CSSProperties } from "react"
+import type { CSSProperties, ReactNode } from "react"
 
 import { keepTogether } from "@/lib/typography"
 import { cn } from "@/lib/utils"
@@ -37,14 +37,13 @@ export function CostLevels({
   caption,
 }: {
   levels: [CostLevel, CostLevel, CostLevel]
-  drawings: [ComponentType, ComponentType, ComponentType]
+  drawings: [ReactNode, ReactNode, ReactNode]
   caption: string
 }) {
   return (
     <figure className="wide glass mt-9 overflow-hidden rounded-3xl">
       <div className="grid md:grid-cols-3">
         {levels.map(({ note, title, text }, index) => {
-          const Drawing = drawings[index]
           const [left, right] = WEDGE[index]
           return (
             <div
@@ -55,7 +54,7 @@ export function CostLevels({
               )}
             >
               <div className="pt-4 md:pt-6">
-                <Drawing />
+                {drawings[index]}
                 <div
                   aria-hidden
                   style={

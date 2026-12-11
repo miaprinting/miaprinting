@@ -10,6 +10,7 @@
  * `null`, bagian halaman yang membutuhkannya otomatis disembunyikan atau
  * tampil "belum diisi", jadi situs tidak pernah menampilkan data karangan.
  */
+import { type Locale, type Localized } from "@/lib/i18n"
 
 /** Hari dalam seminggu, urut dari Senin (urutan yang lazim di Indonesia). */
 export const DAYS = [
@@ -74,13 +75,17 @@ export type ContactInfo = {
   address: Address | null
   /**
    * Lokasi singkat yang mudah dikenali, untuk teks seperti "Mia Printing di
-   * Pasar Kemis, Tangerang". Contoh: "Pasar Kemis, Tangerang".
+   * Pasar Kemis, Tangerang". Contoh: "Pasar Kemis, Tangerang". Nama tempat,
+   * jadi sama di kedua bahasa.
    */
   area: string | null
-  /** Patokan yang mudah dikenali. Contoh: "Seberang masjid besar, sebelah apotek". */
-  landmark: string | null
-  /** Info parkir. Contoh: "Parkir motor & mobil di depan toko". */
-  parking: string | null
+  /**
+   * Patokan yang mudah dikenali, dalam kedua bahasa. Contoh:
+   * `{ id: "Seberang masjid besar", en: "Opposite the big mosque" }`.
+   */
+  landmark: Localized | null
+  /** Info parkir. Contoh: `{ id: "Parkir di depan toko", en: "Parking in front of the shop" }`. */
+  parking: Localized | null
   maps: {
     /** Link profil Google toko (share.google / maps.app.goo.gl): tombol "Lihat lokasi di Google". */
     url: string | null
@@ -92,8 +97,8 @@ export type ContactInfo = {
     /** Koordinat toko: tombol "Rute di Google Maps" dan data terstruktur (schema.org). */
     geo: { latitude: number; longitude: number } | null
   }
-  /** Perkiraan waktu balas chat pada jam kerja. Contoh: "15 menit". */
-  responseTime: string | null
+  /** Perkiraan waktu balas chat pada jam kerja. Contoh: `{ id: "15 menit", en: "15 minutes" }`. */
+  responseTime: Localized | null
   /** Rating Google Business Profile, beserta link ke halaman ulasannya. */
   googleRating: { value: number; count: number; url: string } | null
   /** Jadwal buka; dipakai untuk tabel jam buka dan status "Buka sekarang". */
@@ -172,19 +177,41 @@ export function whatsappHref(message?: string): string {
   return `https://wa.me/${number}${text}`
 }
 
+/** Salam pembuka pesan WhatsApp. */
+const GREETING: Localized = {
+  id: `Halo ${CONTACT.name},`,
+  en: `Hello ${CONTACT.name},`,
+}
+
 /**
  * Pesan WhatsApp berformat rapi: salam, lalu baris isian untuk pelanggan.
- * Pakai bersama `whatsappHref()`.
+ * Pakai bersama `whatsappHref()`. Pesan dari halaman Inggris ditulis dalam
+ * bahasa Inggris, supaya pengunjungnya mengerti apa yang ia kirim.
  *
  * Setiap tombol sebaiknya memakai kalimat pembuka yang berbeda, sehingga
  * admin bisa mengenali dari bagian mana chat berasal.
  *
  * @example
- * whatsappHref(whatsappMessage("saya mau tanya harga spanduk.", ["Ukuran:", "Jumlah:"]))
+ * whatsappHref(whatsappMessage("id", "saya mau tanya harga spanduk.", ["Ukuran:", "Jumlah:"]))
  */
-export function whatsappMessage(opening: string, fields: string[] = []): string {
-  const greeting = `Halo ${CONTACT.name}, ${opening}`
+export function whatsappMessage(
+  locale: Locale,
+  opening: string,
+  fields: string[] = []
+): string {
+  const greeting = `${GREETING[locale]} ${opening}`
   return fields.length > 0 ? `${greeting}\n\n${fields.join("\n")}` : greeting
+}
+
+/**
+ * Alamat peta sematan Google Maps. Di halaman Inggris, tulisan dan tombol
+ * petanya ikut berbahasa Inggris: kode bahasa `!1sid` di alamat sematan
+ * diganti `!1sen` (kode wilayahnya tetap Indonesia).
+ */
+export function mapEmbedUrl(locale: Locale): string | null {
+  const { embedUrl } = CONTACT.maps
+  if (!embedUrl || locale === "id") return embedUrl
+  return embedUrl.replaceAll("!1sid!2sid", "!1sen!2sid")
 }
 
 /** Link `tel:` untuk menelepon langsung dari HP. */

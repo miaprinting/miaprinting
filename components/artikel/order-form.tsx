@@ -12,14 +12,37 @@ import { useId } from "react"
 import { useOrder } from "@/components/artikel/order-context"
 import { chipClass, inputClass, labelClass } from "@/components/artikel/styles"
 import { whatsappButtonClass } from "@/components/kontak/button-styles"
+import { useLocale } from "@/components/locale-provider"
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
 import { whatsappHref } from "@/lib/contact"
+import { localized } from "@/lib/i18n"
 import { orderMessage, type OrderField } from "@/lib/order"
 import { cn } from "@/lib/utils"
 
+const TEXT = localized(
+  {
+    title: "Isi yang sudah Anda tahu",
+    files: (files = "Foto dan logonya") =>
+      `Yang kosong boleh dilewati. ${files} dikirim setelah chat terbuka.`,
+    message: "Pesan yang akan terkirim",
+    send: "Kirim lewat WhatsApp",
+    note: "Pesannya masih bisa diubah sebelum dikirim.",
+  },
+  {
+    title: "Fill in what you already know",
+    files: (files = "the photos and logo") =>
+      `You can skip anything you do not know yet. Send ${files} once the chat is open.`,
+    message: "The message that will be sent",
+    send: "Send on WhatsApp",
+    note: "You can still edit the message before sending it.",
+  }
+)
+
 export function OrderForm() {
+  const locale = useLocale()
+  const text = TEXT[locale]
   const { order, values, extras } = useOrder()
-  const message = orderMessage(order, values, extras)
+  const message = orderMessage(order, values, extras, locale)
 
   return (
     <form
@@ -29,11 +52,10 @@ export function OrderForm() {
       <div className="flex flex-col gap-5 p-5 sm:p-7">
         <div>
           <h3 className="font-heading text-xl font-bold tracking-tight text-foreground">
-            Isi yang sudah Anda tahu
+            {text.title}
           </h3>
           <p className="mt-1.5 text-[0.9375rem] leading-snug text-pretty text-muted-foreground">
-            Yang kosong boleh dilewati. {order.files ?? "Foto dan logonya"}{" "}
-            dikirim setelah chat terbuka.
+            {text.files(order.files)}
           </p>
         </div>
         {order.fields.map((field) => (
@@ -43,7 +65,7 @@ export function OrderForm() {
 
       <div className="flex flex-col gap-4 border-(--line) bg-foreground/4 p-5 max-lg:border-t sm:p-7 lg:border-l">
         <h3 className="font-heading text-xl font-bold tracking-tight text-foreground">
-          Pesan yang akan terkirim
+          {text.message}
         </h3>
         {/* Gelembung chat, sama dengan di halaman Kontak. */}
         <p className="ml-auto w-full max-w-md rounded-[18px_18px_6px_18px] border border-[#1a9c4b]/35 bg-[#d9fdd3] px-4 py-3 text-[0.9375rem] leading-relaxed wrap-anywhere whitespace-pre-line text-[#10231a] dark:border-[#25D366]/30 dark:bg-[#25D366]/15 dark:text-green-50">
@@ -57,10 +79,10 @@ export function OrderForm() {
             className={cn(whatsappButtonClass, "h-13 w-full")}
           >
             <WhatsAppIcon className="size-5" />
-            Kirim lewat WhatsApp
+            {text.send}
           </a>
           <p className="mt-3 text-center text-[0.9375rem] text-muted-foreground">
-            Pesannya masih bisa diubah sebelum dikirim.
+            {text.note}
           </p>
         </div>
       </div>

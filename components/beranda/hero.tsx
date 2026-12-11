@@ -14,24 +14,59 @@ import { QuickOrder } from "@/components/beranda/quick-order"
 import { ghostButtonClass } from "@/components/kontak/button-styles"
 import { OpenStatus } from "@/components/kontak/open-status"
 import { CONTACT } from "@/lib/contact"
+import { INTL_LOCALE, localized, type Locale } from "@/lib/i18n"
+import { PAGES } from "@/lib/navigation"
 import { FEATURED_PRODUCTS, getProduct } from "@/lib/products"
 import { cn } from "@/lib/utils"
 // Import statis: Next.js otomatis membaca ukuran gambar dan membuat
 // placeholder blur, sehingga `width`/`height` tidak perlu ditulis manual.
 import heroBackground from "@/public/hero-background.webp"
 
-/** Pilihan di pemesan cepat: produk pilihan Beranda beserta contoh isiannya. */
-const ORDER_OPTIONS = FEATURED_PRODUCTS.map(({ id, example }) => ({
-  title: getProduct(id).title,
-  example,
-}))
+const TEXT = localized(
+  {
+    eyebrow: (area: string) => `Percetakan di ${area}`,
+    title: <>Cetak spanduk, stiker, sampai kaos. Cukup chat dari HP.</>,
+    lead: "Kirim file atau ide Anda lewat WhatsApp. Admin kami bantu memilih bahan dan ukuran, lalu mengirim harga. Pesanan siap diambil di toko.",
+    rating: (value: string, count: string) =>
+      `${value} di Google · ${count} ulasan`,
+    products: "Lihat semua produk",
+  },
+  {
+    eyebrow: (area: string) => `Print shop in ${area}`,
+    // "T-shirts" tidak boleh terpenggal di tanda hubungnya.
+    title: (
+      <>
+        Print banners, stickers, even{" "}
+        <span className="whitespace-nowrap">T-shirts</span>. Just chat from
+        your phone.
+      </>
+    ),
+    lead: "Send your file or idea on WhatsApp. Our admin helps you choose the material and size, then sends you a price. Your order is ready to collect at the shop.",
+    rating: (value: string, count: string) =>
+      `${value} on Google · ${count} reviews`,
+    products: "See all products",
+  }
+)
 
 /**
  * Menerima semua props bawaan elemen `<section>`; `className` dari luar
  * digabung dengan class default melalui `cn()`.
+ *
+ * @param locale - Bahasa halaman.
  */
-export function Hero({ className, ...props }: ComponentProps<"section">) {
+export function Hero({
+  locale,
+  className,
+  ...props
+}: ComponentProps<"section"> & { locale: Locale }) {
   const { area, googleRating } = CONTACT
+  const text = TEXT[locale]
+  const number = (value: number) => value.toLocaleString(INTL_LOCALE[locale])
+  // Pilihan di pemesan cepat: produk pilihan Beranda beserta contoh isiannya.
+  const orderOptions = FEATURED_PRODUCTS.map(({ id, example }) => ({
+    title: getProduct(id).title[locale],
+    example: example[locale],
+  }))
 
   return (
     <section
@@ -69,18 +104,16 @@ export function Hero({ className, ...props }: ComponentProps<"section">) {
         <div className="flex flex-col items-start gap-6">
           <p className="flex items-center gap-3 text-sm font-medium tracking-widest text-white/75 uppercase">
             <CmykDots />
-            Percetakan di {area ?? "Tangerang"}
+            {text.eyebrow(area ?? "Tangerang")}
           </p>
           <h1
             id="beranda-judul"
             className="font-heading text-4xl font-bold tracking-tight text-balance text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]"
           >
-            Cetak spanduk, stiker, sampai kaos. Cukup chat dari HP.
+            {text.title}
           </h1>
           <p className="max-w-xl text-base text-pretty text-white/80 sm:text-xl">
-            Kirim file atau ide Anda lewat WhatsApp. Admin kami bantu memilih
-            bahan dan ukuran, lalu mengirim harga. Pesanan siap diambil di
-            toko.
+            {text.lead}
           </p>
           <div className="flex flex-wrap items-center gap-2.5">
             <OpenStatus />
@@ -95,21 +128,23 @@ export function Hero({ className, ...props }: ComponentProps<"section">) {
                   aria-hidden
                   className="size-4 fill-yellow-400 text-yellow-400"
                 />
-                {googleRating.value.toLocaleString("id-ID")} di Google ·{" "}
-                {googleRating.count.toLocaleString("id-ID")} ulasan
+                {text.rating(
+                  number(googleRating.value),
+                  number(googleRating.count)
+                )}
               </a>
             )}
           </div>
           {/* Di HP disembunyikan agar kartu pemesan cepat naik ke layar
               pertama; tautan yang sama ada di bagian produk. */}
           <Link
-            href="/produk"
+            href={PAGES.products[locale]}
             className={cn(
               ghostButtonClass,
               "-ml-4 hidden h-12 text-base sm:inline-flex"
             )}
           >
-            Lihat semua produk
+            {text.products}
             <ArrowRight
               aria-hidden
               className="transition-transform group-hover/button:translate-x-0.5"
@@ -117,7 +152,7 @@ export function Hero({ className, ...props }: ComponentProps<"section">) {
           </Link>
         </div>
 
-        <QuickOrder options={ORDER_OPTIONS} />
+        <QuickOrder options={orderOptions} />
       </div>
     </section>
   )

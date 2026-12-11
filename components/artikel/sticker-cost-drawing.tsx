@@ -10,33 +10,64 @@ import {
   SIGN,
   WhiteSheet,
 } from "@/components/artikel/safety-sign"
+import { localized, type Locale } from "@/lib/i18n"
+
+/** Teks di dalam gambar. Rambunya tetap dua bahasa, seperti di foto. */
+const TEXT = localized(
+  {
+    door: "Pintu kaca toko dengan tulisan jam buka satu warna",
+    open: "BUKA",
+    hours: "08.00–20.00",
+    van: "Mobil boks dengan logo biru dan nama toko merah di sampingnya",
+    shop: "toko",
+    sign: "Rambu No Smoking Area tiga warna: merah, biru, dan putih",
+  },
+  {
+    door: "A shop's glass door with one-colour opening hours lettering",
+    open: "OPEN",
+    hours: "08:00–20:00",
+    van: "A box van with a blue logo and the shop name in red on its side",
+    shop: "shop",
+    sign: "A three-colour No Smoking Area sign: red, blue and white",
+  }
+)
+
+type Text = (typeof TEXT)["id"]
 
 /**
+ * @param locale - Bahasa artikel, untuk tulisan di gambar.
  * @param levels - Tiga tingkat, urut dari yang paling hemat.
  * @param caption - Keterangan di bawah ketiganya.
  */
 export function StickerCostDrawing({
+  locale,
   levels,
   caption,
 }: {
+  locale: Locale
   levels: [CostLevel, CostLevel, CostLevel]
   caption: string
 }) {
+  const text = TEXT[locale]
   return (
     <CostLevels
       levels={levels}
-      drawings={[DoorDrawing, VanDrawing, SignDrawing]}
+      drawings={[
+        <DoorDrawing key="pintu" text={text} />,
+        <VanDrawing key="mobil" text={text} />,
+        <SignDrawing key="rambu" text={text} />,
+      ]}
       caption={caption}
     />
   )
 }
 
-function DoorDrawing() {
+function DoorDrawing({ text }: { text: Text }) {
   return (
     <svg
       viewBox="0 0 300 244"
       role="img"
-      aria-label="Pintu kaca toko dengan tulisan jam buka satu warna"
+      aria-label={text.door}
       className="drawing"
     >
       <rect className="drawing-wall" x={38} y={18} width={224} height={223} />
@@ -44,10 +75,10 @@ function DoorDrawing() {
       <path d="M211 132v42" strokeWidth={5} strokeLinecap="round" />
       <g fill="var(--sticker-red)" stroke="none" className="sticker-text">
         <text x={146} y={104} fontSize={36}>
-          BUKA
+          {text.open}
         </text>
         <text x={146} y={131} fontSize={18}>
-          08.00–20.00
+          {text.hours}
         </text>
       </g>
       <path className="drawing-ground" d="M6 241h288" />
@@ -55,12 +86,12 @@ function DoorDrawing() {
   )
 }
 
-function VanDrawing() {
+function VanDrawing({ text }: { text: Text }) {
   return (
     <svg
       viewBox="0 0 300 244"
       role="img"
-      aria-label="Mobil boks dengan logo biru dan nama toko merah di sampingnya"
+      aria-label={text.van}
       className="drawing"
     >
       <rect className="drawing-wall" x={22} y={86} width={178} height={122} rx={5} />
@@ -83,7 +114,7 @@ function VanDrawing() {
         stroke="none"
         className="sticker-text"
       >
-        toko
+        {text.shop}
       </text>
       {[72, 232].map((x) => (
         <g key={x}>
@@ -99,12 +130,12 @@ function VanDrawing() {
 /** Besar rambu dibanding ukuran aslinya di `safety-sign.tsx`. */
 const SIGN_SCALE = 0.72
 
-function SignDrawing() {
+function SignDrawing({ text }: { text: Text }) {
   return (
     <svg
       viewBox="0 0 300 244"
       role="img"
-      aria-label="Rambu No Smoking Area tiga warna: merah, biru, dan putih"
+      aria-label={text.sign}
       className="drawing"
     >
       <g

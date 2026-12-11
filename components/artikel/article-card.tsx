@@ -12,8 +12,38 @@ import { ArrowRight } from "lucide-react"
 
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
 import { articlePath, type Article } from "@/lib/articles"
+import { localized, type Locale } from "@/lib/i18n"
 import { keepTogether } from "@/lib/typography"
 import { cn } from "@/lib/utils"
+
+const TEXT = localized(
+  {
+    duration: "Lama",
+    material: "Bahan",
+    read: "Baca",
+    emptyShop: "Ruko kosong",
+    emptyTitle: "Ada yang mau ditanyakan soal cetak?",
+    emptyText: "Kirim pertanyaannya lewat WhatsApp.",
+    emptyLink: "Tanya lewat WhatsApp",
+    moreArticles: "Artikel lainnya",
+    anotherArticle: "Artikel lain",
+    examples: "Contoh",
+    readArticle: "Baca artikelnya",
+  },
+  {
+    duration: "Time",
+    material: "Material",
+    read: "Read",
+    emptyShop: "Empty shophouse",
+    emptyTitle: "Got a question about printing?",
+    emptyText: "Send it to us on WhatsApp.",
+    emptyLink: "Ask on WhatsApp",
+    moreArticles: "More articles",
+    anotherArticle: "Another article",
+    examples: "Example",
+    readArticle: "Read the article",
+  }
+)
 
 const focusClass =
   "outline-none focus-visible:ring-4 focus-visible:ring-cyan-600/60 dark:focus-visible:ring-cyan-300/60"
@@ -87,6 +117,7 @@ function ArticleShop({
   wide: boolean
 }) {
   const { cover, sign, service } = article
+  const text = TEXT[article.locale]
 
   return (
     <li
@@ -95,7 +126,7 @@ function ArticleShop({
       className={cn("relative flex", shopWidth, wide && "lg:grow")}
     >
       <Link
-        href={articlePath(article.slug)}
+        href={articlePath(article)}
         className={cn("group flex w-full flex-col rounded-t-sm", focusClass)}
       >
         <div className="aspect-video overflow-hidden border-t-12 border-(--awning)">
@@ -114,13 +145,13 @@ function ArticleShop({
             {keepTogether(article.title)}
           </Heading>
           <dl className="mt-4 mb-6 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-[0.9375rem] leading-snug">
-            <dt className="pane-muted">Lama</dt>
+            <dt className="pane-muted">{text.duration}</dt>
             <dd>{service.duration}</dd>
-            <dt className="pane-muted">Bahan</dt>
+            <dt className="pane-muted">{text.material}</dt>
             <dd>{service.material}</dd>
           </dl>
           <span className="mt-auto flex h-12 items-center justify-between rounded-full border border-transparent bg-neutral-900 px-5 font-medium text-white dark:border-white/20 dark:bg-white/10">
-            Baca
+            {text.read}
             <ArrowRight
               aria-hidden
               className="size-4.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
@@ -137,7 +168,15 @@ function ArticleShop({
  * Toko kosong di ujung deretan, untuk yang pertanyaannya belum terjawab di
  * artikel mana pun. Melebar mengisi sisa barisnya.
  */
-export function EmptyShop({ chatHref }: { chatHref: string }) {
+export function EmptyShop({
+  locale,
+  chatHref,
+}: {
+  locale: Locale
+  chatHref: string
+}) {
+  const text = TEXT[locale]
+
   return (
     <li className={cn("relative flex grow", shopWidth)}>
       <a
@@ -150,19 +189,17 @@ export function EmptyShop({ chatHref }: { chatHref: string }) {
           aria-hidden
           className="grid aspect-video max-h-52 place-items-center border-t-12 border-foreground/15 bg-foreground/8 font-heading text-2xl font-bold text-foreground/55 max-sm:hidden"
         >
-          Ruko kosong
+          {text.emptyShop}
         </span>
         <span className="shutter grid flex-1 place-items-center px-5 py-9">
           <span className="flex max-w-80 flex-col gap-2 rounded-2xl border border-white/80 bg-white/75 p-5 leading-snug text-neutral-900 shadow-lg shadow-black/15 backdrop-blur-md dark:border-white/20 dark:bg-neutral-900/70 dark:text-white">
             <span className="font-heading text-lg leading-snug font-bold tracking-tight">
-              Ada yang mau ditanyakan soal cetak?
+              {text.emptyTitle}
             </span>
-            <span className="text-[0.9375rem]">
-              Kirim pertanyaannya lewat WhatsApp.
-            </span>
+            <span className="text-[0.9375rem]">{text.emptyText}</span>
             <span className="mt-1 flex items-center gap-2 font-semibold text-[#0b6b35] underline-offset-4 group-hover:underline dark:text-[#4ce183]">
               <WhatsAppIcon className="size-5" />
-              Tanya lewat WhatsApp
+              {text.emptyLink}
             </span>
           </span>
         </span>
@@ -179,6 +216,7 @@ export function EmptyShop({ chatHref }: { chatHref: string }) {
 export function MoreArticles({ articles }: { articles: Article[] }) {
   const [first] = articles
   if (!first) return null
+  const text = TEXT[first.locale]
 
   return (
     <section
@@ -189,13 +227,13 @@ export function MoreArticles({ articles }: { articles: Article[] }) {
         id="artikel-lainnya"
         className="font-heading text-2xl font-bold tracking-tight sm:text-3xl"
       >
-        {articles.length > 1 ? "Artikel lainnya" : "Artikel lain"}
+        {articles.length > 1 ? text.moreArticles : text.anotherArticle}
       </h2>
       {articles.length > 1 ? (
         <ArticleStreet articles={articles} headingLevel="h3" className="mt-8" />
       ) : (
         <Link
-          href={articlePath(first.slug)}
+          href={articlePath(first)}
           data-light={first.sign.light}
           className={cn(
             "glass group mt-8 grid overflow-hidden rounded-3xl md:grid-cols-[1.15fr_1fr]",
@@ -216,13 +254,13 @@ export function MoreArticles({ articles }: { articles: Article[] }) {
               {keepTogether(first.title)}
             </h3>
             <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 leading-snug">
-              <dt className="text-muted-foreground">Lama</dt>
+              <dt className="text-muted-foreground">{text.duration}</dt>
               <dd>{first.service.duration}</dd>
-              <dt className="text-muted-foreground">Contoh</dt>
+              <dt className="text-muted-foreground">{text.examples}</dt>
               <dd>{first.service.examples}</dd>
             </dl>
             <span className="mt-6 inline-flex items-center gap-1.5 font-medium">
-              Baca artikelnya
+              {text.readArticle}
               <ArrowRight
                 aria-hidden
                 className="size-4.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"

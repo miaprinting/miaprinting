@@ -3,6 +3,7 @@
  * mundur di halaman artikel. Semua tanggal dihitung menurut kalender
  * perangkat pengunjung, tanpa jam.
  */
+import { INTL_LOCALE, type Locale } from "@/lib/i18n"
 
 /** Nilai isian tanggal ("2027-02-08") → `Date`, atau `null` bila kosong. */
 export function parseDateInput(value: string): Date | null {
@@ -43,13 +44,14 @@ export function daysBetween(from: Date, to: Date): number {
   return Math.round((end - start) / 86_400_000)
 }
 
-const longDate = new Intl.DateTimeFormat("id-ID", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-})
-
-/** Tanggal untuk ditampilkan, mis. "8 Februari 2027". */
-export function formatLongDate(date: Date): string {
-  return longDate.format(date)
+/**
+ * Tanggal untuk ditampilkan, mis. "8 Februari 2027", atau "8 February 2027"
+ * di halaman Inggris.
+ */
+export function formatLongDate(date: Date, locale: Locale): string {
+  return new Intl.DateTimeFormat(INTL_LOCALE[locale], {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date)
 }
