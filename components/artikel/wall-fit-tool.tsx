@@ -9,7 +9,7 @@
  * `LetterHeightTool`.
  */
 import { useId, useState } from "react"
-import { MessageSquarePlus } from "lucide-react"
+import { MessageSquarePlus } from "@/components/icons"
 
 import { DrawingPerson } from "@/components/artikel/drawing-person"
 import { useOrder } from "@/components/artikel/order-context"

@@ -8,7 +8,7 @@
 import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight } from "@/components/icons"
 
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
 import { articlePath, type Article } from "@/lib/articles"

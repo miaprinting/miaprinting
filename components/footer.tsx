@@ -8,7 +8,7 @@
 import type { ComponentProps } from "react"
 import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
-import { Clock, Mail, MapPin, Phone } from "lucide-react"
+import { Clock, Mail, MapPin, Phone } from "@/components/icons"
 
 import { CONTACT, formatAddress } from "@/lib/contact"
 import {
@@ -269,7 +269,17 @@ export function Footer({
 
           <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
             <p>
-              © {year} Mia Printing. {text.rights}
+              © {year} Mia Printing. {text.rights}{" "}
+              {/* Kredit yang diwajibkan lisensi ikon (lihat components/icons.tsx). */}
+              <a
+                href="https://www.flaticon.com/uicons"
+                target="_blank"
+                rel="noopener noreferrer"
+                lang="en"
+                className={linkClass}
+              >
+                Uicons by Flaticon
+              </a>
             </p>
             {/* Beranda setiap bahasa, dengan nama bahasanya sendiri. Tautan
                 biasa yang bisa dirayapi mesin pencari, melengkapi pilihan

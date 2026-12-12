@@ -8,7 +8,7 @@
 import type { ComponentProps, ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Star } from "lucide-react"
+import { Star } from "@/components/icons"
 
 import { QuickOrder } from "@/components/beranda/quick-order"
 import { ghostButtonClass } from "@/components/kontak/button-styles"
@@ -202,10 +202,6 @@ export function Hero({
             )}
           >
             {text.products}
-            <ArrowRight
-              aria-hidden
-              className="transition-transform group-hover/button:translate-x-0.5"
-            />
           </Link>
         </div>
 

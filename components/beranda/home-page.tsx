@@ -37,8 +37,8 @@ import {
   Store,
   TriangleAlert,
   Wrench,
-  type LucideIcon,
-} from "lucide-react"
+  type IconComponent,
+} from "@/components/icons"
 
 import { Hero } from "@/components/beranda/hero"
 import { PartnerSection } from "@/components/beranda/partner-section"
@@ -758,17 +758,17 @@ const TEXT = localized({
   },
 })
 
-/** Warna ikon empat janji layanan, mengikuti tinta CMYK. */
+/** Warna garis aksen & ikon empat janji layanan, mengikuti tinta CMYK. */
 const PROMISE_TONES = [
-  "bg-cyan-100 text-cyan-800",
-  "bg-fuchsia-100 text-fuchsia-800",
-  "bg-yellow-100 text-yellow-800",
-  "bg-neutral-200 text-neutral-800",
+  "border-cyan-600 [&>svg]:text-cyan-600",
+  "border-fuchsia-600 [&>svg]:text-fuchsia-600",
+  "border-yellow-600 [&>svg]:text-yellow-600",
+  "border-neutral-800 [&>svg]:text-neutral-800",
 ]
 
 /** Empat janji layanan di bawah hero. */
 function getPromises(locale: Locale): {
-  icon: LucideIcon
+  icon: IconComponent
   title: string
   text: string
 }[] {
@@ -1088,15 +1088,14 @@ export function HomePage({ locale }: { locale: Locale }) {
         </h2>
         <ul className="mx-auto grid w-full max-w-6xl gap-x-8 gap-y-6 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
           {getPromises(locale).map(({ icon: Icon, title, text: detail }, index) => (
-            <li key={title} className="flex items-start gap-4">
-              <span
-                className={cn(
-                  "flex size-11 shrink-0 items-center justify-center rounded-2xl",
-                  PROMISE_TONES[index]
-                )}
-              >
-                <Icon aria-hidden className="size-5" />
-              </span>
+            <li
+              key={title}
+              className={cn(
+                "flex flex-col gap-2.5 border-t-3 pt-4",
+                PROMISE_TONES[index]
+              )}
+            >
+              <Icon aria-hidden className="size-6" />
               <div>
                 <h3 className="font-semibold">{title}</h3>
                 <p className="mt-1 text-sm text-pretty text-neutral-600">

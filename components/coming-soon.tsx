@@ -6,7 +6,7 @@
  * komponen ini di `page.tsx` halaman tersebut.
  */
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight } from "@/components/icons"
 
 import { buttonVariants } from "@/components/ui/button"
 import { localized, type Locale } from "@/lib/i18n"

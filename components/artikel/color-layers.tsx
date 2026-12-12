@@ -9,7 +9,7 @@
  * menekan apa pun. Geseran dan pudarnya diatur `sign.css` (bagian 8).
  */
 import { useState, type CSSProperties, type ReactNode } from "react"
-import { Layers, UnfoldVertical } from "lucide-react"
+import { Layers, UnfoldVertical } from "@/components/icons"
 
 import {
   BlueSheet,

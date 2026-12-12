@@ -14,7 +14,7 @@
  * katalog dan fotonya tidak ikut masuk ke JavaScript browser.
  */
 import { useId, useState } from "react"
-import { ArrowRight, ChevronDown } from "lucide-react"
+import { ChevronDown } from "@/components/icons"
 
 import { whatsappButtonClass } from "@/components/kontak/button-styles"
 import { useLocale } from "@/components/locale-provider"
@@ -373,15 +373,11 @@ export function QuickOrder({
         rel="noopener noreferrer"
         className={cn(
           whatsappButtonClass,
-          "mt-5 h-13 w-full has-data-[icon=inline-end]:pr-6"
+          "mt-5 h-13 w-full"
         )}
       >
         <WhatsAppIcon className="size-5" />
         {text.send}
-        <ArrowRight
-          data-icon="inline-end"
-          className="transition-transform group-hover/button:translate-x-0.5"
-        />
       </a>
       <p className="mt-3 text-center text-xs text-white/55">
         {text.note}

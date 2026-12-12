@@ -15,8 +15,8 @@ import {
   FileText,
   Mail,
   Receipt,
-  type LucideIcon,
-} from "lucide-react"
+  type IconComponent,
+} from "@/components/icons"
 
 import {
   glassButtonClass,
@@ -226,7 +226,7 @@ const linkClass =
  * `wide`: kartu selebar dua kolom, untuk isi panjang seperti alamat email.
  */
 function getDocuments(locale: Locale): {
-  icon: LucideIcon
+  icon: IconComponent
   title: string
   detail: ReactNode
   wide?: boolean
@@ -389,9 +389,10 @@ export function PartnerSection({
                     wide && "sm:col-span-2"
                   )}
                 >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#2E3192] text-white">
-                    <Icon aria-hidden className="size-4.5" />
-                  </span>
+                  <Icon
+                    aria-hidden
+                    className="mt-0.5 size-5 shrink-0 text-muted-foreground"
+                  />
                   <div className="min-w-0">
                     <h3 className="font-semibold">{title}</h3>
                     <p className="mt-1 text-sm text-pretty text-muted-foreground">

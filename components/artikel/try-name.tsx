@@ -6,7 +6,7 @@
  * dengan sakelar di kepala artikel.
  */
 import { useId, useRef, useState, type CSSProperties } from "react"
-import { MessageSquarePlus } from "lucide-react"
+import { MessageSquarePlus } from "@/components/icons"
 
 import { LampSwitch } from "@/components/artikel/lamp-switch"
 import { useOrder } from "@/components/artikel/order-context"

@@ -9,7 +9,7 @@
  */
 import type { CSSProperties } from "react"
 import Link from "next/link"
-import { ChevronRight } from "lucide-react"
+import { ChevronRight } from "@/components/icons"
 
 import { AnnotatedPhoto } from "@/components/artikel/annotated-photo"
 import { LampSwitch } from "@/components/artikel/lamp-switch"

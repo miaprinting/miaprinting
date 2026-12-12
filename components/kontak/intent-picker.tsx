@@ -12,14 +12,13 @@
  */
 import { useState } from "react"
 import {
-  ArrowRight,
   Building,
   Ellipsis,
   Package,
   PenLine,
   Tag,
-  type LucideIcon,
-} from "lucide-react"
+  type IconComponent,
+} from "@/components/icons"
 
 import { whatsappButtonClass } from "@/components/kontak/button-styles"
 import { useLocale } from "@/components/locale-provider"
@@ -39,7 +38,7 @@ import { cn } from "@/lib/utils"
 type Intent = {
   id: string
   label: Localized
-  icon: LucideIcon
+  icon: IconComponent
   /**
    * Kalimat pembuka dan baris isian yang otomatis terisi di WhatsApp.
    * Isian dalam (kurung) adalah contoh untuk pelanggan.
@@ -474,15 +473,11 @@ export function IntentPicker({ className }: { className?: string }) {
         rel="noopener noreferrer"
         className={cn(
           whatsappButtonClass,
-          "mt-6 h-14 w-full has-data-[icon=inline-end]:pr-6"
+          "mt-6 h-14 w-full"
         )}
       >
         <WhatsAppIcon className="size-5.5" />
         {text.send}
-        <ArrowRight
-          data-icon="inline-end"
-          className="transition-transform group-hover/button:translate-x-0.5"
-        />
       </a>
 
       {/* Jalur cadangan, hanya tampil bila nomor telepon/email sudah diisi. */}

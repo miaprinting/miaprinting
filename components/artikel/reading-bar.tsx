@@ -15,7 +15,7 @@
  * Menggulir ke atas memunculkannya lagi.
  */
 import { useEffect, useRef, useState } from "react"
-import { List, X } from "lucide-react"
+import { List, X } from "@/components/icons"
 
 import { useLocale } from "@/components/locale-provider"
 import { WhatsAppIcon } from "@/components/whatsapp-icon"

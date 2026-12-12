@@ -11,7 +11,7 @@
  * `StickerCostDrawing`, `MaskingSteps`, `OrderForm`, `Schedule`.
  */
 import type { CSSProperties, ReactNode } from "react"
-import { CircleCheck } from "lucide-react"
+import { CircleCheck } from "@/components/icons"
 
 import {
   AnnotatedPhoto,

@@ -18,7 +18,7 @@ import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu as LanguageMenuParts } from "@base-ui/react/menu"
-import { Check, ChevronDown, Globe, Menu, X } from "lucide-react"
+import { Check, ChevronDown, Globe, Menu, X } from "@/components/icons"
 
 import { Button, buttonVariants } from "@/components/ui/button"
 import {

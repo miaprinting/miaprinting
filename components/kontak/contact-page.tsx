@@ -14,19 +14,18 @@
  */
 import type { Metadata } from "next"
 import {
-  ArrowRight,
   Camera,
   ChevronDown,
   Layers,
-  Lightbulb,
+  Signboard,
   Mail,
   MapPin,
   Phone,
   Printer,
   Shirt,
   Star,
-  type LucideIcon,
-} from "lucide-react"
+  type IconComponent,
+} from "@/components/icons"
 
 import {
   ghostButtonClass,
@@ -306,7 +305,7 @@ export function contactMetadata(locale: Locale): Metadata {
 const DIVISIONS: {
   name: Localized
   products: Localized
-  icon: LucideIcon
+  icon: IconComponent
   tone: string
 }[] = [
   {
@@ -327,7 +326,7 @@ const DIVISIONS: {
       ko: "현수막·도로변 현수막, X배너·롤업 배너, 스티커·라벨",
     },
     icon: Printer,
-    tone: "bg-cyan-400/15 text-cyan-300",
+    tone: "border-l-cyan-300 [&>svg]:text-cyan-300",
   },
   {
     name: {
@@ -347,7 +346,7 @@ const DIVISIONS: {
       ko: "브로슈어·전단지, 명함, 달력, 패키지, 책자·회사 소개서",
     },
     icon: Layers,
-    tone: "bg-fuchsia-400/15 text-fuchsia-300",
+    tone: "border-l-fuchsia-300 [&>svg]:text-fuchsia-300",
   },
   {
     name: {
@@ -367,7 +366,7 @@ const DIVISIONS: {
       ko: "티셔츠·유니폼, 에코백·판촉물",
     },
     icon: Shirt,
-    tone: "bg-yellow-400/15 text-yellow-300",
+    tone: "border-l-yellow-300 [&>svg]:text-yellow-300",
   },
   {
     name: {
@@ -386,8 +385,8 @@ const DIVISIONS: {
       ja: "電飾看板・立体文字、看板・ビルボード",
       ko: "라이트박스·입체 문자, 간판·옥외 광고판",
     },
-    icon: Lightbulb,
-    tone: "bg-white/10 text-white",
+    icon: Signboard,
+    tone: "border-l-white [&>svg]:text-white",
   },
 ]
 
@@ -499,16 +498,12 @@ export function ContactPage({ locale }: { locale: Locale }) {
             {DIVISIONS.map(({ name, products, icon: Icon, tone }) => (
               <article
                 key={name.id}
-                className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-md"
+                className={cn(
+                  "flex flex-col gap-4 rounded-3xl rounded-l-xl border border-l-3 border-white/10 bg-white/5 p-6 backdrop-blur-md",
+                  tone
+                )}
               >
-                <span
-                  className={cn(
-                    "flex size-12 items-center justify-center rounded-2xl",
-                    tone
-                  )}
-                >
-                  <Icon aria-hidden className="size-6" />
-                </span>
+                <Icon aria-hidden className="size-8" />
                 <div>
                   <h3 className="font-heading text-xl font-bold">
                     {name[locale]}
@@ -565,7 +560,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
 
               <article
                 aria-label={text.channels}
-                className="rounded-3xl border border-white/10 bg-white/5 p-2.5 backdrop-blur-md"
+                className="divide-y divide-white/10 rounded-3xl border border-white/10 bg-white/5 px-6 py-1 backdrop-blur-md"
               >
                 <ChannelRow
                   icon={Phone}
@@ -578,7 +573,6 @@ export function ContactPage({ locale }: { locale: Locale }) {
                   title={text.companyEmail}
                   detail={email ? text.emailDetail(email) : text.noEmail}
                   href={email ? emailHref(email) : null}
-                  tone="bg-fuchsia-400/15 text-fuchsia-300"
                 />
                 <ChannelRow
                   icon={Camera}
@@ -590,7 +584,6 @@ export function ContactPage({ locale }: { locale: Locale }) {
                   }
                   href={instagram ? instagramHref(instagram) : null}
                   external
-                  tone="bg-yellow-400/15 text-yellow-300"
                 />
               </article>
             </div>
@@ -706,7 +699,6 @@ function SectionHeading({
  * ada; bila datanya belum diisi, tampil sebagai teks biasa.
  *
  * @param external - Buka di tab baru (untuk situs luar seperti Instagram).
- * @param tone - Class warna latar & ikon.
  */
 function ChannelRow({
   icon: Icon,
@@ -714,40 +706,25 @@ function ChannelRow({
   detail,
   href,
   external = false,
-  tone = "bg-white/10 text-white",
 }: {
-  icon: LucideIcon
+  icon: IconComponent
   title: string
   detail: string
   href: string | null
   external?: boolean
-  tone?: string
 }) {
   const content = (
     <>
-      <span
-        className={cn(
-          "flex size-11 shrink-0 items-center justify-center rounded-xl",
-          tone
-        )}
-      >
-        <Icon aria-hidden className="size-5" />
-      </span>
+      <Icon aria-hidden className="size-4.5 shrink-0 text-muted-foreground" />
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="font-medium">{title}</span>
         <span className="text-sm text-pretty break-words text-muted-foreground">
           {detail}
         </span>
       </span>
-      {href && (
-        <ArrowRight
-          aria-hidden
-          className="size-4.5 shrink-0 text-muted-foreground transition-transform group-hover/row:translate-x-0.5"
-        />
-      )}
     </>
   )
-  const rowClass = "flex min-h-16 items-center gap-3.5 rounded-2xl px-3 py-2.5"
+  const rowClass = "flex min-h-16 items-center gap-4 py-3"
 
   if (!href) return <div className={rowClass}>{content}</div>
 
@@ -757,7 +734,7 @@ function ChannelRow({
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={cn(
         rowClass,
-        "group/row transition-colors outline-none hover:bg-white/5 focus-visible:ring-3 focus-visible:ring-ring/50"
+        "group/row rounded-sm outline-none hover:[&_.font-medium]:underline hover:[&_.font-medium]:underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
       )}
     >
       {content}

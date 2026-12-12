@@ -15,7 +15,7 @@
  * Client Component karena menyimpan status "alamat tersalin".
  */
 import { useState } from "react"
-import { Check, Copy, ExternalLink, Navigation } from "lucide-react"
+import { Check, Copy, ExternalLink, Navigation } from "@/components/icons"
 
 import {
   ghostButtonClass,

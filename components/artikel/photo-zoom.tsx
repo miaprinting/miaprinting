@@ -9,7 +9,7 @@
  */
 import { useRef, useState, type MouseEvent } from "react"
 import Image, { type StaticImageData } from "next/image"
-import { X, ZoomIn } from "lucide-react"
+import { X, ZoomIn } from "@/components/icons"
 
 import { useLocale } from "@/components/locale-provider"
 import { localized } from "@/lib/i18n"

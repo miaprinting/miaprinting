@@ -4,7 +4,7 @@
  * diteruskan, serta alamat dan jam buka.
  */
 import Link from "next/link"
-import { ArrowRight, Forward, MapPin, Navigation } from "lucide-react"
+import { ArrowRight, Forward, MapPin, Navigation } from "@/components/icons"
 
 import { glassButtonClass } from "@/components/artikel/styles"
 import { WallSeams } from "@/components/artikel/wall-seams"
