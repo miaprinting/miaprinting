@@ -246,28 +246,69 @@ itu dengan jumlah kunjungan di Vercel Analytics, dan tanyakan ke admin pertanyaa
 apa yang masih berulang. Pertanyaan yang berulang berarti belum terjawab di
 artikel. Tambahkan jawabannya, lalu isi `updatedAt`.
 
-## 9. Versi bahasa Inggris
+## 9. Versi bahasa lain
 
-Setiap artikel boleh punya terjemahan Inggris di `content/artikel/en/`, tampil di
-`/en/articles/<slug>`. Terjemahan boleh menyusul: selama belum ada, artikelnya
-hanya tampil di situs Indonesia.
+Setiap artikel boleh punya terjemahan Inggris, Melayu, Mandarin, Jepang, dan
+Korea, masing-masing di foldernya: `content/artikel/en/`, `ms/`, `zh/`, `ja/`,
+dan `ko/`. Terjemahan boleh menyusul: selama belum ada, artikelnya tidak tampil
+di situs bahasa itu.
 
 - Faktanya sama persis dengan versi Indonesia. Jangan menambah janji atau
-  menghapus fakta. Kalau versi Indonesia berubah, ubah juga versi Inggrisnya dan
-  `updatedAt` keduanya.
-- Salin file Inggris yang sudah ada, lalu isi `slug` Inggris (huruf kecil, ada
-  "tangerang"), `locale: "en"`, dan teksnya. Foto, angka penanda, `sign`, dan
-  `ogImage` sama dengan versi Indonesia; hanya teks penandanya yang diterjemahkan.
-- Pasangkan di `ARTICLE_SETS` (`lib/articles.ts`) sebagai `en`. Sitemap, tautan
-  `hreflang`, dan tombol ganti bahasa mengikuti otomatis.
-- Pilihan "Belum tahu" memakai `UNKNOWN.en`, dan gambar `CostDrawing`,
-  `PoleSignDrawing`, `StickerCostDrawing`, serta `MaskingSteps` diberi
-  `locale="en"`. Teks di dalam alat bantu lain mengikuti bahasa halaman sendiri.
-- `id` judul bagian ditulis dalam bahasa Inggris. Bagian cara pesan wajib
-  `how-to-order` (`ORDER_SECTION_ID` di `lib/order.ts`), karena alat bantu
-  menautkan ke sana.
-- Link ke artikel atau halaman lain memakai alamat Inggrisnya, mis.
-  `/en/articles/...` dan `/en/products#...`.
+  menghapus fakta. Kalau versi Indonesia berubah, ubah juga semua
+  terjemahannya dan `updatedAt` semuanya.
+- Salin file artikel yang sama dari folder bahasanya, lalu isi `slug`,
+  `locale`, dan teksnya. Slug Inggris dan Melayu memakai kata bahasanya (huruf
+  kecil, ada "tangerang"); slug Mandarin, Jepang, dan Korea sama dengan slug
+  Inggris. Foto, angka penanda, `sign`, dan `ogImage` sama dengan versi
+  Indonesia; hanya teks penandanya yang diterjemahkan.
+- Pasangkan di `ARTICLE_SETS` (`lib/articles.ts`) dengan kode bahasanya.
+  Sitemap, tautan `hreflang`, dan pilihan bahasa mengikuti otomatis.
+- Pilihan "Belum tahu" memakai `UNKNOWN.<kode>`, mis. `UNKNOWN.ja`, dan gambar
+  `CostDrawing`, `PoleSignDrawing`, `StickerCostDrawing`, serta `MaskingSteps`
+  diberi `locale` bahasanya. Teks di dalam alat bantu lain mengikuti bahasa
+  halaman sendiri.
+- `id` judul bagian ditulis dalam huruf Latin: bahasa Inggris untuk artikel
+  Inggris, Mandarin, Jepang, dan Korea; bahasa Melayu untuk artikel Melayu.
+  Bagian cara pesan wajib memakai id dari `ORDER_SECTION_ID` (`lib/order.ts`):
+  `how-to-order`, atau `cara-tempah` di artikel Melayu. Alat bantu menautkan
+  ke sana, dan judulnya harus sama dengan nama bagian di
+  `components/artikel/tool-status.tsx` (mis. "ご注文方法").
+- Judul artikel Mandarin dan Jepang dipisah dengan koma atau titik dua lebar
+  ("，" "："), supaya papan namanya tetap terbagi dua baris.
+- Isian pesan (`order.fields`) memakai `id` yang sama dengan artikel
+  Indonesianya, dan pilihan (`options`) dalam urutan yang sama. Dari situ
+  pesan WhatsApp Melayu, Mandarin, Jepang, dan Korea diberi terjemahan
+  Indonesia untuk admin.
+- Link ke artikel atau halaman lain memakai alamat bahasanya, mis.
+  `/ja/articles/...`, `/ms/artikel/...`, dan `/zh/products#...`.
+
+Istilah tetap di setiap bahasa:
+
+| Indonesia       | Inggris         | Melayu                     | Mandarin    | Jepang                 | Korea          |
+| --------------- | --------------- | -------------------------- | ----------- | ---------------------- | -------------- |
+| cutting sticker | cutting sticker | cutting sticker            | 刻字贴纸    | カッティングステッカー | 커팅 스티커    |
+| pole sign       | pole sign       | pole sign                  | 立柱招牌    | ポールサイン           | 폴사인         |
+| huruf timbul    | 3D letters      | huruf timbul               | 立体发光字  | 立体文字               | 입체 문자      |
+| rambu K3        | K3 safety signs | papan tanda keselamatan K3 | K3 安全标识 | 安全標識（K3）         | K3 안전 표지   |
+| admin           | admin           | admin                      | 客服        | 担当者                 | 담당자         |
+| Tangerang       | Tangerang       | Tangerang                  | 丹格朗      | タンゲラン             | 탕에랑         |
+
+Jangan pernah memakai padanan "stiker vinyl" untuk cutting sticker di bahasa
+apa pun. Nama klien dan nama tempat lain (Pasar Kemis, Optik Tangsel) tidak
+diterjemahkan.
+
+Gaya setiap bahasa sama lugasnya dengan versi Indonesia:
+
+- **Melayu**: bahasa Melayu Malaysia, bukan bahasa Indonesia. Pakai kosakata
+  Malaysia (kedai, tempah, saiz, hantar, syarikat, pejabat) dan "anda" dengan
+  huruf kecil.
+- **Mandarin**: aksara sederhana, tanda baca lebar (，。：“”《》), spasi di
+  antara huruf Han dan kata Latin.
+- **Jepang**: gaya sopan です/ます, tanda kutip 「」, tanpa spasi di antara huruf
+  Jepang dan kata Latin.
+- **Korea**: gaya sopan 합니다/해요, spasi di antara kata seperti biasa.
+
+### Versi bahasa Inggris
 
 Gayanya sama lugasnya, dalam bahasa Inggris yang sederhana. Tulis untuk pembaca
 yang bahasa Inggrisnya bukan bahasa ibu:

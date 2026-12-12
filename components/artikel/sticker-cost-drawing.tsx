@@ -13,8 +13,8 @@ import {
 import { localized, type Locale } from "@/lib/i18n"
 
 /** Teks di dalam gambar. Rambunya tetap dua bahasa, seperti di foto. */
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     door: "Pintu kaca toko dengan tulisan jam buka satu warna",
     open: "BUKA",
     hours: "08.00–20.00",
@@ -22,15 +22,47 @@ const TEXT = localized(
     shop: "toko",
     sign: "Rambu No Smoking Area tiga warna: merah, biru, dan putih",
   },
-  {
+  en: {
     door: "A shop's glass door with one-colour opening hours lettering",
     open: "OPEN",
     hours: "08:00–20:00",
     van: "A box van with a blue logo and the shop name in red on its side",
     shop: "shop",
     sign: "A three-colour No Smoking Area sign: red, blue and white",
-  }
-)
+  },
+  ms: {
+    door: "Pintu kaca kedai dengan tulisan waktu operasi satu warna",
+    open: "BUKA",
+    hours: "08.00–20.00",
+    van: "Van kotak dengan logo biru dan nama kedai berwarna merah di sisinya",
+    shop: "kedai",
+    sign: "Papan tanda No Smoking Area tiga warna: merah, biru dan putih",
+  },
+  zh: {
+    door: "店铺玻璃门上贴着单色的营业时间字样",
+    open: "OPEN",
+    hours: "08:00–20:00",
+    van: "厢式货车，侧面有蓝色标志和红色店名",
+    shop: "店铺",
+    sign: "三色 No Smoking Area 标识：红、蓝、白",
+  },
+  ja: {
+    door: "単色の営業時間の文字を貼った店舗のガラス扉",
+    open: "OPEN",
+    hours: "08:00–20:00",
+    van: "側面に青いロゴと赤い店名が入ったバン",
+    shop: "店舗",
+    sign: "赤・青・白の3色のNo Smoking Area標識",
+  },
+  ko: {
+    door: "한 가지 색으로 영업시간 글씨를 붙인 매장 유리문",
+    open: "OPEN",
+    hours: "08:00–20:00",
+    van: "옆면에 파란 로고와 빨간 상호가 있는 탑차",
+    shop: "매장",
+    sign: "빨강, 파랑, 흰색 3색 No Smoking Area 표지",
+  },
+})
 
 type Text = (typeof TEXT)["id"]
 

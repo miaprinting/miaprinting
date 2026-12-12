@@ -14,10 +14,14 @@ import { localized } from "@/lib/i18n"
 import { getShopTime, groupOpeningHours } from "@/lib/opening-hours"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  { empty: "Jam buka belum diisi", today: "Hari ini" },
-  { empty: "Opening hours not yet added", today: "Today" }
-)
+const TEXT = localized({
+  id: { empty: "Jam buka belum diisi", today: "Hari ini" },
+  en: { empty: "Opening hours not yet added", today: "Today" },
+  ms: { empty: "Waktu operasi belum diisi", today: "Hari ini" },
+  zh: { empty: "营业时间尚未填写", today: "今天" },
+  ja: { empty: "営業時間は未登録です", today: "本日" },
+  ko: { empty: "영업시간이 아직 등록되지 않았습니다", today: "오늘" },
+})
 
 /**
  * @param className - Class tambahan untuk daftar jam buka.

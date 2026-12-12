@@ -28,8 +28,8 @@ import {
 import { localized } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     chat: "Chat kami paling lambat",
     approve: "Harga disetujui paling lambat",
     weeks: (fastest: number, slowest: number) =>
@@ -40,7 +40,7 @@ const TEXT = localized(
     basis: (fastest: number, slowest: number) =>
       `Dihitung dari perkiraan ${fastest} sampai ${slowest} minggu sejak harga disetujui.`,
   },
-  {
+  en: {
     chat: "Chat with us by",
     approve: "Approve the price by",
     weeks: (fastest: number, slowest: number) =>
@@ -50,8 +50,49 @@ const TEXT = localized(
       `That is less than ${fastest} ${fastest === 1 ? "week" : "weeks"} away. Chat with us first and ask about the schedule.`,
     basis: (fastest: number, slowest: number) =>
       `Based on an estimate of ${fastest} to ${slowest} weeks from price approval.`,
-  }
-)
+  },
+  ms: {
+    chat: "Sembang dengan kami selewat-lewatnya",
+    approve: "Harga dipersetujui selewat-lewatnya",
+    weeks: (fastest: number, slowest: number) =>
+      `${fastest} hingga ${slowest} minggu`,
+    work: "Dibuat dan dipasang",
+    tooSoon: (fastest: number) =>
+      `Masanya kurang daripada ${fastest} minggu. Sembang dahulu dan tanya tentang jadualnya.`,
+    basis: (fastest: number, slowest: number) =>
+      `Dikira daripada anggaran ${fastest} hingga ${slowest} minggu sejak harga dipersetujui.`,
+  },
+  zh: {
+    chat: "最晚联系我们的日期",
+    approve: "最晚确认价格的日期",
+    weeks: (fastest: number, slowest: number) => `${fastest} 到 ${slowest} 周`,
+    work: "制作和安装",
+    tooSoon: (fastest: number) =>
+      `距离不到 ${fastest} 周。请先联系我们，问问工期。`,
+    basis: (fastest: number, slowest: number) =>
+      `按价格确认后约 ${fastest} 到 ${slowest} 周计算。`,
+  },
+  ja: {
+    chat: "ご連絡の期限",
+    approve: "価格承認の期限",
+    weeks: (fastest: number, slowest: number) => `${fastest}～${slowest}週間`,
+    work: "製作・設置",
+    tooSoon: (fastest: number) =>
+      `残り${fastest}週間を切っています。まずチャットで日程をご相談ください。`,
+    basis: (fastest: number, slowest: number) =>
+      `価格承認から約${fastest}～${slowest}週間として計算しています。`,
+  },
+  ko: {
+    chat: "연락 마감일",
+    approve: "가격 승인 마감일",
+    weeks: (fastest: number, slowest: number) => `${fastest}~${slowest}주`,
+    work: "제작 및 설치",
+    tooSoon: (fastest: number) =>
+      `남은 기간이 ${fastest}주가 안 됩니다. 먼저 채팅으로 일정을 문의해 주세요.`,
+    basis: (fastest: number, slowest: number) =>
+      `가격 승인 후 약 ${fastest}~${slowest}주를 기준으로 계산했습니다.`,
+  },
+})
 
 /** Contoh tanggal yang tampil pertama: sekian minggu setelah waktu terlama. */
 const EXAMPLE_MARGIN_WEEKS = 4

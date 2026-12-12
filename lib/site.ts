@@ -1,6 +1,6 @@
 /**
  * Data dasar situs untuk SEO: alamat situs, deskripsi, dan pembuat metadata
- * per halaman, dalam bahasa Indonesia dan Inggris.
+ * per halaman, dalam setiap bahasa situs.
  *
  * Dipakai root layout (metadata default), setiap halaman (lewat
  * `pageMetadata()`), `app/sitemap.ts`, `app/robots.ts`, dan data terstruktur
@@ -11,9 +11,9 @@ import type { Metadata } from "next"
 
 import { CONTACT } from "@/lib/contact"
 import {
+  HTML_LANG,
   LOCALES,
   OG_LOCALE,
-  otherLocale,
   type Locale,
   type Localized,
 } from "@/lib/i18n"
@@ -53,6 +53,10 @@ export const LOGO_PATH = "/logo.png"
 export const SITE_TITLE: Localized = {
   id: `${SITE_NAME} – Percetakan Digital, Offset & Sablon di Tangerang`,
   en: `${SITE_NAME} – Digital, Offset & Screen Printing in Tangerang`,
+  ms: `${SITE_NAME} – Cetakan Digital, Offset & Skrin di Tangerang`,
+  zh: `${SITE_NAME} – 印尼丹格朗的数码印刷、胶印与丝网印刷`,
+  ja: `${SITE_NAME} – タンゲランのデジタル印刷・オフセット印刷・シルク印刷`,
+  ko: `${SITE_NAME} – 탕에랑의 디지털·오프셋·실크스크린 인쇄`,
 }
 
 /**
@@ -63,6 +67,10 @@ export const SITE_TITLE: Localized = {
 export const SITE_DESCRIPTION: Localized = {
   id: "Percetakan di Pasar Kemis, Tangerang: digital printing, offset, sablon, dan reklame untuk perusahaan maupun personal, harga bersaing. Pesan lewat WhatsApp.",
   en: "Print shop in Pasar Kemis, Tangerang: digital printing, offset, screen printing and signage for companies and individuals. Order on WhatsApp.",
+  ms: "Kedai percetakan di Pasar Kemis, Tangerang, Indonesia: cetakan digital, offset, cetakan skrin dan papan tanda untuk syarikat dan individu. Tempah di WhatsApp.",
+  zh: "位于印尼丹格朗 Pasar Kemis 的印刷店：为企业和个人提供数码印刷、胶印、丝网印刷和招牌制作。通过 WhatsApp 下单。",
+  ja: "インドネシア・タンゲランのPasar Kemisにある印刷店です。企業・個人向けにデジタル印刷、オフセット印刷、シルクスクリーン印刷、看板製作を承ります。ご注文はWhatsAppで。",
+  ko: "인도네시아 탕에랑 Pasar Kemis의 인쇄소입니다. 기업과 개인을 위한 디지털 인쇄, 오프셋 인쇄, 실크스크린 인쇄, 간판 제작. 주문은 WhatsApp으로 받습니다.",
 }
 
 /**
@@ -70,7 +78,7 @@ export const SITE_DESCRIPTION: Localized = {
  * diberi `noindex` oleh `pageMetadata()` dan tidak masuk sitemap. Hapus
  * alamatnya dari daftar ini setelah halamannya selesai.
  */
-export const NOINDEX_PATHS: readonly string[] = [PAGES.about.id, PAGES.about.en]
+export const NOINDEX_PATHS: readonly string[] = Object.values(PAGES.about)
 
 /**
  * Gambar pratinjau saat link dibagikan (WhatsApp, Facebook, X), dari file
@@ -85,6 +93,10 @@ export function ogImage(locale: Locale) {
     alt: {
       id: "Mia Printing, percetakan digital printing, offset, sablon, dan reklame di Pasar Kemis, Tangerang",
       en: "Mia Printing, a digital printing, offset, screen printing and signage shop in Pasar Kemis, Tangerang",
+      ms: "Mia Printing, kedai cetakan digital, offset, cetakan skrin dan papan tanda di Pasar Kemis, Tangerang",
+      zh: "Mia Printing，丹格朗 Pasar Kemis 的数码印刷、胶印、丝网印刷和招牌店",
+      ja: "Mia Printing、タンゲランのPasar Kemisにあるデジタル印刷・オフセット印刷・シルクスクリーン印刷・看板の店",
+      ko: "Mia Printing, 탕에랑 Pasar Kemis의 디지털 인쇄·오프셋 인쇄·실크스크린 인쇄·간판 업체",
     }[locale],
   }
 }
@@ -94,15 +106,17 @@ export function baseOpenGraph(locale: Locale) {
   return {
     type: "website",
     locale: OG_LOCALE[locale],
-    alternateLocale: OG_LOCALE[otherLocale(locale)],
+    alternateLocale: LOCALES.filter((other) => other !== locale).map(
+      (other) => OG_LOCALE[other]
+    ),
     siteName: SITE_NAME,
   } satisfies Metadata["openGraph"]
 }
 
 /**
- * Tautan `hreflang` ke setiap versi bahasa halaman ini. `x-default` (untuk
- * pengunjung yang bahasanya bukan Indonesia maupun Inggris) menunjuk ke
- * versi Inggris bila ada.
+ * Tautan `hreflang` ke setiap versi bahasa halaman ini, dengan kode dari
+ * `HTML_LANG` (mis. `zh-Hans`). `x-default` (untuk pengunjung yang bahasanya
+ * tidak ada di situs) menunjuk ke versi Inggris bila ada.
  *
  * @param paths - Alamat halaman ini di setiap bahasa yang tersedia.
  */
@@ -112,7 +126,9 @@ export function languageAlternates(
   const available = LOCALES.filter((locale) => paths[locale])
   if (available.length < 2) return undefined
   return {
-    ...Object.fromEntries(available.map((locale) => [locale, paths[locale]!])),
+    ...Object.fromEntries(
+      available.map((locale) => [HTML_LANG[locale], paths[locale]!])
+    ),
     "x-default": (paths.en ?? paths.id)!,
   }
 }

@@ -25,8 +25,8 @@ import { orderTemplate } from "@/lib/order"
 import { getServiceLine, serviceLineHref } from "@/lib/service-lines"
 import { SITE_URL } from "@/lib/site"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     ask: "Tanya harga",
     forward: "Teruskan ringkasannya",
     products: (line: string) => `Lihat produk ${line}`,
@@ -35,7 +35,7 @@ const TEXT = localized(
     route: "Rute di Google Maps",
     map: "Lihat petanya",
   },
-  {
+  en: {
     ask: "Ask for a price",
     forward: "Forward the summary",
     products: (line: string) => `See ${line} products`,
@@ -43,8 +43,44 @@ const TEXT = localized(
     shop: (place: string) => `Our shop in ${place}`,
     route: "Directions on Google Maps",
     map: "See the map",
-  }
-)
+  },
+  ms: {
+    ask: "Tanya harga",
+    forward: "Kongsi ringkasannya",
+    products: (line: string) => `Lihat produk ${line}`,
+    facebook: "Kongsi ke Facebook",
+    shop: (place: string) => `Kedai kami di ${place}`,
+    route: "Arah di Google Maps",
+    map: "Lihat peta",
+  },
+  zh: {
+    ask: "询价",
+    forward: "转发摘要",
+    products: (line: string) => `查看${line}产品`,
+    facebook: "分享到 Facebook",
+    shop: (place: string) => `我们位于 ${place} 的门店`,
+    route: "在 Google 地图中查看路线",
+    map: "查看地图",
+  },
+  ja: {
+    ask: "見積もりを依頼",
+    forward: "要約を転送する",
+    products: (line: string) => `${line}の製品を見る`,
+    facebook: "Facebookでシェア",
+    shop: (place: string) => `${place}の店舗`,
+    route: "Googleマップで経路を見る",
+    map: "地図を見る",
+  },
+  ko: {
+    ask: "가격 문의",
+    forward: "요약 전달하기",
+    products: (line: string) => `${line} 제품 보기`,
+    facebook: "Facebook에 공유",
+    shop: (place: string) => `${place} 매장`,
+    route: "Google 지도에서 길찾기",
+    map: "지도 보기",
+  },
+})
 
 const textLinkClass =
   "inline-flex items-center gap-1.5 rounded-sm font-medium underline decoration-current/35 underline-offset-4 transition-colors outline-none hover:decoration-current focus-visible:ring-3 focus-visible:ring-cyan-600/45 dark:focus-visible:ring-cyan-300/45 [&_svg]:size-4"

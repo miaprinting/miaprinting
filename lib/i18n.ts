@@ -1,11 +1,17 @@
 /**
- * Bahasa situs: Indonesia (bawaan, di alamat tanpa awalan seperti `/produk`)
- * dan Inggris (di bawah `/en`, mis. `/en/products`).
+ * Bahasa situs: Indonesia (bawaan, di alamat tanpa awalan seperti `/produk`),
+ * lalu Inggris, Melayu, Mandarin, Jepang, dan Korea, masing-masing di bawah
+ * awalannya sendiri (`/en/products`, `/ms/produk`, `/zh/products`, ...).
  *
- * Setiap teks yang tampil ditulis dalam kedua bahasa, berdampingan, supaya
+ * Bahasa tambahannya dipilih dari negara yang paling sering membeli produk
+ * sejenis (cetakan, papan nama, kaos, kemasan) dari Indonesia: Malaysia,
+ * Tiongkok, Jepang, dan Korea Selatan. Pembeli di Singapura, Amerika
+ * Serikat, dan Filipina sudah terlayani versi Inggris.
+ *
+ * Setiap teks yang tampil ditulis dalam semua bahasa, berdampingan, supaya
  * yang mengubah satu bahasa langsung melihat terjemahannya:
  *   - data bersama di `lib/` memakai tipe `Localized`, mis.
- *     `title: { id: "Kartu Nama", en: "Business cards" }`;
+ *     `title: { id: "Kartu Nama", en: "Business cards", ms: "Kad nama", ... }`;
  *   - teks satu komponen disimpan di file komponennya lewat `localized()`.
  *
  * Bahasa halaman yang sedang tampil: Server Component menerimanya lewat prop
@@ -13,44 +19,88 @@
  * (`components/locale-provider.tsx`).
  */
 
-/** Kode bahasa. "en" sekaligus awalan alamat versi Inggris. */
-export type Locale = "id" | "en"
+/**
+ * Kode bahasa. Selain "id", kode ini sekaligus awalan alamat versinya, mis.
+ * `/ja` untuk versi Jepang.
+ */
+export type Locale = "id" | "en" | "ms" | "zh" | "ja" | "ko"
 
-/** Semua bahasa situs, bahasa bawaan lebih dulu. */
-export const LOCALES: readonly Locale[] = ["id", "en"]
+/**
+ * Semua bahasa situs, bahasa bawaan lebih dulu. Urutan ini juga urutan
+ * pilihan bahasa di Navbar dan Footer.
+ */
+export const LOCALES: readonly Locale[] = ["id", "en", "ms", "zh", "ja", "ko"]
 
-/** Satu nilai dalam kedua bahasa, mis. `{ id: "Kontak", en: "Contact" }`. */
+/** Satu nilai dalam setiap bahasa, mis. `{ id: "Kontak", en: "Contact", ... }`. */
 export type Localized<T = string> = Record<Locale, T>
 
 /**
- * Teks satu komponen dalam kedua bahasa. Versi Inggris wajib punya kunci dan
- * tipe yang sama dengan versi Indonesia, jadi teks yang lupa diterjemahkan
- * langsung ketahuan saat build.
+ * Teks satu komponen dalam setiap bahasa. Versi Indonesia menentukan kunci
+ * dan tipenya; bahasa lain wajib punya kunci dan tipe yang sama, jadi teks
+ * yang lupa diterjemahkan langsung ketahuan saat build.
  *
  * @example
- * const TEXT = localized({ close: "Tutup" }, { close: "Close" })
+ * const TEXT = localized({
+ *   id: { close: "Tutup" },
+ *   en: { close: "Close" },
+ *   ms: { close: "Tutup" },
+ *   zh: { close: "关闭" },
+ *   ja: { close: "閉じる" },
+ *   ko: { close: "닫기" },
+ * })
  * TEXT[locale].close // "Close" di halaman Inggris
  */
-export function localized<T>(id: T, en: NoInfer<T>): Localized<T> {
-  return { id, en }
+export function localized<T>(
+  texts: { id: T } & Record<Exclude<Locale, "id">, NoInfer<T>>
+): Localized<T> {
+  return texts
 }
 
-/** Bahasa yang satunya lagi, untuk tautan ganti bahasa. */
-export function otherLocale(locale: Locale): Locale {
-  return locale === "id" ? "en" : "id"
+/**
+ * Nilai atribut `lang` dan `hreflang`. Mandarin ditandai `zh-Hans` (aksara
+ * sederhana), yang dipakai di Tiongkok, Singapura, dan Malaysia. Kode yang
+ * benar juga membuat browser memilih bentuk huruf Han yang sesuai untuk
+ * Mandarin dan Jepang.
+ */
+export const HTML_LANG: Localized = {
+  id: "id",
+  en: "en",
+  ms: "ms",
+  zh: "zh-Hans",
+  ja: "ja",
+  ko: "ko",
 }
-
-/** Nilai atribut `lang` dan `hreflang`. */
-export const HTML_LANG: Localized = { id: "id", en: "en" }
 
 /**
  * Locale untuk format tanggal dan angka (`Intl`). Versi Inggris memakai gaya
  * Inggris Britania, sama dengan ejaannya: "11 December 2026", "1.9 m".
+ * Versi Melayu memakai gaya Malaysia: "11 Disember 2026".
  */
-export const INTL_LOCALE: Localized = { id: "id-ID", en: "en-GB" }
+export const INTL_LOCALE: Localized = {
+  id: "id-ID",
+  en: "en-GB",
+  ms: "ms-MY",
+  zh: "zh-CN",
+  ja: "ja-JP",
+  ko: "ko-KR",
+}
 
 /** Nilai `og:locale` untuk pratinjau link di media sosial. */
-export const OG_LOCALE: Localized = { id: "id_ID", en: "en_GB" }
+export const OG_LOCALE: Localized = {
+  id: "id_ID",
+  en: "en_GB",
+  ms: "ms_MY",
+  zh: "zh_CN",
+  ja: "ja_JP",
+  ko: "ko_KR",
+}
 
-/** Nama bahasa dalam bahasanya sendiri, untuk tautan ganti bahasa. */
-export const LANGUAGE_NAME: Localized = { id: "Indonesia", en: "English" }
+/** Nama bahasa dalam bahasanya sendiri, untuk pilihan bahasa. */
+export const LANGUAGE_NAME: Localized = {
+  id: "Indonesia",
+  en: "English",
+  ms: "Melayu",
+  zh: "简体中文",
+  ja: "日本語",
+  ko: "한국어",
+}

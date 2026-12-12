@@ -23,22 +23,50 @@ import type { TocItem } from "@/lib/articles"
 import { localized } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     toc: "Daftar isi",
     ask: "Tanya harga",
     contents: "Isi",
     inArticle: "Di artikel ini",
     close: "Tutup daftar isi",
   },
-  {
+  en: {
     toc: "Contents",
     ask: "Ask for a price",
     contents: "Contents",
     inArticle: "In this article",
     close: "Close contents",
-  }
-)
+  },
+  ms: {
+    toc: "Kandungan",
+    ask: "Tanya harga",
+    contents: "Kandungan",
+    inArticle: "Dalam artikel ini",
+    close: "Tutup kandungan",
+  },
+  zh: {
+    toc: "目录",
+    ask: "询价",
+    contents: "目录",
+    inArticle: "本文内容",
+    close: "关闭目录",
+  },
+  ja: {
+    toc: "目次",
+    ask: "見積もりを依頼",
+    contents: "目次",
+    inArticle: "この記事の内容",
+    close: "目次を閉じる",
+  },
+  ko: {
+    toc: "목차",
+    ask: "가격 문의",
+    contents: "목차",
+    inArticle: "이 아티클의 내용",
+    close: "목차 닫기",
+  },
+})
 
 /** Gulir sekecil ini (px) belum dianggap berganti arah. */
 const DIRECTION_THRESHOLD = 8

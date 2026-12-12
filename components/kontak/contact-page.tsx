@@ -52,8 +52,8 @@ import { LOCATION_ID, PAGES } from "@/lib/navigation"
 import { pageMetadata } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     metaTitle: "Kontak & Lokasi di Pasar Kemis, Tangerang",
     metaDescription:
       "Hubungi Mia Printing lewat WhatsApp, telepon, atau email, atau datang ke toko di Pasar Kemis, Tangerang. Minta harga, konsultasi desain, dan cek pesanan.",
@@ -93,7 +93,7 @@ const TEXT = localized(
     moreMessage: "saya mau bertanya.",
     chat: "Chat WhatsApp",
   },
-  {
+  en: {
     metaTitle: "Contact & Location in Pasar Kemis, Tangerang",
     metaDescription:
       "Contact Mia Printing on WhatsApp, by phone or email, or visit the shop in Pasar Kemis, Tangerang. Ask for a price, get design advice, check your order.",
@@ -133,8 +133,161 @@ const TEXT = localized(
       "Tell us what you need printed. Our admin will help you choose the material, size and printing method that suit it.",
     moreMessage: "I have a question.",
     chat: "Chat on WhatsApp",
-  }
-)
+  },
+  ms: {
+    metaTitle: "Hubungi & Lokasi di Pasar Kemis, Tangerang",
+    metaDescription:
+      "Hubungi Mia Printing melalui WhatsApp, telefon atau e-mel, atau kunjungi kedai di Pasar Kemis, Tangerang, Indonesia. Minta harga, nasihat reka bentuk, semak tempahan.",
+    eyebrow: "Hubungi",
+    title: "Apa yang Ingin Anda Cetak Hari Ini?",
+    lead: "Pilih keperluan anda dan mesej WhatsApp akan terisi dengan kemas.",
+    replies: (time: string) =>
+      ` Admin kami biasanya membalas dalam masa ${time} pada waktu bekerja.`,
+    rating: (value: string, count: string) =>
+      `${value} di Google · ${count} ulasan`,
+    call: "Telefon",
+    route: "Arah ke kedai",
+    divisionsTitle: "Terus ke bahagian yang betul",
+    divisionsText:
+      "Pilih lini perkhidmatan, dan mesej anda terus sampai kepada orang yang mengendalikannya.",
+    divisionMessage: (name: string) =>
+      `saya ingin bertanya tentang perkhidmatan ${name}.`,
+    divisionField: "Keperluan saya:",
+    divisionLabel: (name: string) =>
+      `Sembang dengan admin ${name} di WhatsApp`,
+    chatAdmin: "Sembang dengan admin",
+    locationTitle: "Kunjungi kedai",
+    locationText:
+      "Lihat contoh bahan, serahkan fail, atau ambil tempahan terus di kedai kami.",
+    hours: "Waktu operasi",
+    channels: "Saluran hubungan lain",
+    phone: "Telefon",
+    noPhone: "Nombor telefon belum diisi",
+    companyEmail: "E-mel syarikat",
+    emailDetail: (email: string) => `${email} · PO, sebut harga rasmi & invois`,
+    noEmail: "E-mel belum diisi",
+    instagramDetail: (username: string) => `@${username} · hasil cetakan terkini`,
+    noInstagram: "Akaun Instagram belum diisi",
+    faqTitle: "Sebelum bertanya",
+    moreTitle: "Masih ada soalan?",
+    moreText:
+      "Ceritakan keperluan cetakan anda. Admin kami akan membantu memilih bahan, saiz dan cara cetakan yang paling sesuai.",
+    moreMessage: "saya ingin bertanya.",
+    chat: "Sembang WhatsApp",
+  },
+  zh: {
+    metaTitle: "联系方式与位置：丹格朗 Pasar Kemis",
+    metaDescription:
+      "通过 WhatsApp、电话或电子邮件联系 Mia Printing，或到印尼丹格朗 Pasar Kemis 的门店。询价、设计咨询、查询订单。",
+    eyebrow: "联系我们",
+    title: "今天想印点什么？",
+    lead: "选择您的需求，WhatsApp 消息会自动整齐地填好。",
+    replies: (time: string) => `工作时间内，客服通常在约 ${time} 内回复。`,
+    rating: (value: string, count: string) =>
+      `Google 评分 ${value} · ${count} 条评价`,
+    call: "致电",
+    route: "到店路线",
+    divisionsTitle: "直接联系对应的部门",
+    divisionsText: "选择服务类别，您的消息会直接送到负责的同事手中。",
+    divisionMessage: (name: string) => `我想咨询${name}服务。`,
+    divisionField: "我的需求:",
+    divisionLabel: (name: string) => `通过 WhatsApp 联系${name}客服`,
+    chatAdmin: "联系客服",
+    locationTitle: "到店参观",
+    locationText: "到店查看材料样品、交付文件，或直接取货。",
+    hours: "营业时间",
+    channels: "其他联系方式",
+    phone: "电话",
+    noPhone: "电话号码尚未填写",
+    companyEmail: "企业邮箱",
+    emailDetail: (email: string) => `${email} · 采购单、正式报价和发票`,
+    noEmail: "电子邮箱尚未填写",
+    instagramDetail: (username: string) => `@${username} · 最新印刷作品`,
+    noInstagram: "Instagram 账号尚未填写",
+    faqTitle: "咨询之前",
+    moreTitle: "还有问题吗？",
+    moreText:
+      "告诉我们您的印刷需求，客服会帮您选择最合适的材料、尺寸和印刷方式。",
+    moreMessage: "我想咨询一下。",
+    chat: "WhatsApp 聊天",
+  },
+  ja: {
+    metaTitle: "お問い合わせ・アクセス（タンゲラン Pasar Kemis）",
+    metaDescription:
+      "Mia PrintingへはWhatsApp、電話、メールでお問い合わせいただけます。インドネシア・タンゲランのPasar Kemisの店舗へもどうぞ。見積もり、デザイン相談、注文確認。",
+    eyebrow: "お問い合わせ",
+    title: "今日は何を印刷しますか？",
+    lead: "ご用件を選ぶと、WhatsAppのメッセージがきれいに入力されます。",
+    replies: (time: string) =>
+      `営業時間内は、通常${time}ほどで担当者が返信します。`,
+    rating: (value: string, count: string) =>
+      `Google評価 ${value} · ${count}件のレビュー`,
+    call: "電話",
+    route: "店舗への経路",
+    divisionsTitle: "担当部門に直接連絡",
+    divisionsText: "サービスを選ぶと、メッセージが担当者に直接届きます。",
+    divisionMessage: (name: string) => `${name}について質問があります。`,
+    divisionField: "ご要望:",
+    divisionLabel: (name: string) => `${name}の担当者にWhatsAppでチャット`,
+    chatAdmin: "担当者とチャット",
+    locationTitle: "店舗へのご来店",
+    locationText:
+      "素材サンプルの確認、データのお渡し、商品の受け取りは店舗でもできます。",
+    hours: "営業時間",
+    channels: "その他の連絡方法",
+    phone: "電話",
+    noPhone: "電話番号は未登録です",
+    companyEmail: "法人向けメール",
+    emailDetail: (email: string) => `${email} · 発注書、正式な見積書、請求書`,
+    noEmail: "メールアドレスは未登録です",
+    instagramDetail: (username: string) => `@${username} · 最新の印刷事例`,
+    noInstagram: "Instagramアカウントは未登録です",
+    faqTitle: "お問い合わせの前に",
+    moreTitle: "ほかにご質問はありますか？",
+    moreText:
+      "印刷したいものをお聞かせください。担当者が最適な素材、サイズ、印刷方法をご提案します。",
+    moreMessage: "質問があります。",
+    chat: "WhatsAppでチャット",
+  },
+  ko: {
+    metaTitle: "연락처 및 위치 (탕에랑 Pasar Kemis)",
+    metaDescription:
+      "WhatsApp, 전화, 이메일로 Mia Printing에 연락하거나 인도네시아 탕에랑 Pasar Kemis 매장을 방문하세요. 견적 요청, 디자인 상담, 주문 확인.",
+    eyebrow: "연락처",
+    title: "오늘은 무엇을 인쇄하시겠어요?",
+    lead: "용건을 고르면 WhatsApp 메시지가 깔끔하게 작성됩니다.",
+    replies: (time: string) =>
+      ` 영업시간에는 보통 ${time} 안에 담당자가 답장합니다.`,
+    rating: (value: string, count: string) =>
+      `Google 평점 ${value} · 리뷰 ${count}개`,
+    call: "전화",
+    route: "매장 가는 길",
+    divisionsTitle: "담당 부서로 바로 연결",
+    divisionsText: "서비스를 고르면 메시지가 담당자에게 바로 전달됩니다.",
+    divisionMessage: (name: string) => `${name} 서비스에 대해 문의드립니다.`,
+    divisionField: "필요한 내용:",
+    divisionLabel: (name: string) => `${name} 담당자와 WhatsApp 채팅`,
+    chatAdmin: "담당자와 채팅",
+    locationTitle: "매장 방문",
+    locationText:
+      "매장에서 재료 샘플을 보고, 파일을 전달하고, 주문품을 받아 가실 수 있습니다.",
+    hours: "영업시간",
+    channels: "다른 연락 방법",
+    phone: "전화",
+    noPhone: "전화번호가 아직 등록되지 않았습니다",
+    companyEmail: "기업용 이메일",
+    emailDetail: (email: string) => `${email} · 발주서, 정식 견적서, 인보이스`,
+    noEmail: "이메일이 아직 등록되지 않았습니다",
+    instagramDetail: (username: string) => `@${username} · 최신 인쇄 작품`,
+    noInstagram: "Instagram 계정이 아직 등록되지 않았습니다",
+    faqTitle: "문의하기 전에",
+    moreTitle: "더 궁금한 점이 있으신가요?",
+    moreText:
+      "인쇄할 내용을 알려 주세요. 담당자가 알맞은 재료, 크기, 인쇄 방법을 골라 드립니다.",
+    moreMessage: "문의드립니다.",
+    chat: "WhatsApp 채팅",
+  },
+})
 
 /** Metadata halaman Kontak dalam satu bahasa. */
 export function contactMetadata(locale: Locale): Metadata {
@@ -157,37 +310,81 @@ const DIVISIONS: {
   tone: string
 }[] = [
   {
-    name: { id: "Digital Printing", en: "Digital Printing" },
+    name: {
+      id: "Digital Printing",
+      en: "Digital Printing",
+      ms: "Cetakan Digital",
+      zh: "数码印刷",
+      ja: "デジタル印刷",
+      ko: "디지털 인쇄",
+    },
     products: {
       id: "Spanduk & baliho, X-banner & roll up, stiker & label",
       en: "Banners & roadside banners, X-banners & roll-ups, stickers & labels",
+      ms: "Kain rentang & papan iklan tepi jalan, X-banner & roll up, pelekat & label",
+      zh: "横幅和路边广告、X展架和易拉宝、贴纸和标签",
+      ja: "横断幕・ロードサイド看板、Xバナー・ロールアップバナー、ステッカー・ラベル",
+      ko: "현수막·도로변 현수막, X배너·롤업 배너, 스티커·라벨",
     },
     icon: Printer,
     tone: "bg-cyan-400/15 text-cyan-300",
   },
   {
-    name: { id: "Offset", en: "Offset Printing" },
+    name: {
+      id: "Offset",
+      en: "Offset Printing",
+      ms: "Cetakan Offset",
+      zh: "胶印",
+      ja: "オフセット印刷",
+      ko: "오프셋 인쇄",
+    },
     products: {
       id: "Brosur & flyer, kartu nama, kalender, kemasan, buku & company profile",
       en: "Brochures & flyers, business cards, calendars, packaging, books & company profiles",
+      ms: "Brosur & risalah, kad nama, kalendar, pembungkusan, buku & profil syarikat",
+      zh: "宣传册和传单、名片、日历、包装、书籍和企业画册",
+      ja: "パンフレット・チラシ、名刺、カレンダー、パッケージ、冊子・会社案内",
+      ko: "브로슈어·전단지, 명함, 달력, 패키지, 책자·회사 소개서",
     },
     icon: Layers,
     tone: "bg-fuchsia-400/15 text-fuchsia-300",
   },
   {
-    name: { id: "Sablon", en: "Screen Printing" },
+    name: {
+      id: "Sablon",
+      en: "Screen Printing",
+      ms: "Cetakan Skrin",
+      zh: "丝网印刷",
+      ja: "シルクスクリーン印刷",
+      ko: "실크스크린 인쇄",
+    },
     products: {
       id: "Kaos & seragam, totebag & merchandise",
       en: "T-shirts & uniforms, tote bags & merchandise",
+      ms: "Baju-T & pakaian seragam, beg tote & cenderamata",
+      zh: "T 恤和制服、帆布袋和定制礼品",
+      ja: "Tシャツ・ユニフォーム、トートバッグ・ノベルティ",
+      ko: "티셔츠·유니폼, 에코백·판촉물",
     },
     icon: Shirt,
     tone: "bg-yellow-400/15 text-yellow-300",
   },
   {
-    name: { id: "Reklame", en: "Signage" },
+    name: {
+      id: "Reklame",
+      en: "Signage",
+      ms: "Papan Tanda",
+      zh: "招牌广告",
+      ja: "看板・サイン",
+      ko: "간판",
+    },
     products: {
       id: "Neon box & huruf timbul, papan nama & billboard",
       en: "Neon boxes & 3D letters, signboards & billboards",
+      ms: "Neon box & huruf timbul, papan tanda & papan iklan",
+      zh: "灯箱和立体发光字、招牌和户外广告牌",
+      ja: "電飾看板・立体文字、看板・ビルボード",
+      ko: "라이트박스·입체 문자, 간판·옥외 광고판",
     },
     icon: Lightbulb,
     tone: "bg-white/10 text-white",
@@ -322,9 +519,10 @@ export function ContactPage({ locale }: { locale: Locale }) {
                 </div>
                 <a
                   href={whatsappHref(
-                    whatsappMessage(locale, text.divisionMessage(name[locale]), [
-                      text.divisionField,
-                    ])
+                    whatsappMessage(locale, (lang) => ({
+                      opening: TEXT[lang].divisionMessage(name[lang]),
+                      fields: [TEXT[lang].divisionField],
+                    }))
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -441,7 +639,9 @@ export function ContactPage({ locale }: { locale: Locale }) {
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               <a
-                href={whatsappHref(whatsappMessage(locale, text.moreMessage))}
+                href={whatsappHref(
+                  whatsappMessage(locale, (lang) => TEXT[lang].moreMessage)
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={whatsappButtonClass}

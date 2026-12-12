@@ -13,13 +13,17 @@ import { localized } from "@/lib/i18n"
 import { lettersOf } from "@/lib/sign"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized<{ label: string; letters: (count: number) => string }>(
-  { label: "Nama perusahaan Anda", letters: () => "huruf" },
-  {
+const TEXT = localized<{ label: string; letters: (count: number) => string }>({
+  id: { label: "Nama perusahaan Anda", letters: () => "huruf" },
+  en: {
     label: "Your company name",
     letters: (count) => (count === 1 ? "letter" : "letters"),
-  }
-)
+  },
+  ms: { label: "Nama syarikat anda", letters: () => "huruf" },
+  zh: { label: "贵公司名称", letters: () => "个字" },
+  ja: { label: "御社の会社名", letters: () => "文字" },
+  ko: { label: "회사명", letters: () => "글자" },
+})
 
 /**
  * @param example - Nama yang dihitung selama isiannya kosong.

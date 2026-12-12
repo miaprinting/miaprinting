@@ -10,16 +10,19 @@
  */
 import { createContext, useContext, useState, type ReactNode } from "react"
 
-import { initialValues, type Order } from "@/lib/order"
+import { initialValues, type Order, type OrderExtra } from "@/lib/order"
 
 type OrderContextValue = {
   order: Order
   /** Isi setiap isian, menurut `id`-nya. */
   values: Record<string, string>
-  /** Baris tambahan dari alat bantu, menurut awal barisnya. */
-  extras: Record<string, string>
+  /**
+   * Baris tambahan dari alat bantu, menurut kuncinya (mis. `"distance"`).
+   * Disimpan sebagai fungsi bahasa, supaya pesan bisa diberi terjemahan.
+   */
+  extras: Record<string, OrderExtra>
   setValue: (id: string, value: string) => void
-  setExtra: (line: string, value: string) => void
+  setExtra: (key: string, extra: OrderExtra) => void
 }
 
 const OrderContext = createContext<OrderContextValue | null>(null)
@@ -32,7 +35,7 @@ export function OrderProvider({
   children: ReactNode
 }) {
   const [values, setValues] = useState(() => initialValues(order))
-  const [extras, setExtras] = useState<Record<string, string>>({})
+  const [extras, setExtras] = useState<Record<string, OrderExtra>>({})
 
   return (
     <OrderContext
@@ -42,8 +45,8 @@ export function OrderProvider({
         extras,
         setValue: (id, value) =>
           setValues((current) => ({ ...current, [id]: value })),
-        setExtra: (line, value) =>
-          setExtras((current) => ({ ...current, [line]: value })),
+        setExtra: (key, extra) =>
+          setExtras((current) => ({ ...current, [key]: extra })),
       }}
     >
       {children}

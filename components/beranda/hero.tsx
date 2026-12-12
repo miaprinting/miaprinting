@@ -22,8 +22,8 @@ import { cn } from "@/lib/utils"
 // placeholder blur, sehingga `width`/`height` tidak perlu ditulis manual.
 import heroBackground from "@/public/hero-background.webp"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     eyebrow: (area: string) => `Percetakan di ${area}`,
     title: <>Cetak spanduk, stiker, sampai kaos. Cukup chat dari HP.</>,
     lead: "Kirim file atau ide Anda lewat WhatsApp. Admin kami bantu memilih bahan dan ukuran, lalu mengirim harga. Pesanan siap diambil di toko.",
@@ -31,7 +31,7 @@ const TEXT = localized(
       `${value} di Google · ${count} ulasan`,
     products: "Lihat semua produk",
   },
-  {
+  en: {
     eyebrow: (area: string) => `Print shop in ${area}`,
     // "T-shirts" tidak boleh terpenggal di tanda hubungnya.
     title: (
@@ -45,8 +45,46 @@ const TEXT = localized(
     rating: (value: string, count: string) =>
       `${value} on Google · ${count} reviews`,
     products: "See all products",
-  }
-)
+  },
+  ms: {
+    eyebrow: (area: string) => `Kedai percetakan di ${area}`,
+    title: (
+      <>
+        Cetak kain rentang, pelekat, hingga{" "}
+        <span className="whitespace-nowrap">baju-T</span>. Cukup sembang dari
+        telefon.
+      </>
+    ),
+    lead: "Hantar fail atau idea anda melalui WhatsApp. Admin kami membantu memilih bahan dan saiz, kemudian menghantar harga. Tempahan sedia diambil di kedai.",
+    rating: (value: string, count: string) =>
+      `${value} di Google · ${count} ulasan`,
+    products: "Lihat semua produk",
+  },
+  zh: {
+    eyebrow: (area: string) => `${area} 的印刷店`,
+    title: <>横幅、贴纸、T 恤都能印。用手机聊天就能下单。</>,
+    lead: "通过 WhatsApp 发送文件或想法。客服会帮您选择材料和尺寸，然后报价。订单做好后到店自取。",
+    rating: (value: string, count: string) =>
+      `Google 评分 ${value} · ${count} 条评价`,
+    products: "查看全部产品",
+  },
+  ja: {
+    eyebrow: (area: string) => `${area}の印刷店`,
+    title: <>横断幕、ステッカー、Tシャツまで。スマホのチャットで注文できます。</>,
+    lead: "ファイルやアイデアをWhatsAppで送ってください。担当者が素材とサイズ選びをお手伝いし、見積もりをお送りします。ご注文の品は店舗でお受け取りいただけます。",
+    rating: (value: string, count: string) =>
+      `Google評価 ${value} · ${count}件のレビュー`,
+    products: "すべての製品を見る",
+  },
+  ko: {
+    eyebrow: (area: string) => `${area}의 인쇄소`,
+    title: <>현수막, 스티커, 티셔츠까지. 휴대폰으로 채팅만 하면 됩니다.</>,
+    lead: "WhatsApp으로 파일이나 아이디어를 보내 주세요. 담당자가 재료와 크기 선택을 도와드리고 견적을 보내 드립니다. 주문품은 매장에서 받아 가시면 됩니다.",
+    rating: (value: string, count: string) =>
+      `Google 평점 ${value} · 리뷰 ${count}개`,
+    products: "모든 제품 보기",
+  },
+})
 
 /**
  * Menerima semua props bawaan elemen `<section>`; `className` dari luar
@@ -66,6 +104,7 @@ export function Hero({
   const orderOptions = FEATURED_PRODUCTS.map(({ id, example }) => ({
     title: getProduct(id).title[locale],
     example: example[locale],
+    indonesian: getProduct(id).title.id,
   }))
 
   return (

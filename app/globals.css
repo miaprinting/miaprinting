@@ -165,4 +165,25 @@
   html {
     @apply font-sans;
   }
+  /* Halaman Mandarin, Jepang, dan Korea. Geist dan Comfortaa tidak punya
+     huruf Han, kana, atau Hangul, jadi browser memakai font sistem menurut
+     atribut `lang` (mis. Microsoft YaHei, Yu Gothic, Malgun Gothic). Jarak
+     huruf yang dirapatkan untuk huruf Latin membuat huruf-huruf itu
+     berdesakan, jadi `tracking-tight` & `tracking-tighter` dibuat normal. */
+  :root:is(:lang(zh), :lang(ja), :lang(ko)) {
+    --tracking-tight: 0em;
+    --tracking-tighter: 0em;
+  }
+  /* Bahasa Korea memisahkan kata dengan spasi; seperti lazimnya situs
+     Korea, baris hanya dipenggal di antara kata. */
+  :root:lang(ko) body {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  /* Bahasa Jepang tidak memakai spasi. `auto-phrase` (Chrome 119 ke atas)
+     memenggal judul di antara frasa, bukan di tengah kata seperti
+     "ステ/ッカー"; browser lain mengabaikannya. */
+  :root:lang(ja) :is(h1, h2, h3) {
+    word-break: auto-phrase;
+  }
 }

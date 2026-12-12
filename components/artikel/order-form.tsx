@@ -14,29 +14,68 @@ import { chipClass, inputClass, labelClass } from "@/components/artikel/styles"
 import { whatsappButtonClass } from "@/components/kontak/button-styles"
 import { useLocale } from "@/components/locale-provider"
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
-import { whatsappHref } from "@/lib/contact"
+import { NEEDS_INDONESIAN, whatsappHref } from "@/lib/contact"
 import { localized } from "@/lib/i18n"
 import { orderMessage, type OrderField } from "@/lib/order"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     title: "Isi yang sudah Anda tahu",
     files: (files = "Foto dan logonya") =>
       `Yang kosong boleh dilewati. ${files} dikirim setelah chat terbuka.`,
     message: "Pesan yang akan terkirim",
     send: "Kirim lewat WhatsApp",
     note: "Pesannya masih bisa diubah sebelum dikirim.",
+    translated: "",
   },
-  {
+  en: {
     title: "Fill in what you already know",
     files: (files = "the photos and logo") =>
       `You can skip anything you do not know yet. Send ${files} once the chat is open.`,
     message: "The message that will be sent",
     send: "Send on WhatsApp",
     note: "You can still edit the message before sending it.",
-  }
-)
+    translated: "",
+  },
+  ms: {
+    title: "Isi apa yang sudah anda tahu",
+    files: (files = "Foto dan logo") =>
+      `Yang kosong boleh dilangkau. ${files} dihantar selepas sembang dibuka.`,
+    message: "Mesej yang akan dihantar",
+    send: "Hantar melalui WhatsApp",
+    note: "Mesej masih boleh diubah sebelum dihantar.",
+    translated:
+      "Teks dalam [kurungan] ialah terjemahan bahasa Indonesia untuk admin kami.",
+  },
+  zh: {
+    title: "填写您已知道的信息",
+    files: (files = "照片和标志") =>
+      `不知道的可以先空着。聊天开始后再发送${files}。`,
+    message: "将要发送的消息",
+    send: "通过 WhatsApp 发送",
+    note: "发送前仍可修改消息。",
+    translated: "[方括号] 里是给我们客服看的印尼语翻译。",
+  },
+  ja: {
+    title: "わかっていることだけ入力",
+    files: (files = "写真やロゴ") =>
+      `わからない項目は空欄のままで大丈夫です。${files}はチャットが始まってから送ってください。`,
+    message: "送信されるメッセージ",
+    send: "WhatsAppで送信",
+    note: "送信前にメッセージを編集できます。",
+    translated: "[ ] 内は当店の担当者向けのインドネシア語訳です。",
+  },
+  ko: {
+    title: "아는 내용만 입력하세요",
+    files: (files = "사진과 로고") =>
+      `모르는 항목은 비워 두셔도 됩니다. 채팅이 열리면 ${files}도 보내 주세요.`,
+    message: "보낼 메시지",
+    send: "WhatsApp으로 보내기",
+    note: "보내기 전에 메시지를 수정할 수 있습니다.",
+    translated: "[ ] 안의 글은 저희 담당자를 위한 인도네시아어 번역입니다.",
+  },
+})
 
 export function OrderForm() {
   const locale = useLocale()
@@ -83,6 +122,11 @@ export function OrderForm() {
           </a>
           <p className="mt-3 text-center text-[0.9375rem] text-muted-foreground">
             {text.note}
+            {/* Bahasa yang belum tentu dibaca admin: pesannya disertai
+                terjemahan Indonesia dalam kurung siku (`NEEDS_INDONESIAN`). */}
+            {NEEDS_INDONESIAN[locale] && (
+              <span className="mt-1 block">{text.translated}</span>
+            )}
           </p>
         </div>
       </div>

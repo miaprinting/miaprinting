@@ -1,9 +1,10 @@
 /**
- * Root layout situs berbahasa Indonesia (semua alamat di luar `/en`).
+ * Root layout situs berbahasa Indonesia (semua alamat tanpa awalan bahasa).
  *
- * Situs punya dua root layout, satu per bahasa, supaya `<html lang>` selalu
- * benar: yang ini dan `app/(en)/layout.tsx`. Isinya sama-sama dari
- * `RootDocument` (`components/root-document.tsx`).
+ * Situs punya satu root layout per bahasa, supaya `<html lang>` selalu
+ * benar: yang ini, `app/(en)/layout.tsx`, `app/(ms)/layout.tsx`, dan
+ * seterusnya. Isinya sama-sama dari `RootDocument`
+ * (`components/root-document.tsx`).
  */
 import { RootDocument } from "@/components/root-document"
 import { rootMetadata } from "@/lib/site"

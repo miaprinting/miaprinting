@@ -33,8 +33,8 @@ import {
 import { localized, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     badge: "Untuk perusahaan, pabrik & instansi",
     title: "Siap jadi rekanan perusahaan",
     lead: "Dari kartu nama karyawan dan stiker rambu K3 sampai huruf timbul di lobi. Dokumen yang biasa diminta tim pengadaan siap kami kirim.",
@@ -65,7 +65,7 @@ const TEXT = localized(
     profile: "Company profile",
     profileLink: "Unduh PDF untuk pendaftaran vendor",
   },
-  {
+  en: {
     badge: "For companies, factories & institutions",
     title: "Ready to be your company's print vendor",
     lead: "From staff business cards and K3 safety sign stickers to 3D letters in the lobby. We can send the documents your procurement team usually asks for.",
@@ -95,8 +95,127 @@ const TEXT = localized(
     paymentTerms: "Payment terms",
     profile: "Company profile",
     profileLink: "Download the PDF for vendor registration",
-  }
-)
+  },
+  ms: {
+    badge: "Untuk syarikat, kilang & agensi",
+    title: "Sedia menjadi rakan cetakan syarikat anda",
+    lead: "Daripada kad nama kakitangan dan pelekat papan tanda keselamatan K3 hingga huruf timbul di lobi. Dokumen yang biasa diminta oleh pasukan perolehan sedia kami hantar.",
+    quote: "Minta sebut harga rasmi",
+    po: "Hantar PO melalui e-mel",
+    poSubject: "Permintaan sebut harga / PO – [nama syarikat]",
+    quoteOpening: "saya dari syarikat dan ingin meminta sebut harga rasmi.",
+    quoteFields: [
+      "Nama syarikat:",
+      "Keperluan:",
+      "Anggaran kuantiti:",
+      "Diperlukan pada:",
+      "Hantar sebut harga ke e-mel:",
+    ],
+    quotation: "Sebut harga rasmi (PDF)",
+    quotationDetail:
+      "Spesifikasi dan harga setiap item, sedia untuk dilampirkan pada permohonan dalaman.",
+    invoice: "Invois",
+    invoiceByEmail: "Dihantar melalui e-mel untuk proses pembayaran.",
+    invoiceSent: "Dihantar untuk proses pembayaran.",
+    poEmail: "PO melalui e-mel",
+    legal: "Pendaftaran perniagaan",
+    taxInvoice: "Invois cukai (faktur pajak)",
+    taxInvoiceDetail:
+      "Perniagaan berdaftar sebagai pengusaha kena cukai (PKP) di Indonesia; invois cukai dikeluarkan bersama invois.",
+    paymentTerms: "Terma pembayaran",
+    profile: "Profil syarikat",
+    profileLink: "Muat turun PDF untuk pendaftaran vendor",
+  },
+  zh: {
+    badge: "面向企业、工厂和机构",
+    title: "随时成为贵公司的印刷供应商",
+    lead: "从员工名片、K3 安全标识贴纸，到大堂里的立体发光字。采购部门常要的文件，我们都可以提供。",
+    quote: "索取正式报价",
+    po: "通过邮件发送采购单",
+    poSubject: "询价 / 采购单 – [公司名称]",
+    quoteOpening: "我代表公司，想索取正式报价。",
+    quoteFields: [
+      "公司名称:",
+      "需求:",
+      "预计数量:",
+      "需要日期:",
+      "报价发送至邮箱:",
+    ],
+    quotation: "正式报价单（PDF）",
+    quotationDetail: "列明每项规格和价格，可直接附在内部申请中。",
+    invoice: "发票",
+    invoiceByEmail: "通过邮件发送，用于付款流程。",
+    invoiceSent: "发送给您，用于付款流程。",
+    poEmail: "邮件发送采购单",
+    legal: "营业资质",
+    taxInvoice: "税务发票（faktur pajak）",
+    taxInvoiceDetail:
+      "我们是在印尼登记的应税企业（PKP），税务发票随发票一同开具。",
+    paymentTerms: "付款期限",
+    profile: "企业画册",
+    profileLink: "下载 PDF，用于供应商注册",
+  },
+  ja: {
+    badge: "企業・工場・団体の皆さまへ",
+    title: "法人の印刷パートナーとしてご利用ください",
+    lead: "社員の名刺や安全標識（K3）ステッカーから、ロビーの立体文字まで。購買部門でよく求められる書類もお送りできます。",
+    quote: "正式な見積書を依頼",
+    po: "メールで発注書を送る",
+    poSubject: "見積依頼 / 発注書 – [会社名]",
+    quoteOpening: "会社の者ですが、正式な見積書をお願いしたいです。",
+    quoteFields: [
+      "会社名:",
+      "ご要望:",
+      "おおよその数量:",
+      "必要な日:",
+      "見積書の送付先メール:",
+    ],
+    quotation: "正式な見積書（PDF）",
+    quotationDetail:
+      "品目ごとの仕様と価格を記載。社内稟議にそのまま添付できます。",
+    invoice: "請求書",
+    invoiceByEmail: "お支払い手続き用にメールでお送りします。",
+    invoiceSent: "お支払い手続き用にお送りします。",
+    poEmail: "メールでの発注書",
+    legal: "事業登録",
+    taxInvoice: "税務インボイス（faktur pajak）",
+    taxInvoiceDetail:
+      "インドネシアの課税事業者（PKP）として登録済みで、税務インボイスを請求書と一緒に発行します。",
+    paymentTerms: "支払条件",
+    profile: "会社案内",
+    profileLink: "取引先登録用のPDFをダウンロード",
+  },
+  ko: {
+    badge: "기업, 공장, 기관을 위한 서비스",
+    title: "기업의 인쇄 협력사가 되어 드립니다",
+    lead: "직원 명함과 K3 안전 표지 스티커부터 로비의 입체 문자까지. 구매팀에서 자주 요청하는 서류도 보내 드릴 수 있습니다.",
+    quote: "정식 견적 요청",
+    po: "이메일로 발주서 보내기",
+    poSubject: "견적 요청 / 발주서 – [회사명]",
+    quoteOpening: "회사에서 연락드리며, 정식 견적을 요청드립니다.",
+    quoteFields: [
+      "회사명:",
+      "필요한 내용:",
+      "예상 수량:",
+      "필요한 날짜:",
+      "견적서 받을 이메일:",
+    ],
+    quotation: "정식 견적서 (PDF)",
+    quotationDetail:
+      "품목별 사양과 가격이 적혀 있어 내부 결재에 바로 첨부할 수 있습니다.",
+    invoice: "인보이스",
+    invoiceByEmail: "결제 처리를 위해 이메일로 보내 드립니다.",
+    invoiceSent: "결제 처리를 위해 보내 드립니다.",
+    poEmail: "이메일 발주서",
+    legal: "사업자 등록",
+    taxInvoice: "세금계산서 (faktur pajak)",
+    taxInvoiceDetail:
+      "인도네시아 과세사업자(PKP)로 등록되어 있으며, 세금계산서를 인보이스와 함께 발행합니다.",
+    paymentTerms: "결제 조건",
+    profile: "회사 소개서",
+    profileLink: "협력사 등록용 PDF 다운로드",
+  },
+})
 
 /** Gaya link di atas latar navy. */
 const linkClass =
@@ -240,7 +359,10 @@ export function PartnerSection({
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href={whatsappHref(
-                    whatsappMessage(locale, text.quoteOpening, text.quoteFields)
+                    whatsappMessage(locale, (lang) => ({
+                      opening: TEXT[lang].quoteOpening,
+                      fields: TEXT[lang].quoteFields,
+                    }))
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

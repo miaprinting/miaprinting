@@ -1,5 +1,5 @@
 /**
- * Halaman Produk (`/produk` dan `/en/products`).
+ * Halaman Produk (`/produk`, `/en/products`, dan versi bahasa lainnya).
  *
  * Katalog produk cetak Mia Printing, dibagi per lini layanan (digital
  * printing, offset, sablon, reklame). Halaman ini menggantikan halaman
@@ -15,8 +15,8 @@ import { PAGES } from "@/lib/navigation"
 import { SERVICE_LINES } from "@/lib/service-lines"
 import { pageMetadata } from "@/lib/site"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     // Judul memuat nama produk yang paling sering dicari, bukan hanya "Produk".
     metaTitle: "Cetak Spanduk, Brosur, Kartu Nama & Sablon Kaos",
     metaDescription:
@@ -27,7 +27,7 @@ const TEXT = localized(
     ask: "Tanyakan ke admin kami",
     lines: "Lini layanan",
   },
-  {
+  en: {
     metaTitle: "Banner, Brochure, Business Card & T-shirt Printing",
     metaDescription:
       "Mia Printing products in Tangerang: banners, stickers, brochures, business cards, calendars, packaging, printed T-shirts, neon boxes and signboards.",
@@ -36,8 +36,48 @@ const TEXT = localized(
     lead: "From a single banner to thousands of brochures, handled by our four service lines. Cannot find what you are looking for?",
     ask: "Ask our admin",
     lines: "Service lines",
-  }
-)
+  },
+  ms: {
+    metaTitle: "Cetak Kain Rentang, Brosur, Kad Nama & Baju-T",
+    metaDescription:
+      "Produk cetakan Mia Printing di Tangerang, Indonesia: kain rentang, pelekat, brosur, kad nama, kalendar, pembungkusan, baju-T bercetak, neon box dan papan tanda.",
+    eyebrow: "Produk",
+    title: "Apa yang Boleh Kami Cetak?",
+    lead: "Daripada sehelai kain rentang hingga ribuan brosur, dikendalikan oleh empat lini perkhidmatan kami. Belum jumpa apa yang anda cari?",
+    ask: "Tanya admin kami",
+    lines: "Lini perkhidmatan",
+  },
+  zh: {
+    metaTitle: "横幅、宣传册、名片和 T 恤印刷",
+    metaDescription:
+      "Mia Printing（印尼丹格朗）的印刷产品：横幅、贴纸、宣传册、名片、日历、包装、T 恤印刷、灯箱和招牌。",
+    eyebrow: "产品",
+    title: "我们能印刷什么？",
+    lead: "从一张横幅到上千份宣传册，都由我们的四条服务线完成。没找到您想要的？",
+    ask: "问问我们的客服",
+    lines: "服务类别",
+  },
+  ja: {
+    metaTitle: "横断幕・パンフレット・名刺・Tシャツの印刷",
+    metaDescription:
+      "インドネシア・タンゲランのMia Printingの製品：横断幕、ステッカー、パンフレット、名刺、カレンダー、パッケージ、Tシャツプリント、電飾看板、看板。",
+    eyebrow: "製品",
+    title: "どんなものを印刷できますか？",
+    lead: "横断幕1枚からパンフレット数千部まで、4つのサービス部門で対応します。お探しのものが見つかりませんか？",
+    ask: "担当者に聞いてみる",
+    lines: "サービス部門",
+  },
+  ko: {
+    metaTitle: "현수막, 브로슈어, 명함, 티셔츠 인쇄",
+    metaDescription:
+      "인도네시아 탕에랑 Mia Printing의 인쇄 제품: 현수막, 스티커, 브로슈어, 명함, 달력, 패키지, 티셔츠 인쇄, 라이트박스, 간판.",
+    eyebrow: "제품",
+    title: "무엇을 인쇄할 수 있나요?",
+    lead: "현수막 한 장부터 브로슈어 수천 부까지, 네 개의 서비스 부문에서 작업합니다. 찾는 제품이 없으신가요?",
+    ask: "담당자에게 물어보세요",
+    lines: "서비스 부문",
+  },
+})
 
 /** Metadata halaman Produk dalam satu bahasa. */
 export function productsMetadata(locale: Locale): Metadata {

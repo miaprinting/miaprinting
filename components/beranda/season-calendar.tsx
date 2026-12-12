@@ -15,8 +15,8 @@ import { localized, type Locale } from "@/lib/i18n"
 import type { Season, upcomingSeasons } from "@/lib/seasons"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     eyebrow: "Musim cetak",
     title: "Pesan sebelum ramai",
     description:
@@ -26,14 +26,12 @@ const TEXT = localized(
     deadline: (date: string) => `Pesan paling lambat ${date}`,
     order: "Pesan",
     orderLabel: (title: string) => `Pesan untuk ${title} lewat WhatsApp`,
-    message: (season: Season) =>
-      whatsappMessage(
-        "id",
-        `saya mau pesan untuk ${season.title.id.toLowerCase()}.`,
-        ["Produk:", "Jumlah:", "Dibutuhkan tanggal:"]
-      ),
+    message: (season: Season) => ({
+      opening: `saya mau pesan untuk ${season.title.id.toLowerCase()}.`,
+      fields: ["Produk:", "Jumlah:", "Dibutuhkan tanggal:"],
+    }),
   },
-  {
+  en: {
     eyebrow: "Busy seasons",
     title: "Order before the rush",
     description:
@@ -44,15 +42,76 @@ const TEXT = localized(
     order: "Order",
     orderLabel: (title: string) => `Order for ${title} on WhatsApp`,
     // Nama momennya ditulis di baris sendiri, supaya huruf besarnya tetap.
-    message: (season: Season) =>
-      whatsappMessage("en", "I would like to order for an upcoming season.", [
+    message: (season: Season) => ({
+      opening: "I would like to order for an upcoming season.",
+      fields: [
         `Season: ${season.title.en}`,
         "Product:",
         "Quantity:",
         "Needed by:",
-      ]),
-  }
-)
+      ],
+    }),
+  },
+  ms: {
+    eyebrow: "Musim cetak",
+    title: "Tempah sebelum sibuk",
+    description:
+      "Masa yang membuatkan ramai orang mencetak. Tempah lebih awal supaya reka bentuk dan pengeluarannya tidak tergesa-gesa.",
+    now: "Sedang musim",
+    audience: "Untuk",
+    deadline: (date: string) => `Tempah selewat-lewatnya ${date}`,
+    order: "Tempah",
+    orderLabel: (title: string) => `Tempah untuk ${title} melalui WhatsApp`,
+    message: (season: Season) => ({
+      opening: `saya ingin menempah sempena ${season.title.ms}.`,
+      fields: ["Produk:", "Kuantiti:", "Diperlukan pada:"],
+    }),
+  },
+  zh: {
+    eyebrow: "印刷旺季",
+    title: "赶在旺季前下单",
+    description: "这些时候很多人都要印刷。提早下单，设计和生产都不必赶工。",
+    now: "正值旺季",
+    audience: "适合",
+    deadline: (date: string) => `最晚 ${date} 前下单`,
+    order: "下单",
+    orderLabel: (title: string) => `通过 WhatsApp 为${title}下单`,
+    message: (season: Season) => ({
+      opening: `我想为“${season.title.zh}”下单。`,
+      fields: ["产品:", "数量:", "需要日期:"],
+    }),
+  },
+  ja: {
+    eyebrow: "印刷の繁忙期",
+    title: "混み合う前にご注文を",
+    description:
+      "印刷のご注文が集中する時期です。デザインや制作に余裕を持てるよう、早めにご注文ください。",
+    now: "繁忙期",
+    audience: "対象",
+    deadline: (date: string) => `${date}までにご注文ください`,
+    order: "注文する",
+    orderLabel: (title: string) => `${title}に向けてWhatsAppで注文`,
+    message: (season: Season) => ({
+      opening: `「${season.title.ja}」に向けて注文したいです。`,
+      fields: ["製品:", "数量:", "必要な日:"],
+    }),
+  },
+  ko: {
+    eyebrow: "인쇄 성수기",
+    title: "붐비기 전에 주문하세요",
+    description:
+      "인쇄 주문이 몰리는 시기입니다. 디자인과 제작을 서두르지 않도록 미리 주문하세요.",
+    now: "지금 성수기",
+    audience: "대상",
+    deadline: (date: string) => `${date}까지 주문`,
+    order: "주문하기",
+    orderLabel: (title: string) => `WhatsApp으로 ${title} 주문`,
+    message: (season: Season) => ({
+      opening: `'${season.title.ko}' 시즌에 맞춰 주문하고 싶습니다.`,
+      fields: ["제품:", "수량:", "필요한 날짜:"],
+    }),
+  },
+})
 
 /**
  * @param locale - Bahasa halaman.
@@ -128,7 +187,9 @@ export function SeasonCalendar({
                   jarak minimum dari teks di atasnya. */}
               <div className="mt-auto pt-6">
                 <a
-                  href={whatsappHref(text.message(season))}
+                  href={whatsappHref(
+                    whatsappMessage(locale, (lang) => TEXT[lang].message(season))
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={text.orderLabel(season.title[locale])}

@@ -13,8 +13,8 @@ const SCALE = 22
 const GROUND = 200
 
 /** Judul dan tulisan di gambar. */
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     facadeTitle: "Cukup di fasad",
     poleTitle: "Pole sign terasa gunanya",
     facadeDrawing:
@@ -28,7 +28,7 @@ const TEXT = localized(
     tree: "Pohon",
     shop: "toko",
   },
-  {
+  en: {
     facadeTitle: "The facade is enough",
     poleTitle: "When a pole sign is worth it",
     facadeDrawing:
@@ -41,8 +41,64 @@ const TEXT = localized(
     facade: "Facade",
     tree: "Tree",
     shop: "shop",
-  }
-)
+  },
+  ms: {
+    facadeTitle: "Cukup di fasad",
+    poleTitle: "Bila pole sign berbaloi",
+    facadeDrawing:
+      "Pandangan sisi: orang lalu betul-betul di depan lot kedai dan terus nampak papan tanda di fasad",
+    poleDrawing:
+      "Pandangan sisi: papan tanda di fasad terlindung oleh pokok, pole sign dekat jalan tetap kelihatan",
+    facadeSign: "Papan tanda di fasad",
+    passerby: "Orang lalu",
+    poleSign: "Pole sign",
+    facade: "Fasad",
+    tree: "Pokok",
+    shop: "kedai",
+  },
+  zh: {
+    facadeTitle: "门面招牌就够了",
+    poleTitle: "立柱招牌派上用场时",
+    facadeDrawing:
+      "侧视图：行人正好从店铺前经过，一眼就能看到门面上的招牌",
+    poleDrawing:
+      "侧视图：门面上的招牌被树挡住，路边的立柱招牌依然看得见",
+    facadeSign: "门面招牌",
+    passerby: "行人",
+    poleSign: "立柱招牌",
+    facade: "门面",
+    tree: "树",
+    shop: "店铺",
+  },
+  ja: {
+    facadeTitle: "外壁の看板で十分な場合",
+    poleTitle: "ポールサインが役立つ場合",
+    facadeDrawing:
+      "横から見た図：人が店の目の前を通り、外壁の看板がすぐ目に入る",
+    poleDrawing:
+      "横から見た図：外壁の看板は木に隠れているが、道路沿いのポールサインは見える",
+    facadeSign: "外壁の看板",
+    passerby: "通行人",
+    poleSign: "ポールサイン",
+    facade: "外壁",
+    tree: "木",
+    shop: "店舗",
+  },
+  ko: {
+    facadeTitle: "외벽 간판으로 충분할 때",
+    poleTitle: "폴사인이 효과적일 때",
+    facadeDrawing:
+      "옆에서 본 모습: 사람들이 상가 바로 앞을 지나가며 외벽 간판을 바로 봅니다",
+    poleDrawing:
+      "옆에서 본 모습: 외벽 간판은 나무에 가려지지만 도로 가까이의 폴사인은 잘 보입니다",
+    facadeSign: "외벽 간판",
+    passerby: "행인",
+    poleSign: "폴사인",
+    facade: "외벽",
+    tree: "나무",
+    shop: "매장",
+  },
+})
 
 type Text = (typeof TEXT)["id"]
 

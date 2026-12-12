@@ -8,8 +8,8 @@
  *   - `LocalBusiness`: nama, logo, alamat, telepon, koordinat, jam buka
  *     toko, dan daftar lini layanan, untuk SEO lokal (Google Maps,
  *     "percetakan terdekat").
- * Kedua entitas memakai `@id` yang sama di halaman Indonesia dan Inggris,
- * karena situs dan tokonya memang sama; hanya teksnya yang mengikuti bahasa
+ * Kedua entitas memakai `@id` yang sama di halaman setiap bahasa, karena
+ * situs dan tokonya memang sama; hanya teksnya yang mengikuti bahasa
  * halaman.
  *
  * Semua data dibaca dari `lib/contact.ts` dan `lib/site.ts`. Hasilnya bisa
@@ -38,10 +38,14 @@ import {
 const WEBSITE_ID = `${SITE_URL}/#website`
 const BUSINESS_ID = `${SITE_URL}/#bisnis`
 
-const TEXT = localized(
-  { services: `Layanan ${SITE_NAME}`, home: "Beranda", articles: "Artikel" },
-  { services: `${SITE_NAME} services`, home: "Home", articles: "Articles" }
-)
+const TEXT = localized({
+  id: { services: `Layanan ${SITE_NAME}`, home: "Beranda", articles: "Artikel" },
+  en: { services: `${SITE_NAME} services`, home: "Home", articles: "Articles" },
+  ms: { services: `Perkhidmatan ${SITE_NAME}`, home: "Utama", articles: "Artikel" },
+  zh: { services: `${SITE_NAME} 服务`, home: "首页", articles: "文章" },
+  ja: { services: `${SITE_NAME}のサービス`, home: "ホーム", articles: "記事" },
+  ko: { services: `${SITE_NAME} 서비스`, home: "홈", articles: "아티클" },
+})
 
 /** URL absolut dari alamat relatif, mis. `/artikel/x` → `https://.../artikel/x`. */
 function absoluteUrl(path: string): string {

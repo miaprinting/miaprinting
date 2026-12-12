@@ -21,8 +21,8 @@ import { glassButtonClass } from "@/components/artikel/styles"
 import { useLocale } from "@/components/locale-provider"
 import { localized } from "@/lib/i18n"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     apart: "Pisahkan lagi",
     stack: "Tumpuk jadi satu",
     stacked:
@@ -31,7 +31,7 @@ const TEXT = localized(
       "Rambu No Smoking Area dipisah menjadi tiga lembar: stiker merah di atas, stiker biru di tengah, stiker putih di bawah",
     sheet: "1 lembar",
   },
-  {
+  en: {
     apart: "Separate them again",
     stack: "Stack them together",
     stacked:
@@ -39,8 +39,41 @@ const TEXT = localized(
     separated:
       "The No Smoking Area sign split into three sheets: red sticker on top, blue sticker in the middle, white sticker at the bottom",
     sheet: "1 sheet",
-  }
-)
+  },
+  ms: {
+    apart: "Pisahkan semula",
+    stack: "Tindih menjadi satu",
+    stacked:
+      "Papan tanda No Smoking Area yang sudah siap, merah dan biru di atas dasar putih",
+    separated:
+      "Papan tanda No Smoking Area dipisahkan kepada tiga helai: pelekat merah di atas, pelekat biru di tengah, pelekat putih di bawah",
+    sheet: "1 helai",
+  },
+  zh: {
+    apart: "再分开",
+    stack: "叠成一张",
+    stacked: "做好的 No Smoking Area 标识，白色底上有红色和蓝色",
+    separated:
+      "No Smoking Area 标识拆成三层：红色贴纸在上，蓝色贴纸在中间，白色贴纸在下",
+    sheet: "1 张",
+  },
+  ja: {
+    apart: "もう一度分ける",
+    stack: "重ねて1枚にする",
+    stacked: "完成したNo Smoking Areaの標識。白い下地に赤と青",
+    separated:
+      "No Smoking Areaの標識を3枚に分けたもの。上が赤、中央が青、下が白のステッカー",
+    sheet: "1枚",
+  },
+  ko: {
+    apart: "다시 나누기",
+    stack: "한 장으로 겹치기",
+    stacked: "완성된 No Smoking Area 표지, 흰색 바탕 위에 빨간색과 파란색",
+    separated:
+      "No Smoking Area 표지를 세 장으로 나눈 모습: 위는 빨간 스티커, 가운데는 파란 스티커, 아래는 흰 스티커",
+    sheet: "1장",
+  },
+})
 
 /** Ukuran bidang gambar, dalam satuan SVG. */
 const STAGE = { width: 620, height: 432 }

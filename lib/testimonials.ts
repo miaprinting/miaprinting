@@ -11,7 +11,7 @@ import type { Locale, Localized } from "@/lib/i18n"
 export type Testimonial = {
   /**
    * Kutipan, tanpa tanda kutip, persis seperti kata pelanggannya. Tidak
-   * diterjemahkan: di halaman Inggris kutipan tampil dalam bahasa aslinya.
+   * diterjemahkan: di halaman bahasa lain kutipan tampil dalam bahasa aslinya.
    */
   quote: string
   /** Bahasa kutipannya. Bawaannya "id". */

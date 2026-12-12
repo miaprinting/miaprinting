@@ -29,35 +29,106 @@ export const DAY_LABELS: Localized<Record<Day, string>> = {
     sabtu: "Saturday",
     minggu: "Sunday",
   },
+  ms: {
+    senin: "Isnin",
+    selasa: "Selasa",
+    rabu: "Rabu",
+    kamis: "Khamis",
+    jumat: "Jumaat",
+    sabtu: "Sabtu",
+    minggu: "Ahad",
+  },
+  zh: {
+    senin: "周一",
+    selasa: "周二",
+    rabu: "周三",
+    kamis: "周四",
+    jumat: "周五",
+    sabtu: "周六",
+    minggu: "周日",
+  },
+  ja: {
+    senin: "月曜日",
+    selasa: "火曜日",
+    rabu: "水曜日",
+    kamis: "木曜日",
+    jumat: "金曜日",
+    sabtu: "土曜日",
+    minggu: "日曜日",
+  },
+  ko: {
+    senin: "월요일",
+    selasa: "화요일",
+    rabu: "수요일",
+    kamis: "목요일",
+    jumat: "금요일",
+    sabtu: "토요일",
+    minggu: "일요일",
+  },
 }
 
 /** Nama hari versi schema.org, untuk data terstruktur (JSON-LD). */
 export const SCHEMA_ORG_DAYS: Record<Day, string> = DAY_LABELS.en
 
 /** Teks status jam buka. */
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     closed: "Tutup",
     openNow: (close: string) => `Buka sekarang · tutup pukul ${close}`,
     opensToday: (open: string) => `Tutup · buka hari ini pukul ${open}`,
     opensOn: (when: string, open: string) => `Tutup · buka ${when} pukul ${open}`,
     tomorrow: "besok",
   },
-  {
+  en: {
     closed: "Closed",
     openNow: (close: string) => `Open now · closes at ${close}`,
     opensToday: (open: string) => `Closed · opens today at ${open}`,
     opensOn: (when: string, open: string) => `Closed · opens ${when} at ${open}`,
     tomorrow: "tomorrow",
-  }
-)
+  },
+  ms: {
+    closed: "Tutup",
+    openNow: (close: string) => `Buka sekarang · tutup pukul ${close}`,
+    opensToday: (open: string) => `Tutup · buka hari ini pukul ${open}`,
+    opensOn: (when: string, open: string) => `Tutup · buka ${when} pukul ${open}`,
+    tomorrow: "esok",
+  },
+  zh: {
+    closed: "休息",
+    openNow: (close: string) => `营业中 · ${close} 打烊`,
+    opensToday: (open: string) => `休息中 · 今天 ${open} 开门`,
+    opensOn: (when: string, open: string) => `休息中 · ${when} ${open} 开门`,
+    tomorrow: "明天",
+  },
+  ja: {
+    closed: "休業",
+    openNow: (close: string) => `営業中・${close}まで`,
+    opensToday: (open: string) => `営業時間外・本日${open}から`,
+    opensOn: (when: string, open: string) => `営業時間外・${when} ${open}から`,
+    tomorrow: "明日",
+  },
+  ko: {
+    closed: "휴무",
+    openNow: (close: string) => `영업 중 · ${close} 마감`,
+    opensToday: (open: string) => `영업 전 · 오늘 ${open} 오픈`,
+    opensOn: (when: string, open: string) => `영업 종료 · ${when} ${open} 오픈`,
+    tomorrow: "내일",
+  },
+})
 
-/**
- * Jam untuk ditampilkan: "08.00" (penulisan yang lazim di Indonesia) atau
- * "08:00" di halaman Inggris.
- */
+/** Pemisah jam dan menit: titik di Indonesia dan Malaysia, titik dua di tempat lain. */
+const TIME_SEPARATOR: Localized = {
+  id: ".",
+  en: ":",
+  ms: ".",
+  zh: ":",
+  ja: ":",
+  ko: ":",
+}
+
+/** Jam untuk ditampilkan: "08.00" di halaman Indonesia, "08:00" di halaman Inggris. */
 export function formatTime(time: string, locale: Locale): string {
-  return locale === "id" ? time.replace(":", ".") : time
+  return time.replace(":", TIME_SEPARATOR[locale])
 }
 
 /** "HH:MM" → jumlah menit sejak tengah malam. */

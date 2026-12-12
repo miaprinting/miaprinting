@@ -24,8 +24,8 @@ import { PAGES } from "@/lib/navigation"
 import { orderTemplate } from "@/lib/order"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     subject: "Di foto",
     material: "Bahan",
     updated: "Diperbarui",
@@ -33,15 +33,47 @@ const TEXT = localized(
     home: "Beranda",
     articles: "Artikel",
   },
-  {
+  en: {
     subject: "In the photo",
     material: "Material",
     updated: "Updated",
     ask: "Ask for a price",
     home: "Home",
     articles: "Articles",
-  }
-)
+  },
+  ms: {
+    subject: "Dalam foto",
+    material: "Bahan",
+    updated: "Dikemas kini",
+    ask: "Tanya harga",
+    home: "Utama",
+    articles: "Artikel",
+  },
+  zh: {
+    subject: "照片中",
+    material: "材料",
+    updated: "更新于",
+    ask: "询价",
+    home: "首页",
+    articles: "文章",
+  },
+  ja: {
+    subject: "写真",
+    material: "素材",
+    updated: "更新",
+    ask: "見積もりを依頼",
+    home: "ホーム",
+    articles: "記事",
+  },
+  ko: {
+    subject: "사진 속",
+    material: "재료",
+    updated: "업데이트",
+    ask: "가격 문의",
+    home: "홈",
+    articles: "아티클",
+  },
+})
 
 export function ArticleHeader({ article }: { article: Article }) {
   const { answers, hero, service, locale } = article

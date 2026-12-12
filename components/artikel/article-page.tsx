@@ -36,18 +36,38 @@ import { getArticleJsonLd } from "@/lib/structured-data"
 /** `id` penanda akhir isi artikel, dibaca `ReadingBar`. */
 const END_ID = "akhir-artikel"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     team: `Tim ${CONTACT.name}`,
     published: "Terbit",
     reading: (minutes: number) => `${minutes} menit baca`,
   },
-  {
+  en: {
     team: `${CONTACT.name} team`,
     published: "Published",
     reading: (minutes: number) => `${minutes} min read`,
-  }
-)
+  },
+  ms: {
+    team: `Pasukan ${CONTACT.name}`,
+    published: "Diterbitkan",
+    reading: (minutes: number) => `${minutes} minit bacaan`,
+  },
+  zh: {
+    team: `${CONTACT.name} 团队`,
+    published: "发布于",
+    reading: (minutes: number) => `阅读约 ${minutes} 分钟`,
+  },
+  ja: {
+    team: `${CONTACT.name} チーム`,
+    published: "公開",
+    reading: (minutes: number) => `${minutes}分で読めます`,
+  },
+  ko: {
+    team: `${CONTACT.name} 팀`,
+    published: "게시",
+    reading: (minutes: number) => `${minutes}분 분량`,
+  },
+})
 
 /**
  * Metadata halaman artikel: judul & deskripsi dari data artikel, tautan ke

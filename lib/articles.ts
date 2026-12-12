@@ -2,10 +2,10 @@
  * Daftar artikel situs dan fungsi bantunya.
  *
  * Setiap artikel ditulis di satu file `content/artikel/<slug>.tsx` yang
- * mengekspor objek `article` (data + isi), dan terjemahan Inggrisnya di
- * `content/artikel/en/<slug-inggris>.tsx`. File ini hanya mengumpulkannya,
- * sehingga halaman daftar artikel, halaman artikel, sitemap, dan data
- * terstruktur selalu membaca daftar yang sama.
+ * mengekspor objek `article` (data + isi), dan terjemahannya di folder
+ * bahasanya: `content/artikel/en/`, `ms/`, `zh/`, `ja/`, dan `ko/`. File ini
+ * hanya mengumpulkannya, sehingga halaman daftar artikel, halaman artikel,
+ * sitemap, dan data terstruktur selalu membaca daftar yang sama.
  *
  * Menambah artikel baru:
  *   1. Baca `content/artikel/PANDUAN.md`, lalu kumpulkan faktanya dari
@@ -16,16 +16,17 @@
  *   3. Salin `content/artikel/jasa-papan-nama-toko-tangerang.tsx` menjadi
  *      `<slug>.tsx`, lalu ganti data dan isinya.
  *   4. Daftarkan di `ARTICLE_SETS` di bawah.
- *   5. Terjemahan Inggrisnya boleh menyusul: salin
- *      `content/artikel/en/shop-signs-tangerang.tsx`, ikuti bagian "Versi
- *      bahasa Inggris" di PANDUAN.md, lalu isi `en` di `ARTICLE_SETS`.
- *      Selama `en` kosong, artikelnya hanya tampil di situs Indonesia.
+ *   5. Terjemahannya boleh menyusul: salin artikel yang sama dari folder
+ *      bahasanya (mis. `content/artikel/ja/shop-signs-tangerang.tsx`), ikuti
+ *      bagian "Versi bahasa lain" di PANDUAN.md, lalu isi bahasanya di
+ *      `ARTICLE_SETS`. Selama kosong, artikelnya tidak tampil di situs
+ *      bahasa itu.
  */
 import type { ComponentType } from "react"
 import type { StaticImageData } from "next/image"
 
 import type { PhotoPoint } from "@/components/artikel/annotated-photo"
-import { CONTACT } from "@/lib/contact"
+import { CONTACT, NEEDS_INDONESIAN } from "@/lib/contact"
 import {
   INTL_LOCALE,
   LOCALES,
@@ -45,6 +46,18 @@ import { article as jasaPapanNamaToko } from "@/content/artikel/jasa-papan-nama-
 import { article as ledLetters } from "@/content/artikel/en/3d-led-letters-tangerang"
 import { article as cuttingSticker } from "@/content/artikel/en/cutting-sticker-tangerang"
 import { article as shopSigns } from "@/content/artikel/en/shop-signs-tangerang"
+import { article as jaLedLetters } from "@/content/artikel/ja/3d-led-letters-tangerang"
+import { article as jaCuttingSticker } from "@/content/artikel/ja/cutting-sticker-tangerang"
+import { article as jaShopSigns } from "@/content/artikel/ja/shop-signs-tangerang"
+import { article as koLedLetters } from "@/content/artikel/ko/3d-led-letters-tangerang"
+import { article as koCuttingSticker } from "@/content/artikel/ko/cutting-sticker-tangerang"
+import { article as koShopSigns } from "@/content/artikel/ko/shop-signs-tangerang"
+import { article as msCuttingSticker } from "@/content/artikel/ms/cutting-sticker-tangerang"
+import { article as msHurufTimbul } from "@/content/artikel/ms/huruf-timbul-led-tangerang"
+import { article as msPapanTanda } from "@/content/artikel/ms/papan-tanda-kedai-tangerang"
+import { article as zhLedLetters } from "@/content/artikel/zh/3d-led-letters-tangerang"
+import { article as zhCuttingSticker } from "@/content/artikel/zh/cutting-sticker-tangerang"
+import { article as zhShopSigns } from "@/content/artikel/zh/shop-signs-tangerang"
 
 /** Satu entri daftar isi artikel: `id` heading `<h2>` dan judulnya. */
 export type TocItem = { id: string; title: string }
@@ -64,16 +77,31 @@ export type ArticleCategory = "layanan" | "studi-kasus" | "tips"
 
 /** Nama jenis artikel di setiap bahasa. */
 const CATEGORY_LABEL: Record<ArticleCategory, Localized> = {
-  layanan: { id: "Layanan", en: "Services" },
-  "studi-kasus": { id: "Studi Kasus", en: "Case studies" },
-  tips: { id: "Tips", en: "Tips" },
+  layanan: {
+    id: "Layanan",
+    en: "Services",
+    ms: "Perkhidmatan",
+    zh: "服务",
+    ja: "サービス",
+    ko: "서비스",
+  },
+  "studi-kasus": {
+    id: "Studi Kasus",
+    en: "Case studies",
+    ms: "Kajian kes",
+    zh: "案例",
+    ja: "事例",
+    ko: "사례",
+  },
+  tips: { id: "Tips", en: "Tips", ms: "Tip", zh: "小贴士", ja: "ヒント", ko: "팁" },
 }
 
 /** Satu artikel. */
 export type Article = {
   /**
-   * Bagian akhir alamat: `/artikel/<slug>` atau `/en/articles/<slug>`. Huruf
-   * kecil, kata dipisah "-".
+   * Bagian akhir alamat: `/artikel/<slug>`, `/en/articles/<slug>`, dan
+   * seterusnya. Huruf kecil Latin, kata dipisah "-"; artikel Mandarin,
+   * Jepang, dan Korea memakai slug Inggris.
    */
   slug: string
   /** Bahasa artikel ini. */
@@ -164,15 +192,47 @@ export type Article = {
 }
 
 /**
- * Setiap artikel beserta terjemahan Inggrisnya (bila sudah ada). Urutan di
- * sini menentukan urutan artikel yang tanggal terbitnya sama, jadi taruh
- * artikel baru paling depan.
+ * Setiap artikel beserta terjemahannya (bila sudah ada). Urutan di sini
+ * menentukan urutan artikel yang tanggal terbitnya sama, jadi taruh artikel
+ * baru paling depan.
  */
-const ARTICLE_SETS: { id: Article; en?: Article }[] = [
-  { id: jasaCuttingSticker, en: cuttingSticker },
-  { id: jasaPapanNamaToko, en: shopSigns },
-  { id: jasaHurufTimbul, en: ledLetters },
+const ARTICLE_SETS: ({ id: Article } & Partial<
+  Record<Exclude<Locale, "id">, Article>
+>)[] = [
+  {
+    id: jasaCuttingSticker,
+    en: cuttingSticker,
+    ms: msCuttingSticker,
+    zh: zhCuttingSticker,
+    ja: jaCuttingSticker,
+    ko: koCuttingSticker,
+  },
+  {
+    id: jasaPapanNamaToko,
+    en: shopSigns,
+    ms: msPapanTanda,
+    zh: zhShopSigns,
+    ja: jaShopSigns,
+    ko: koShopSigns,
+  },
+  {
+    id: jasaHurufTimbul,
+    en: ledLetters,
+    ms: msHurufTimbul,
+    zh: zhLedLetters,
+    ja: jaLedLetters,
+    ko: koLedLetters,
+  },
 ]
+
+// Pesan WhatsApp dari artikel berbahasa yang belum tentu dibaca admin diberi
+// terjemahan dari isian artikel Indonesianya (lihat `lib/order.ts`).
+for (const set of ARTICLE_SETS) {
+  for (const locale of LOCALES) {
+    const version = set[locale]
+    if (version && NEEDS_INDONESIAN[locale]) version.order.indonesian = set.id.order
+  }
+}
 
 /** Urutkan dari yang terbaru. */
 function newestFirst(articles: Article[]): Article[] {
@@ -180,10 +240,12 @@ function newestFirst(articles: Article[]): Article[] {
 }
 
 /** Semua artikel setiap bahasa, terbaru lebih dulu. */
-export const ARTICLES: Localized<Article[]> = {
-  id: newestFirst(ARTICLE_SETS.map((set) => set.id)),
-  en: newestFirst(ARTICLE_SETS.flatMap((set) => (set.en ? [set.en] : []))),
-}
+export const ARTICLES = Object.fromEntries(
+  LOCALES.map((locale) => [
+    locale,
+    newestFirst(ARTICLE_SETS.flatMap((set) => set[locale] ?? [])),
+  ])
+) as Localized<Article[]>
 
 /** Artikel dengan `slug` tertentu dalam satu bahasa, atau `undefined`. */
 export function getArticle(slug: string, locale: Locale): Article | undefined {
@@ -209,7 +271,7 @@ export function articleFromIdSlug(
   return ARTICLE_SETS.find((set) => set.id.slug === slug)?.[locale]
 }
 
-/** Alamat halaman artikel, mis. `/artikel/<slug>` atau `/en/articles/<slug>`. */
+/** Alamat halaman artikel, mis. `/artikel/<slug>` atau `/ja/articles/<slug>`. */
 export function articlePath({
   slug,
   locale,
@@ -259,21 +321,27 @@ export function formatArticleDate(date: string, locale: Locale): string {
 
 /**
  * Judul artikel dibagi dua untuk papan namanya: bagian utama sampai koma atau
- * titik dua pertama, lalu sisanya.
+ * titik dua pertama (termasuk koma dan titik dua lebar "，" "：" di judul
+ * Mandarin dan Jepang), lalu sisanya.
  *
  * @example splitTitle("Jasa X di Tangerang, dari A sampai B")
  * // ["Jasa X di Tangerang,", "dari A sampai B"]
  */
 export function splitTitle(title: string): [string, string] {
   const text = keepTogether(title)
-  const end = text.search(/[,:]\s/) + 1
-  return end === 0 ? [text, ""] : [text.slice(0, end), text.slice(end + 1)]
+  const match = /[,:]\s|[，：]/.exec(text)
+  if (!match) return [text, ""]
+  return [
+    text.slice(0, match.index + 1),
+    text.slice(match.index + match[0].length),
+  ]
 }
 
-/** Label baris pesan ringkasan. */
-const SUMMARY = localized(
-  {
-    from: "dari",
+/** Susunan dan label baris pesan ringkasan. */
+const SUMMARY = localized({
+  id: {
+    title: (name: string, shop: string) => `${name}, dari ${shop}`,
+    line: (label: string, value: string) => `${label}: ${value}`,
     price: "Harga",
     duration: (duration: string, note: string) =>
       `Lama: biasanya ${duration}, ${note}`,
@@ -281,16 +349,57 @@ const SUMMARY = localized(
     examples: "Contoh",
     link: "Foto dan penjelasannya",
   },
-  {
-    from: "from",
+  en: {
+    title: (name: string, shop: string) => `${name}, from ${shop}`,
+    line: (label: string, value: string) => `${label}: ${value}`,
     price: "Price",
     duration: (duration: string, note: string) =>
       `Time: usually ${duration}, ${note}`,
     material: "Material",
     examples: "Example",
     link: "Photos and details",
-  }
-)
+  },
+  ms: {
+    title: (name: string, shop: string) => `${name}, daripada ${shop}`,
+    line: (label: string, value: string) => `${label}: ${value}`,
+    price: "Harga",
+    duration: (duration: string, note: string) =>
+      `Tempoh: biasanya ${duration}, ${note}`,
+    material: "Bahan",
+    examples: "Contoh",
+    link: "Foto dan penerangan",
+  },
+  zh: {
+    title: (name: string, shop: string) => `${shop}的${name}`,
+    line: (label: string, value: string) => `${label}：${value}`,
+    price: "价格",
+    duration: (duration: string, note: string) =>
+      `工期：通常${duration}，${note}`,
+    material: "材料",
+    examples: "案例",
+    link: "照片和详细说明",
+  },
+  ja: {
+    title: (name: string, shop: string) => `${shop}の${name}`,
+    line: (label: string, value: string) => `${label}：${value}`,
+    price: "価格",
+    duration: (duration: string, note: string) =>
+      `期間：通常${duration}、${note}`,
+    material: "素材",
+    examples: "事例",
+    link: "写真と詳しい説明",
+  },
+  ko: {
+    title: (name: string, shop: string) => `${shop}의 ${name}`,
+    line: (label: string, value: string) => `${label}: ${value}`,
+    price: "가격",
+    duration: (duration: string, note: string) =>
+      `기간: 보통 ${duration}, ${note}`,
+    material: "재료",
+    examples: "사례",
+    link: "사진과 자세한 설명",
+  },
+})
 
 /**
  * Ringkasan artikel untuk diteruskan lewat WhatsApp, mis. ke atasan atau
@@ -303,14 +412,14 @@ export function articleSummary(article: Article): string {
   const shop = CONTACT.area ? `${CONTACT.name} (${CONTACT.area})` : CONTACT.name
 
   return [
-    `${name}, ${text.from} ${shop}`,
+    text.title(name, shop),
     "",
-    `${text.price}: ${price}`,
+    text.line(text.price, price),
     text.duration(duration, durationNote),
-    `${text.material}: ${lowerFirst(material)}`,
-    `${extra.label}: ${lowerFirst(extra.value)}`,
-    `${text.examples}: ${examples}`,
+    text.line(text.material, lowerFirst(material)),
+    text.line(extra.label, lowerFirst(extra.value)),
+    text.line(text.examples, examples),
     "",
-    `${text.link}: ${SITE_URL}${articlePath(article)}`,
+    text.line(text.link, `${SITE_URL}${articlePath(article)}`),
   ].join("\n")
 }

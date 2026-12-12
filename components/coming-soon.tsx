@@ -1,8 +1,8 @@
 /**
  * Isi sementara untuk halaman yang kontennya belum dibuat ("segera hadir").
  *
- * Saat ini dipakai oleh `/tentang` dan `/en/about` agar link di Navbar tidak
- * berujung ke halaman 404. Saat konten halaman sudah siap, ganti pemakaian
+ * Saat ini dipakai halaman Tentang di setiap bahasa (`components/about-page.tsx`)
+ * agar link di Navbar tidak berujung ke halaman 404. Saat konten halaman sudah siap, ganti pemakaian
  * komponen ini di `page.tsx` halaman tersebut.
  */
 import Link from "next/link"
@@ -13,16 +13,32 @@ import { localized, type Locale } from "@/lib/i18n"
 import { PAGES } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     text: "Halaman ini sedang kami siapkan. Sementara itu, lihat apa saja yang bisa kami cetak di halaman Produk.",
     products: "Lihat Produk",
   },
-  {
+  en: {
     text: "We are still preparing this page. In the meantime, see what we can print on the Products page.",
     products: "See Products",
-  }
-)
+  },
+  ms: {
+    text: "Halaman ini sedang kami sediakan. Sementara itu, lihat apa yang boleh kami cetak di halaman Produk.",
+    products: "Lihat Produk",
+  },
+  zh: {
+    text: "本页面正在准备中。您可以先到产品页面，看看我们能印刷哪些产品。",
+    products: "查看产品",
+  },
+  ja: {
+    text: "このページは現在準備中です。それまでの間、製品ページで当店が印刷できるものをご覧ください。",
+    products: "製品を見る",
+  },
+  ko: {
+    text: "이 페이지는 준비 중입니다. 그동안 제품 페이지에서 저희가 인쇄할 수 있는 제품을 둘러보세요.",
+    products: "제품 보기",
+  },
+})
 
 /**
  * Komponen halaman "segera hadir".

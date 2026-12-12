@@ -12,10 +12,14 @@ import { toggleArticleMode } from "@/hooks/use-article-mode"
 import { localized } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  { on: "Nyalakan lampunya", off: "Matikan lampunya" },
-  { on: "Turn the lights on", off: "Turn the lights off" }
-)
+const TEXT = localized({
+  id: { on: "Nyalakan lampunya", off: "Matikan lampunya" },
+  en: { on: "Turn the lights on", off: "Turn the lights off" },
+  ms: { on: "Hidupkan lampu", off: "Matikan lampu" },
+  zh: { on: "开灯", off: "关灯" },
+  ja: { on: "明かりをつける", off: "明かりを消す" },
+  ko: { on: "불 켜기", off: "불 끄기" },
+})
 
 /** Lama animasi berkedip di `sign.css`, ditambah sedikit jeda. */
 const FLICKER_MS = 900

@@ -1,7 +1,7 @@
 /**
  * Halaman satu artikel (route `/artikel/[slug]`). Isinya di
- * `components/artikel/article-page.tsx`, dipakai bersama versi Inggrisnya
- * (`/en/articles/[slug]`).
+ * `components/artikel/article-page.tsx`, dipakai bersama versi bahasa
+ * lainnya (`/en/articles/[slug]`, `/ms/artikel/[slug]`, ...).
  *
  * Semua halaman artikel dibuat statis saat build dari `ARTICLES` di
  * `lib/articles.ts`; alamat yang tidak ada di daftar menampilkan halaman 404.

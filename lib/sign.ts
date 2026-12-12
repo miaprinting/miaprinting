@@ -12,18 +12,60 @@ import { INTL_LOCALE, type Locale, type Localized } from "@/lib/i18n"
  * Warnanya ada di `components/artikel/sign.css` (`[data-wall]`).
  */
 export const WALLS = {
-  cokelat: { id: "Cokelat", en: "Brown" },
-  merah: { id: "Merah", en: "Red" },
-  putih: { id: "Putih", en: "White" },
-  gelap: { id: "Gelap", en: "Dark" },
+  cokelat: {
+    id: "Cokelat",
+    en: "Brown",
+    ms: "Coklat",
+    zh: "棕色",
+    ja: "茶色",
+    ko: "갈색",
+  },
+  merah: {
+    id: "Merah",
+    en: "Red",
+    ms: "Merah",
+    zh: "红色",
+    ja: "赤",
+    ko: "빨간색",
+  },
+  putih: {
+    id: "Putih",
+    en: "White",
+    ms: "Putih",
+    zh: "白色",
+    ja: "白",
+    ko: "흰색",
+  },
+  gelap: {
+    id: "Gelap",
+    en: "Dark",
+    ms: "Gelap",
+    zh: "深色",
+    ja: "ダーク",
+    ko: "어두운 색",
+  },
 } as const satisfies Record<string, Localized>
 
 export type WallId = keyof typeof WALLS
 
 /** Warna nyala huruf. Baru dua warna yang ada di foto hasil kerja. */
 export const LIGHTS = {
-  putih: { id: "Putih", en: "White" },
-  hijau: { id: "Hijau", en: "Green" },
+  putih: {
+    id: "Putih",
+    en: "White",
+    ms: "Putih",
+    zh: "白色",
+    ja: "白",
+    ko: "흰색",
+  },
+  hijau: {
+    id: "Hijau",
+    en: "Green",
+    ms: "Hijau",
+    zh: "绿色",
+    ja: "緑",
+    ko: "초록색",
+  },
 } as const satisfies Record<string, Localized>
 
 export type LightId = keyof typeof LIGHTS
@@ -62,10 +104,19 @@ const GLYPH_WIDTHS: Record<string, number> = {
 /** Lebar rata-rata, untuk huruf yang tidak ada di tabel. */
 const AVERAGE_WIDTH = 620
 
+/**
+ * Huruf lebar (Han, kana, Hangul, dan bentuk lebar penuh), yang lebarnya
+ * selalu sekitar satu ukuran font. Comfortaa tidak punya huruf ini, jadi
+ * browser memakai font sistem.
+ */
+const WIDE_CHAR = /[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/u
+
 /** Perkiraan lebar tulisan dibanding ukuran fontnya (1 = selebar ukuran font). */
 export function textWidth(text: string): number {
   let total = 0
-  for (const char of text) total += GLYPH_WIDTHS[char] ?? AVERAGE_WIDTH
+  for (const char of text) {
+    total += WIDE_CHAR.test(char) ? 1000 : (GLYPH_WIDTHS[char] ?? AVERAGE_WIDTH)
+  }
   return total / 1000
 }
 

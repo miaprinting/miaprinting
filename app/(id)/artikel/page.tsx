@@ -1,7 +1,7 @@
 /**
  * Halaman daftar artikel (route `/artikel`). Isinya di
- * `components/artikel/article-list-page.tsx`, dipakai bersama versi
- * Inggrisnya (`/en/articles`).
+ * `components/artikel/article-list-page.tsx`, dipakai bersama versi bahasa
+ * lainnya (`/en/articles`, `/ms/artikel`, ...).
  */
 import {
   ArticleListPage,

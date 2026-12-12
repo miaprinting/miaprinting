@@ -25,10 +25,14 @@ import { localized } from "@/lib/i18n"
 import { PAGES } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  { message: "saya mau bertanya.", label: "Chat via WhatsApp" },
-  { message: "I have a question.", label: "Chat on WhatsApp" }
-)
+const TEXT = localized({
+  id: { message: "saya mau bertanya.", label: "Chat via WhatsApp" },
+  en: { message: "I have a question.", label: "Chat on WhatsApp" },
+  ms: { message: "saya ingin bertanya.", label: "Sembang di WhatsApp" },
+  zh: { message: "我想咨询一下。", label: "通过 WhatsApp 聊天" },
+  ja: { message: "質問があります。", label: "WhatsAppでチャット" },
+  ko: { message: "문의드립니다.", label: "WhatsApp으로 채팅하기" },
+})
 
 /**
  * Komponen tombol chat WhatsApp.
@@ -48,9 +52,9 @@ export function WhatsAppButton({
   const locale = useLocale()
   const text = TEXT[locale]
   // Bagian rute yang tampil, mis. ["artikel", "<slug>"] atau
-  // ["en", "articles", "<slug>"].
+  // ["en", "articles", "<slug>"] (bahasa selain Indonesia punya awalan).
   const segments = useSelectedLayoutSegments()
-  const [section, slug] = locale === "en" ? segments.slice(1) : segments
+  const [section, slug] = locale === "id" ? segments : segments.slice(1)
   // Nama folder daftar artikel, mis. "artikel" dari "/artikel".
   const articleSection = PAGES.articles[locale].split("/").pop()
   const inArticles = section === articleSection
@@ -64,7 +68,9 @@ export function WhatsAppButton({
     <>
       {isArticleList && <BarSpace className="sm:hidden" />}
       <a
-        href={whatsappHref(whatsappMessage(locale, text.message))}
+        href={whatsappHref(
+          whatsappMessage(locale, (lang) => TEXT[lang].message)
+        )}
         target="_blank"
         rel="noopener noreferrer"
         // Tombol hanya berisi ikon, jadi label ini yang dibacakan screen reader.

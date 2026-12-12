@@ -1,11 +1,11 @@
 /**
  * Kerangka dokumen HTML untuk root layout setiap bahasa:
- * `app/(id)/layout.tsx` (situs Indonesia) dan `app/(en)/layout.tsx` (situs
- * Inggris di bawah `/en`).
+ * `app/(id)/layout.tsx` (situs Indonesia), `app/(en)/layout.tsx` (situs
+ * Inggris di bawah `/en`), dan seterusnya untuk `/ms`, `/zh`, `/ja`, `/ko`.
  *
- * Dua root layout dipakai supaya atribut `<html lang>` selalu benar sejak
- * HTML server. Akibatnya, pindah bahasa memuat ulang halaman penuh, sedangkan
- * pindah halaman di dalam satu bahasa tetap cepat.
+ * Satu root layout per bahasa dipakai supaya atribut `<html lang>` selalu
+ * benar sejak HTML server. Akibatnya, pindah bahasa memuat ulang halaman
+ * penuh, sedangkan pindah halaman di dalam satu bahasa tetap cepat.
  *
  * Apa pun yang dirender di sini (font, Navbar, Footer, tombol WhatsApp,
  * analytics) muncul di semua halaman.

@@ -23,22 +23,50 @@ import { localized, type Locale, type Localized } from "@/lib/i18n"
 import { LIGHTS, textWidth, WALLS, type LightId, type WallId } from "@/lib/sign"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     wall: "Dinding",
     light: "Nyalanya",
     add: "Masukkan ke pesan",
     empty: "Tulis dulu namanya.",
     note: "Gambaran saja. Bentuk hurufnya nanti mengikuti logo Anda.",
   },
-  {
+  en: {
     wall: "Wall",
     light: "Light colour",
     add: "Add to message",
     empty: "Type the name first.",
     note: "Just a preview. The real letters will follow your logo.",
-  }
-)
+  },
+  ms: {
+    wall: "Dinding",
+    light: "Warna lampu",
+    add: "Masukkan ke mesej",
+    empty: "Tulis namanya dahulu.",
+    note: "Gambaran sahaja. Bentuk hurufnya nanti mengikut logo anda.",
+  },
+  zh: {
+    wall: "墙面",
+    light: "灯光颜色",
+    add: "加入消息",
+    empty: "请先输入名称。",
+    note: "仅供参考。实际字体会按照您的标志制作。",
+  },
+  ja: {
+    wall: "壁",
+    light: "光の色",
+    add: "メッセージに追加",
+    empty: "先に名前を入力してください。",
+    note: "イメージです。実際の文字はロゴに合わせて作ります。",
+  },
+  ko: {
+    wall: "벽",
+    light: "불빛 색",
+    add: "메시지에 추가",
+    empty: "먼저 이름을 입력하세요.",
+    note: "예시일 뿐입니다. 실제 글자는 로고에 맞춰 만듭니다.",
+  },
+})
 
 /**
  * @param title - Judul kotaknya, mis. "Coba nama toko Anda".
@@ -78,7 +106,10 @@ export function TryName({
       return
     }
     // Baris pesannya memakai label pilihan ini, mis. "Nyalanya: putih".
-    setExtra(text.light, LIGHTS[light][locale].toLowerCase())
+    setExtra("light", (lang) => ({
+      line: TEXT[lang].light,
+      value: LIGHTS[light][lang].toLowerCase(),
+    }))
     setStatus("added")
   }
 

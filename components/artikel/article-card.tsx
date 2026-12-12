@@ -16,8 +16,8 @@ import { localized, type Locale } from "@/lib/i18n"
 import { keepTogether } from "@/lib/typography"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     duration: "Lama",
     material: "Bahan",
     read: "Baca",
@@ -30,7 +30,7 @@ const TEXT = localized(
     examples: "Contoh",
     readArticle: "Baca artikelnya",
   },
-  {
+  en: {
     duration: "Time",
     material: "Material",
     read: "Read",
@@ -42,8 +42,60 @@ const TEXT = localized(
     anotherArticle: "Another article",
     examples: "Example",
     readArticle: "Read the article",
-  }
-)
+  },
+  ms: {
+    duration: "Tempoh",
+    material: "Bahan",
+    read: "Baca",
+    emptyShop: "Lot kedai kosong",
+    emptyTitle: "Ada soalan tentang cetakan?",
+    emptyText: "Hantar soalan anda melalui WhatsApp.",
+    emptyLink: "Tanya melalui WhatsApp",
+    moreArticles: "Lebih banyak artikel",
+    anotherArticle: "Artikel lain",
+    examples: "Contoh",
+    readArticle: "Baca artikel",
+  },
+  zh: {
+    duration: "工期",
+    material: "材料",
+    read: "阅读",
+    emptyShop: "空置店铺",
+    emptyTitle: "有印刷方面的问题吗？",
+    emptyText: "通过 WhatsApp 发给我们。",
+    emptyLink: "通过 WhatsApp 咨询",
+    moreArticles: "更多文章",
+    anotherArticle: "其他文章",
+    examples: "案例",
+    readArticle: "阅读文章",
+  },
+  ja: {
+    duration: "期間",
+    material: "素材",
+    read: "読む",
+    emptyShop: "空き店舗",
+    emptyTitle: "印刷について質問はありますか？",
+    emptyText: "WhatsAppでお送りください。",
+    emptyLink: "WhatsAppで質問する",
+    moreArticles: "ほかの記事",
+    anotherArticle: "別の記事",
+    examples: "事例",
+    readArticle: "記事を読む",
+  },
+  ko: {
+    duration: "기간",
+    material: "재료",
+    read: "읽기",
+    emptyShop: "빈 상가",
+    emptyTitle: "인쇄에 대해 궁금한 점이 있으신가요?",
+    emptyText: "WhatsApp으로 보내 주세요.",
+    emptyLink: "WhatsApp으로 문의하기",
+    moreArticles: "다른 아티클",
+    anotherArticle: "또 다른 아티클",
+    examples: "사례",
+    readArticle: "아티클 읽기",
+  },
+})
 
 const focusClass =
   "outline-none focus-visible:ring-4 focus-visible:ring-cyan-600/60 dark:focus-visible:ring-cyan-300/60"

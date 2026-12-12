@@ -17,13 +17,13 @@ export type CompanyInfo = {
   /** `true` bila berstatus PKP, sehingga bisa menerbitkan faktur pajak. */
   taxableEntrepreneur: boolean | null
   /**
-   * Tempo pembayaran untuk perusahaan, dalam kedua bahasa, mis.
+   * Tempo pembayaran untuk perusahaan, dalam setiap bahasa, mis.
    * `{ id: "14 hari setelah invoice", en: "14 days after invoice" }`.
    */
   paymentTerms: Localized | null
   /**
    * Ketentuan pembayaran pelanggan umum, ditulis sebagai kalimat lengkap
-   * dalam kedua bahasa, mis. `{ id: "DP 50% saat pesanan disetujui,
+   * dalam setiap bahasa, mis. `{ id: "DP 50% saat pesanan disetujui,
    * pelunasan saat diambil.", en: "50% deposit when the order is approved,
    * the rest on collection." }`.
    */

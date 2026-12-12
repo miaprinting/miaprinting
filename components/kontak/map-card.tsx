@@ -31,8 +31,8 @@ import {
 import { localized } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     landmark: "Patokan",
     parking: "Parkir",
     map: (name: string) => `Peta lokasi ${name} di Google Maps`,
@@ -42,7 +42,7 @@ const TEXT = localized(
     copied: "Alamat tersalin",
     copy: "Salin alamat",
   },
-  {
+  en: {
     landmark: "Landmark",
     parking: "Parking",
     map: (name: string) => `Map of ${name} on Google Maps`,
@@ -51,8 +51,48 @@ const TEXT = localized(
     google: "View on Google",
     copied: "Address copied",
     copy: "Copy address",
-  }
-)
+  },
+  ms: {
+    landmark: "Mercu tanda",
+    parking: "Tempat letak kereta",
+    map: (name: string) => `Peta lokasi ${name} di Google Maps`,
+    noAddress: "Alamat belum diisi",
+    route: "Arah di Google Maps",
+    google: "Lihat lokasi di Google",
+    copied: "Alamat disalin",
+    copy: "Salin alamat",
+  },
+  zh: {
+    landmark: "地标",
+    parking: "停车",
+    map: (name: string) => `${name} 在 Google 地图上的位置`,
+    noAddress: "地址尚未填写",
+    route: "在 Google 地图中查看路线",
+    google: "在 Google 上查看位置",
+    copied: "地址已复制",
+    copy: "复制地址",
+  },
+  ja: {
+    landmark: "目印",
+    parking: "駐車場",
+    map: (name: string) => `Googleマップで見る${name}の地図`,
+    noAddress: "住所は未登録です",
+    route: "Googleマップで経路を見る",
+    google: "Googleで場所を見る",
+    copied: "住所をコピーしました",
+    copy: "住所をコピー",
+  },
+  ko: {
+    landmark: "랜드마크",
+    parking: "주차",
+    map: (name: string) => `Google 지도의 ${name} 위치`,
+    noAddress: "주소가 아직 등록되지 않았습니다",
+    route: "Google 지도에서 길찾기",
+    google: "Google에서 위치 보기",
+    copied: "주소를 복사했습니다",
+    copy: "주소 복사",
+  },
+})
 
 /**
  * @param className - Class tambahan untuk kartu.

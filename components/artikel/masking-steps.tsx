@@ -13,8 +13,8 @@ export type MaskingStep = { title: string; text: string }
 const DRAWINGS = [WipeDrawing, StickDrawing, RubDrawing, PeelDrawing]
 
 /** Tulisan contoh dan keterangan setiap gambar, urut seperti `DRAWINGS`. */
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     letters: "BUKA",
     drawings: [
       "Lap mengusap kaca sampai bersih",
@@ -23,7 +23,7 @@ const TEXT = localized(
       "Masking ditarik rebah dari kiri ke kanan, hurufnya tertinggal di kaca",
     ],
   },
-  {
+  en: {
     letters: "OPEN",
     drawings: [
       "A cloth wiping the glass clean",
@@ -31,8 +31,44 @@ const TEXT = localized(
       "A card rubbed over the masking, from the centre out to both edges",
       "The masking pulled back low from left to right, leaving the letters on the glass",
     ],
-  }
-)
+  },
+  ms: {
+    letters: "BUKA",
+    drawings: [
+      "Kain mengelap kaca sehingga bersih",
+      "Kertas belakang pelekat dikupas dari satu sudut",
+      "Kad digosok di atas masking, dari tengah ke kedua-dua tepi",
+      "Masking ditarik rendah dari kiri ke kanan, hurufnya tertinggal di kaca",
+    ],
+  },
+  zh: {
+    letters: "OPEN",
+    drawings: [
+      "用抹布把玻璃擦干净",
+      "从一角揭开贴纸的底纸",
+      "用卡片在转移膜上从中间向两边刮平",
+      "将转移膜从左向右贴着玻璃低角度揭起，字留在玻璃上",
+    ],
+  },
+  ja: {
+    letters: "OPEN",
+    drawings: [
+      "布でガラスをきれいに拭く",
+      "ステッカーの台紙を角からはがす",
+      "転写シートの上からカードで中央から両端へこする",
+      "転写シートを左から右へ低い角度ではがすと、文字がガラスに残る",
+    ],
+  },
+  ko: {
+    letters: "OPEN",
+    drawings: [
+      "천으로 유리를 깨끗이 닦는 모습",
+      "스티커 뒷면 종이를 한쪽 모서리부터 떼는 모습",
+      "전사 테이프 위를 카드로 가운데에서 양쪽 끝으로 문지르는 모습",
+      "전사 테이프를 왼쪽에서 오른쪽으로 낮게 떼어 내면 글자가 유리에 남는 모습",
+    ],
+  },
+})
 
 /** Isi satu gambar: keterangannya dan tulisan contohnya. */
 type DrawingProps = { label: string; letters: string }

@@ -28,8 +28,8 @@ import { cn } from "@/lib/utils"
 /** Jarak baca yang bisa dipilih (m). */
 const DISTANCE = { min: 10, max: 80, step: 5 }
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     title: "Setinggi apa hurufnya?",
     name: "Nama toko",
     // Nama yang digambar selama isiannya kosong.
@@ -46,7 +46,7 @@ const TEXT = localized(
     drawing: (name: string, height: number) =>
       `Nama ${name} setinggi ${height} cm di fasad, dibandingkan dengan tinggi orang`,
   },
-  {
+  en: {
     title: "How tall should the letters be?",
     name: "Shop name",
     example: "Your Shop",
@@ -60,8 +60,67 @@ const TEXT = localized(
       `${meters} metres, letters about ${height} cm tall`,
     drawing: (name: string, height: number) =>
       `The name ${name}, ${height} cm tall on the facade, compared with a person's height`,
-  }
-)
+  },
+  ms: {
+    title: "Setinggi mana hurufnya?",
+    name: "Nama kedai",
+    example: "Kedai Anda",
+    distance: "Dibaca dari jarak",
+    meters: (meters: number) => `${meters} meter`,
+    add: "Masukkan ke mesej WhatsApp",
+    caption:
+      "Dilukis berskala dengan orang setinggi 165 cm. Lebar tulisan bergantung pada bentuk hurufnya.",
+    line: "Dibaca dari",
+    lineValue: (meters: number, height: number) =>
+      `${meters} meter, tinggi huruf kira-kira ${height} cm`,
+    drawing: (name: string, height: number) =>
+      `Nama ${name} setinggi ${height} cm di fasad, dibandingkan dengan ketinggian orang`,
+  },
+  zh: {
+    title: "字要做多高？",
+    name: "店名",
+    example: "您的店",
+    distance: "阅读距离",
+    meters: (meters: number) => `${meters} 米`,
+    add: "加入 WhatsApp 消息",
+    caption: "按比例绘制，旁边是身高 165 cm 的人。文字宽度取决于字形。",
+    line: "阅读距离",
+    lineValue: (meters: number, height: number) =>
+      `${meters} 米，字高约 ${height} cm`,
+    drawing: (name: string, height: number) =>
+      `门面上高 ${height} cm 的店名 ${name}，与人的身高对比`,
+  },
+  ja: {
+    title: "文字の高さはどのくらい必要？",
+    name: "店名",
+    example: "あなたのお店",
+    distance: "読む距離",
+    meters: (meters: number) => `${meters}メートル`,
+    add: "WhatsAppのメッセージに追加",
+    caption:
+      "身長165 cmの人と同じ縮尺で描いています。文字の幅は書体によって変わります。",
+    line: "読む距離",
+    lineValue: (meters: number, height: number) =>
+      `${meters}メートル、文字の高さ約${height} cm`,
+    drawing: (name: string, height: number) =>
+      `外壁に高さ${height} cmで入れた店名「${name}」と人の身長の比較`,
+  },
+  ko: {
+    title: "글자를 얼마나 크게 해야 할까요?",
+    name: "상호",
+    example: "우리 가게",
+    distance: "읽는 거리",
+    meters: (meters: number) => `${meters}미터`,
+    add: "WhatsApp 메시지에 추가",
+    caption:
+      "키 165 cm인 사람과 같은 축척으로 그렸습니다. 글자 너비는 글꼴 모양에 따라 달라집니다.",
+    line: "읽는 거리",
+    lineValue: (meters: number, height: number) =>
+      `${meters}미터, 글자 높이 약 ${height} cm`,
+    drawing: (name: string, height: number) =>
+      `외벽에 높이 ${height} cm로 넣은 상호 ${name}, 사람 키와 비교`,
+  },
+})
 
 /**
  * @param children - Patokan ukurannya, dari teks artikel.
@@ -77,7 +136,10 @@ export function LetterHeightTool({ children }: { children: ReactNode }) {
   const height = letterHeight(distance)
 
   function addToMessage() {
-    setExtra(text.line, text.lineValue(distance, height))
+    setExtra("distance", (lang) => ({
+      line: TEXT[lang].line,
+      value: TEXT[lang].lineValue(distance, height),
+    }))
     setAdded(true)
   }
 

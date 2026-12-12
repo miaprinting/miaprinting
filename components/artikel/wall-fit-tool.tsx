@@ -25,8 +25,8 @@ import { localized, type Locale } from "@/lib/i18n"
 import { CAP_HEIGHT, formatMeters, textWidth } from "@/lib/sign"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     title: "Muat tidak di dinding Anda?",
     name: "Nama perusahaan",
     width: "Lebar dinding",
@@ -42,7 +42,7 @@ const TEXT = localized(
     drawing: (width: string, name: string, letters: number, logo: number) =>
       `Dinding selebar ${width}: dengan nama ${name} hurufnya kira-kira ${letters} cm, dengan logo saja logonya kira-kira ${logo} cm`,
   },
-  {
+  en: {
     title: "Will it fit on your wall?",
     name: "Company name",
     width: "Wall width",
@@ -56,8 +56,68 @@ const TEXT = localized(
     logo: (cm: number) => `logo ± ${cm} cm`,
     drawing: (width: string, name: string, letters: number, logo: number) =>
       `A wall ${width} wide: with the name ${name}, the letters are about ${letters} cm; with the logo only, the logo is about ${logo} cm`,
-  }
-)
+  },
+  ms: {
+    title: "Muat atau tidak di dinding anda?",
+    name: "Nama syarikat",
+    width: "Lebar dinding",
+    add: "Masukkan ke mesej WhatsApp",
+    caption:
+      "Dilukis berskala dengan orang setinggi 165 cm. Nisbah logo dan hurufnya mengikut PT Global Inti Solusindo.",
+    size: (width: string) => `Lebar ${width}`,
+    logoAndName: "Logo dan nama",
+    logoOnly: "Logo sahaja",
+    letters: (cm: number) => `huruf ± ${cm} cm`,
+    logo: (cm: number) => `logo ± ${cm} cm`,
+    drawing: (width: string, name: string, letters: number, logo: number) =>
+      `Dinding selebar ${width}: dengan nama ${name} hurufnya kira-kira ${letters} cm, dengan logo sahaja logonya kira-kira ${logo} cm`,
+  },
+  zh: {
+    title: "放得下您的墙面吗？",
+    name: "公司名称",
+    width: "墙面宽度",
+    add: "加入 WhatsApp 消息",
+    caption:
+      "按比例绘制，旁边是身高 165 cm 的人。标志与文字的比例参照 PT Global Inti Solusindo。",
+    size: (width: string) => `宽 ${width}`,
+    logoAndName: "标志和名称",
+    logoOnly: "只有标志",
+    letters: (cm: number) => `文字 ± ${cm} cm`,
+    logo: (cm: number) => `标志 ± ${cm} cm`,
+    drawing: (width: string, name: string, letters: number, logo: number) =>
+      `宽 ${width} 的墙面：放名称 ${name} 时文字约 ${letters} cm，只放标志时标志约 ${logo} cm`,
+  },
+  ja: {
+    title: "壁に収まりますか？",
+    name: "会社名",
+    width: "壁の幅",
+    add: "WhatsAppのメッセージに追加",
+    caption:
+      "身長165 cmの人と同じ縮尺で描いています。ロゴと文字の比率はPT Global Inti Solusindoに合わせています。",
+    size: (width: string) => `幅 ${width}`,
+    logoAndName: "ロゴと社名",
+    logoOnly: "ロゴのみ",
+    letters: (cm: number) => `文字 ± ${cm} cm`,
+    logo: (cm: number) => `ロゴ ± ${cm} cm`,
+    drawing: (width: string, name: string, letters: number, logo: number) =>
+      `幅${width}の壁：社名「${name}」を入れると文字は約${letters} cm、ロゴのみならロゴは約${logo} cm`,
+  },
+  ko: {
+    title: "벽에 들어갈까요?",
+    name: "회사명",
+    width: "벽 너비",
+    add: "WhatsApp 메시지에 추가",
+    caption:
+      "키 165 cm인 사람과 같은 축척으로 그렸습니다. 로고와 글자의 비율은 PT Global Inti Solusindo를 따릅니다.",
+    size: (width: string) => `너비 ${width}`,
+    logoAndName: "로고와 회사명",
+    logoOnly: "로고만",
+    letters: (cm: number) => `글자 ± ${cm} cm`,
+    logo: (cm: number) => `로고 ± ${cm} cm`,
+    drawing: (width: string, name: string, letters: number, logo: number) =>
+      `너비 ${width}의 벽: 회사명을 넣으면 글자는 약 ${letters} cm, 로고만 넣으면 로고는 약 ${logo} cm (회사명: ${name})`,
+  },
+})
 
 /** Lebar dinding yang bisa dipilih (m). */
 const WALL_WIDTH = { min: 1.5, max: 8, step: 0.5 }

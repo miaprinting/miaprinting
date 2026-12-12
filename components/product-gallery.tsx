@@ -23,18 +23,38 @@ import { PRODUCTS } from "@/lib/products"
 import type { ServiceLineId } from "@/lib/service-lines"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     more: "Selengkapnya",
     moreLabel: (product: string, article: string) =>
       `Selengkapnya tentang ${product}: ${article}`,
   },
-  {
+  en: {
     more: "Read more",
     moreLabel: (product: string, article: string) =>
       `More about ${product}: ${article}`,
-  }
-)
+  },
+  ms: {
+    more: "Selanjutnya",
+    moreLabel: (product: string, article: string) =>
+      `Lebih lanjut tentang ${product}: ${article}`,
+  },
+  zh: {
+    more: "了解更多",
+    moreLabel: (product: string, article: string) =>
+      `了解更多关于${product}的信息：${article}`,
+  },
+  ja: {
+    more: "詳しく見る",
+    moreLabel: (product: string, article: string) =>
+      `${product}について詳しく：${article}`,
+  },
+  ko: {
+    more: "자세히 보기",
+    moreLabel: (product: string, article: string) =>
+      `${product} 자세히 보기: ${article}`,
+  },
+})
 
 /**
  * Komponen galeri produk untuk satu lini layanan.

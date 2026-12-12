@@ -1,6 +1,6 @@
 /**
  * Halaman Beranda (route `/`). Isinya di `components/beranda/home-page.tsx`,
- * dipakai bersama versi Inggrisnya (`/en`).
+ * dipakai bersama versi bahasa lainnya (`/en`, `/ms`, `/zh`, `/ja`, `/ko`).
  */
 import { HomePage, homeMetadata } from "@/components/beranda/home-page"
 

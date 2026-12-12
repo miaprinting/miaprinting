@@ -17,10 +17,14 @@ import { getOpenStatus } from "@/lib/opening-hours"
 import { cn } from "@/lib/utils"
 
 /** Versi singkat status, untuk judul kartu Jam buka. */
-const COMPACT = localized(
-  { open: "Buka", closed: "Tutup" },
-  { open: "Open", closed: "Closed" }
-)
+const COMPACT = localized({
+  id: { open: "Buka", closed: "Tutup" },
+  en: { open: "Open", closed: "Closed" },
+  ms: { open: "Buka", closed: "Tutup" },
+  zh: { open: "营业中", closed: "休息中" },
+  ja: { open: "営業中", closed: "営業時間外" },
+  ko: { open: "영업 중", closed: "영업 종료" },
+})
 
 /**
  * @param compact - Versi singkat ("Buka" / "Tutup") untuk judul kartu Jam buka.

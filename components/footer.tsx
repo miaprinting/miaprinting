@@ -11,7 +11,13 @@ import Link from "next/link"
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 
 import { CONTACT, formatAddress } from "@/lib/contact"
-import { localized, type Locale } from "@/lib/i18n"
+import {
+  HTML_LANG,
+  LANGUAGE_NAME,
+  LOCALES,
+  localized,
+  type Locale,
+} from "@/lib/i18n"
 import { NAV_ITEMS, PAGES } from "@/lib/navigation"
 import { summarizeOpeningHours } from "@/lib/opening-hours"
 import { SERVICE_LINES, serviceLineHref } from "@/lib/service-lines"
@@ -24,8 +30,8 @@ import logoLatarGelap from "@/public/logo-mia-printing-latar-gelap.svg"
  */
 const LOGO: StaticImageData = logoLatarGelap
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     tagline:
       "Satu tempat untuk semua kebutuhan cetak Anda, untuk perusahaan maupun personal.",
     footerNav: "Navigasi footer",
@@ -39,8 +45,9 @@ const TEXT = localized(
     noEmail: "Email belum diisi",
     noHours: "Jam buka belum diisi",
     rights: "Hak cipta dilindungi.",
+    languages: "Bahasa",
   },
-  {
+  en: {
     tagline:
       "One place for all your printing needs, for companies and individuals.",
     footerNav: "Footer navigation",
@@ -54,8 +61,70 @@ const TEXT = localized(
     noEmail: "Email not yet added",
     noHours: "Opening hours not yet added",
     rights: "All rights reserved.",
-  }
-)
+    languages: "Languages",
+  },
+  ms: {
+    tagline:
+      "Satu tempat untuk semua keperluan cetakan anda, untuk syarikat mahupun individu.",
+    footerNav: "Navigasi kaki halaman",
+    nav: "Navigasi",
+    services: "Perkhidmatan",
+    contact: "Hubungi",
+    address: "Alamat",
+    hours: "Waktu operasi",
+    noAddress: "Alamat belum diisi",
+    noWhatsapp: "Nombor WhatsApp belum diisi",
+    noEmail: "E-mel belum diisi",
+    noHours: "Waktu operasi belum diisi",
+    rights: "Hak cipta terpelihara.",
+    languages: "Bahasa",
+  },
+  zh: {
+    tagline: "一站式满足企业和个人的各种印刷需求。",
+    footerNav: "页脚导航",
+    nav: "导航",
+    services: "服务",
+    contact: "联系方式",
+    address: "地址",
+    hours: "营业时间",
+    noAddress: "地址尚未填写",
+    noWhatsapp: "WhatsApp 号码尚未填写",
+    noEmail: "电子邮箱尚未填写",
+    noHours: "营业时间尚未填写",
+    rights: "版权所有。",
+    languages: "语言",
+  },
+  ja: {
+    tagline: "企業のお客様にも個人のお客様にも、印刷のことならまとめてお任せください。",
+    footerNav: "フッターナビゲーション",
+    nav: "ナビゲーション",
+    services: "サービス",
+    contact: "お問い合わせ",
+    address: "住所",
+    hours: "営業時間",
+    noAddress: "住所は未登録です",
+    noWhatsapp: "WhatsApp番号は未登録です",
+    noEmail: "メールアドレスは未登録です",
+    noHours: "営業時間は未登録です",
+    rights: "All rights reserved.",
+    languages: "言語",
+  },
+  ko: {
+    tagline: "기업과 개인의 모든 인쇄를 한곳에서 해결하세요.",
+    footerNav: "푸터 메뉴",
+    nav: "메뉴",
+    services: "서비스",
+    contact: "연락처",
+    address: "주소",
+    hours: "영업시간",
+    noAddress: "주소가 아직 등록되지 않았습니다",
+    noWhatsapp: "WhatsApp 번호가 아직 등록되지 않았습니다",
+    noEmail: "이메일이 아직 등록되지 않았습니다",
+    noHours: "영업시간이 아직 등록되지 않았습니다",
+    rights: "All rights reserved.",
+    languages: "언어",
+  },
+})
 
 /**
  * Data kontak yang tampil di kolom Kontak.
@@ -198,10 +267,30 @@ export function Footer({
             </div>
           </div>
 
-          <div className="mt-10 border-t border-white/10 pt-6 text-sm text-muted-foreground">
+          <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
             <p>
               © {year} Mia Printing. {text.rights}
             </p>
+            {/* Beranda setiap bahasa, dengan nama bahasanya sendiri. Tautan
+                biasa yang bisa dirayapi mesin pencari, melengkapi pilihan
+                bahasa di Navbar. */}
+            <nav aria-label={text.languages}>
+              <ul className="flex flex-wrap gap-x-4 gap-y-2">
+                {LOCALES.map((target) => (
+                  <li key={target}>
+                    <a
+                      href={PAGES.home[target]}
+                      hrefLang={HTML_LANG[target]}
+                      lang={HTML_LANG[target]}
+                      aria-current={target === locale ? "true" : undefined}
+                      className={cn(linkClass, "aria-[current=true]:text-foreground")}
+                    >
+                      {LANGUAGE_NAME[target]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
       </div>

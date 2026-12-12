@@ -76,12 +76,12 @@ export type ContactInfo = {
   /**
    * Lokasi singkat yang mudah dikenali, untuk teks seperti "Mia Printing di
    * Pasar Kemis, Tangerang". Contoh: "Pasar Kemis, Tangerang". Nama tempat,
-   * jadi sama di kedua bahasa.
+   * jadi sama di semua bahasa.
    */
   area: string | null
   /**
-   * Patokan yang mudah dikenali, dalam kedua bahasa. Contoh:
-   * `{ id: "Seberang masjid besar", en: "Opposite the big mosque" }`.
+   * Patokan yang mudah dikenali, dalam setiap bahasa. Contoh:
+   * `{ id: "Seberang masjid besar", en: "Opposite the big mosque", ... }`.
    */
   landmark: Localized | null
   /** Info parkir. Contoh: `{ id: "Parkir di depan toko", en: "Parking in front of the shop" }`. */
@@ -181,37 +181,159 @@ export function whatsappHref(message?: string): string {
 const GREETING: Localized = {
   id: `Halo ${CONTACT.name},`,
   en: `Hello ${CONTACT.name},`,
+  ms: `Helo ${CONTACT.name},`,
+  zh: `${CONTACT.name}，您好！`,
+  ja: `${CONTACT.name}様、こんにちは。`,
+  ko: "안녕하세요.",
+}
+
+/** Pemisah salam dan kalimat pembuka: Mandarin dan Jepang tanpa spasi. */
+const GREETING_GAP: Localized = {
+  id: " ",
+  en: " ",
+  ms: " ",
+  zh: "",
+  ja: "",
+  ko: " ",
 }
 
 /**
- * Pesan WhatsApp berformat rapi: salam, lalu baris isian untuk pelanggan.
- * Pakai bersama `whatsappHref()`. Pesan dari halaman Inggris ditulis dalam
- * bahasa Inggris, supaya pengunjungnya mengerti apa yang ia kirim.
+ * `true` untuk bahasa yang belum tentu dibaca admin. Pesan dari halaman
+ * berbahasa ini disertai terjemahan Indonesia di dalam kurung siku, supaya
+ * pengunjung tetap mengerti apa yang ia kirim dan admin bisa langsung
+ * membacanya tanpa penerjemah.
+ */
+export const NEEDS_INDONESIAN: Localized<boolean> = {
+  id: false,
+  en: false,
+  ms: true,
+  zh: true,
+  ja: true,
+  ko: true,
+}
+
+/**
+ * Isi pesan WhatsApp sesudah salam: kalimat pembuka, lalu baris isian untuk
+ * pelanggan, mis. `{ opening: "saya mau tanya harga spanduk.", fields:
+ * ["Ukuran:", "Jumlah:"] }`. Baris isian ditulis "Label:" atau
+ * "Label: isi".
+ */
+export type MessageParts = { opening: string; fields?: string[] }
+
+/** "Label: isi" → `["Label", "isi"]`. */
+function splitField(field: string): [string, string] {
+  const colon = field.indexOf(":")
+  if (colon === -1) return [field.trim(), ""]
+  return [field.slice(0, colon).trim(), field.slice(colon + 1).trim()]
+}
+
+/**
+ * Satu baris isian dengan terjemahan Indonesia labelnya, mis.
+ * "サイズ [Ukuran]:". Dengan `translateValue`, isinya ikut diterjemahkan,
+ * mis. "設置場所 [Dipasang di]: 外壁 [Fasad]"; isi yang sama di kedua bahasa
+ * (nama yang diketik pengunjung) tidak diulang.
+ */
+function withIndonesian(
+  field: string,
+  indonesian: string,
+  translateValue: boolean
+): string {
+  const [label, value] = splitField(field)
+  const [idLabel, idValue] = splitField(indonesian)
+  const translation =
+    translateValue && idValue && idValue !== value ? ` [${idValue}]` : ""
+  return `${label} [${idLabel}]:${value ? ` ${value}${translation}` : ""}`
+}
+
+/**
+ * Pesan WhatsApp jadi dari isinya. Bila `indonesian` diisi, kalimat pembuka
+ * Indonesianya ditulis di baris kedua dan setiap label diberi terjemahannya.
+ * Baris isian dipasangkan menurut urutannya, jadi kalau jumlahnya berbeda,
+ * hanya kalimat pembukanya yang diterjemahkan.
+ *
+ * @param translateValues - `true` untuk pesan dari formulir yang sudah
+ *   diisi, supaya pilihan dan tanggalnya ikut diterjemahkan. Di templat,
+ *   isi sesudah titik dua hanyalah contoh atau pilihan yang akan dihapus
+ *   pengunjung, jadi terjemahannya ditulis langsung di teks pilihannya,
+ *   mis. "あり (sudah ada) / なし (belum)".
+ */
+export function formatMessage(
+  locale: Locale,
+  { opening, fields = [] }: MessageParts,
+  indonesian?: MessageParts,
+  translateValues = false
+): string {
+  let head = `${GREETING[locale]}${GREETING_GAP[locale]}${opening}`
+  let lines = fields
+
+  if (indonesian) {
+    head += `\n[${GREETING.id} ${indonesian.opening}]`
+    const idFields = indonesian.fields ?? []
+    if (idFields.length === fields.length) {
+      lines = fields.map((field, index) =>
+        withIndonesian(field, idFields[index], translateValues)
+      )
+    }
+  }
+
+  return lines.length > 0 ? `${head}\n\n${lines.join("\n")}` : head
+}
+
+/**
+ * Pesan WhatsApp berformat rapi dalam bahasa halaman: salam, kalimat
+ * pembuka, lalu baris isian untuk pelanggan. Pakai bersama `whatsappHref()`.
+ *
+ * Pesan ditulis dalam bahasa halaman, supaya pengunjungnya mengerti apa yang
+ * ia kirim. Untuk bahasa di `NEEDS_INDONESIAN`, `build` dipanggil sekali lagi
+ * dengan "id" untuk terjemahan Indonesianya, jadi baris isiannya harus sama
+ * jumlah dan urutannya dengan versi Indonesia.
  *
  * Setiap tombol sebaiknya memakai kalimat pembuka yang berbeda, sehingga
  * admin bisa mengenali dari bagian mana chat berasal.
  *
+ * @param build - Isi pesan dalam bahasa yang diminta: `MessageParts`, atau
+ *   teks kalimat pembuka saja.
+ * @param options.translateValues - Untuk formulir yang sudah diisi pilihan
+ *   atau tanggal; lihat `formatMessage()`.
  * @example
- * whatsappHref(whatsappMessage("id", "saya mau tanya harga spanduk.", ["Ukuran:", "Jumlah:"]))
+ * whatsappHref(whatsappMessage(locale, (lang) => TEXT[lang].message))
  */
 export function whatsappMessage(
   locale: Locale,
-  opening: string,
-  fields: string[] = []
+  build: (locale: Locale) => MessageParts | string,
+  { translateValues = false }: { translateValues?: boolean } = {}
 ): string {
-  const greeting = `${GREETING[locale]} ${opening}`
-  return fields.length > 0 ? `${greeting}\n\n${fields.join("\n")}` : greeting
+  const parts = (lang: Locale): MessageParts => {
+    const result = build(lang)
+    return typeof result === "string" ? { opening: result } : result
+  }
+  return formatMessage(
+    locale,
+    parts(locale),
+    NEEDS_INDONESIAN[locale] ? parts("id") : undefined,
+    translateValues
+  )
+}
+
+/** Kode bahasa peta Google untuk setiap bahasa situs. */
+const MAP_LANGUAGE: Localized = {
+  id: "id",
+  en: "en",
+  ms: "ms",
+  zh: "zh-CN",
+  ja: "ja",
+  ko: "ko",
 }
 
 /**
- * Alamat peta sematan Google Maps. Di halaman Inggris, tulisan dan tombol
- * petanya ikut berbahasa Inggris: kode bahasa `!1sid` di alamat sematan
- * diganti `!1sen` (kode wilayahnya tetap Indonesia).
+ * Alamat peta sematan Google Maps. Tulisan dan tombol petanya mengikuti
+ * bahasa halaman: kode bahasa `!1sid` di alamat sematan diganti, mis. `!1sja`
+ * di halaman Jepang (kode wilayahnya tetap Indonesia).
  */
 export function mapEmbedUrl(locale: Locale): string | null {
   const { embedUrl } = CONTACT.maps
   if (!embedUrl || locale === "id") return embedUrl
-  return embedUrl.replaceAll("!1sid!2sid", "!1sen!2sid")
+  return embedUrl.replaceAll("!1sid!2sid", `!1s${MAP_LANGUAGE[locale]}!2sid`)
 }
 
 /** Link `tel:` untuk menelepon langsung dari HP. */

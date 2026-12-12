@@ -13,23 +13,51 @@ const SCALE = 22
 const GROUND = 240
 
 /** Teks di dalam dan di bawah gambar. */
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     caption: "Ketiga gambar memakai skala yang sama.",
     shop: "toko",
     ladder: "Papan nama di atas lantai satu, dipasang dengan tangga",
     scaffolding: "Papan nama di lantai tiga, dipasang dengan scaffolding",
     pole: "Pole sign: papan nama di atas tiang tinggi di samping bangunan",
   },
-  {
+  en: {
     caption: "All three drawings use the same scale.",
     shop: "shop",
     ladder: "A sign above the ground floor, put up with a ladder",
     scaffolding:
       "A sign at the top of a three-storey building, put up with scaffolding",
     pole: "Pole sign: a sign on a tall pole beside the building",
-  }
-)
+  },
+  ms: {
+    caption: "Ketiga-tiga lukisan menggunakan skala yang sama.",
+    shop: "kedai",
+    ladder: "Papan tanda di atas tingkat bawah, dipasang dengan tangga",
+    scaffolding: "Papan tanda di tingkat tiga, dipasang dengan perancah",
+    pole: "Pole sign: papan tanda di atas tiang tinggi di sebelah bangunan",
+  },
+  zh: {
+    caption: "三张图使用相同的比例。",
+    shop: "店铺",
+    ladder: "一楼上方的招牌，用梯子安装",
+    scaffolding: "三楼的招牌，用脚手架安装",
+    pole: "立柱招牌：建筑旁高柱顶上的招牌",
+  },
+  ja: {
+    caption: "3つの図は同じ縮尺で描いています。",
+    shop: "店舗",
+    ladder: "1階の上の看板。はしごで取り付け",
+    scaffolding: "3階の看板。足場を組んで取り付け",
+    pole: "ポールサイン：建物の横の高いポールの上の看板",
+  },
+  ko: {
+    caption: "세 그림 모두 같은 축척입니다.",
+    shop: "매장",
+    ladder: "1층 위의 간판, 사다리로 설치",
+    scaffolding: "3층의 간판, 비계를 세워 설치",
+    pole: "폴사인: 건물 옆 높은 기둥 위의 간판",
+  },
+})
 
 type Text = (typeof TEXT)["id"]
 

@@ -15,18 +15,38 @@ import { useLocale } from "@/components/locale-provider"
 import { localized } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     open: (alt: string) => `Perbesar foto: ${alt}`,
     dialog: "Foto diperbesar",
     close: "Tutup foto",
   },
-  {
+  en: {
     open: (alt: string) => `Enlarge photo: ${alt}`,
     dialog: "Enlarged photo",
     close: "Close photo",
-  }
-)
+  },
+  ms: {
+    open: (alt: string) => `Besarkan foto: ${alt}`,
+    dialog: "Foto dibesarkan",
+    close: "Tutup foto",
+  },
+  zh: {
+    open: (alt: string) => `放大照片：${alt}`,
+    dialog: "放大的照片",
+    close: "关闭照片",
+  },
+  ja: {
+    open: (alt: string) => `写真を拡大：${alt}`,
+    dialog: "拡大写真",
+    close: "写真を閉じる",
+  },
+  ko: {
+    open: (alt: string) => `사진 확대: ${alt}`,
+    dialog: "확대한 사진",
+    close: "사진 닫기",
+  },
+})
 
 /** Perbesaran saat foto diketuk, dibanding ukuran pas layar. */
 const CLOSE_UP = 2.4

@@ -7,7 +7,7 @@
  * `backdrop-blur`, sehingga isi halaman di belakangnya terlihat samar dan
  * teks putihnya tetap terbaca di atas bagian berlatar gelap maupun terang
  * (Beranda punya keduanya). Di layar kecil (< `md`), daftar menu
- * disembunyikan di balik tombol hamburger, tetapi tautan ganti bahasa tetap
+ * disembunyikan di balik tombol hamburger, tetapi tombol pilihan bahasa tetap
  * kelihatan di bilahnya.
  *
  * Komponen ini adalah Client Component (`"use client"`) karena menyimpan
@@ -17,17 +17,24 @@ import { useState, type ComponentProps } from "react"
 import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Globe, Menu, X } from "lucide-react"
+import { Menu as LanguageMenuParts } from "@base-ui/react/menu"
+import { Check, ChevronDown, Globe, Menu, X } from "lucide-react"
 
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
   HTML_LANG,
   LANGUAGE_NAME,
+  LOCALES,
   localized,
-  otherLocale,
   type Locale,
+  type Localized,
 } from "@/lib/i18n"
-import { NAV_ITEMS, PAGES } from "@/lib/navigation"
+import {
+  languageHrefs,
+  NAV_ITEMS,
+  PAGES,
+  type LanguageGroup,
+} from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 import logoLatarGelap from "@/public/logo-mia-printing-latar-gelap.svg"
 
@@ -37,10 +44,44 @@ import logoLatarGelap from "@/public/logo-mia-printing-latar-gelap.svg"
  */
 const LOGO: StaticImageData = logoLatarGelap
 
-const TEXT = localized(
-  { nav: "Navigasi utama", open: "Buka menu", close: "Tutup menu" },
-  { nav: "Main navigation", open: "Open menu", close: "Close menu" }
-)
+const TEXT = localized({
+  id: {
+    nav: "Navigasi utama",
+    open: "Buka menu",
+    close: "Tutup menu",
+    language: "Pilih bahasa",
+  },
+  en: {
+    nav: "Main navigation",
+    open: "Open menu",
+    close: "Close menu",
+    language: "Choose language",
+  },
+  ms: {
+    nav: "Navigasi utama",
+    open: "Buka menu",
+    close: "Tutup menu",
+    language: "Pilih bahasa",
+  },
+  zh: {
+    nav: "主导航",
+    open: "打开菜单",
+    close: "关闭菜单",
+    language: "选择语言",
+  },
+  ja: {
+    nav: "メインナビゲーション",
+    open: "メニューを開く",
+    close: "メニューを閉じる",
+    language: "言語を選択",
+  },
+  ko: {
+    nav: "주 메뉴",
+    open: "메뉴 열기",
+    close: "메뉴 닫기",
+    language: "언어 선택",
+  },
+})
 
 /**
  * Efek kaca yang dipakai bersama oleh bilah utama dan panel menu mobile.
@@ -87,39 +128,73 @@ function NavItem({
 }
 
 /**
- * Tautan ke halaman yang sama dalam bahasa lain. Memakai `<a>` biasa karena
- * setiap bahasa punya root layout sendiri, jadi halamannya dimuat ulang
- * penuh. Teksnya ditulis dalam bahasa tujuan ("English" di halaman
- * Indonesia), seperti lazimnya pemilih bahasa.
+ * Pilihan bahasa: tombol berisi nama bahasa halaman ini, yang membuka daftar
+ * semua bahasa situs. Setiap nama ditulis dalam bahasanya sendiri ("日本語",
+ * bukan "Jepang"), supaya pengunjung mengenali bahasanya walau belum bisa
+ * membaca bahasa halaman yang sedang tampil.
  *
- * @param href - Alamat tujuan, dari `languageLinks`.
+ * Isinya tautan `<a>` biasa (`Menu.LinkItem`) karena setiap bahasa punya
+ * root layout sendiri, jadi halamannya dimuat ulang penuh.
+ *
+ * @param hrefs - Alamat halaman ini di setiap bahasa, dari `languageHrefs()`.
  */
-function LanguageLink({
+function LanguageMenu({
   locale,
-  href,
-  className,
+  hrefs,
 }: {
   locale: Locale
-  href: string
-  className?: string
+  hrefs: Localized
 }) {
-  const target = otherLocale(locale)
+  const text = TEXT[locale]
 
   return (
-    <a
-      href={href}
-      hrefLang={HTML_LANG[target]}
-      lang={HTML_LANG[target]}
-      className={cn(
-        buttonVariants({ variant: "ghost" }),
-        "h-10 gap-1.5 rounded-full border border-white/15 px-3.5 text-sm",
-        itemColors,
-        className
-      )}
-    >
-      <Globe aria-hidden className="size-4" />
-      {LANGUAGE_NAME[target]}
-    </a>
+    // `modal={false}`: halaman tetap bisa digulir selama daftarnya terbuka.
+    <LanguageMenuParts.Root modal={false}>
+      <LanguageMenuParts.Trigger
+        aria-label={`${text.language}: ${LANGUAGE_NAME[locale]}`}
+        className={cn(
+          buttonVariants({ variant: "ghost" }),
+          "h-10 gap-1.5 rounded-full border border-white/15 px-3.5 text-sm data-popup-open:bg-white/10 data-popup-open:text-white",
+          itemColors
+        )}
+      >
+        <Globe aria-hidden className="size-4" />
+        {LANGUAGE_NAME[locale]}
+        <ChevronDown aria-hidden className="-mr-1 size-3.5 opacity-70" />
+      </LanguageMenuParts.Trigger>
+      <LanguageMenuParts.Portal>
+        {/* `z-50`: di atas Navbar (`z-40`), sejajar tombol WhatsApp. */}
+        <LanguageMenuParts.Positioner
+          side="bottom"
+          align="end"
+          sideOffset={8}
+          className="z-50 outline-none"
+        >
+          <LanguageMenuParts.Popup
+            className={cn(
+              glass,
+              "min-w-44 origin-(--transform-origin) rounded-2xl p-1.5 text-white outline-none transition-[scale,opacity] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none"
+            )}
+          >
+            {LOCALES.map((target) => (
+              <LanguageMenuParts.LinkItem
+                key={target}
+                href={hrefs[target]}
+                hrefLang={HTML_LANG[target]}
+                lang={HTML_LANG[target]}
+                aria-current={target === locale ? "page" : undefined}
+                className="flex h-10 items-center justify-between gap-6 rounded-xl px-3 text-sm text-white/80 outline-none select-none data-highlighted:bg-white/10 data-highlighted:text-white aria-[current=page]:text-white"
+              >
+                {LANGUAGE_NAME[target]}
+                {target === locale && (
+                  <Check aria-hidden className="size-4 text-cyan-300" />
+                )}
+              </LanguageMenuParts.LinkItem>
+            ))}
+          </LanguageMenuParts.Popup>
+        </LanguageMenuParts.Positioner>
+      </LanguageMenuParts.Portal>
+    </LanguageMenuParts.Root>
   )
 }
 
@@ -130,9 +205,8 @@ function LanguageLink({
  * digabung dengan class default melalui `cn()`.
  *
  * @param locale - Bahasa halaman.
- * @param languageLinks - Peta alamat → alamat yang sama di bahasa lain
- *   (`getLanguageLinks()`). Alamat yang tidak ada di peta, mis. halaman 404,
- *   menuju beranda bahasa lain.
+ * @param languageLinks - Setiap halaman dalam semua bahasanya
+ *   (`getLanguageLinks()`), untuk pilihan bahasa.
  */
 export function Navbar({
   locale,
@@ -141,7 +215,7 @@ export function Navbar({
   ...props
 }: ComponentProps<"header"> & {
   locale: Locale
-  languageLinks: Record<string, string>
+  languageLinks: LanguageGroup[]
 }) {
   /** `true` saat panel menu mobile sedang terbuka. */
   const [open, setOpen] = useState(false)
@@ -151,8 +225,7 @@ export function Navbar({
     label: label[locale],
     href: PAGES[page][locale],
   }))
-  const languageHref =
-    languageLinks[pathname] ?? PAGES.home[otherLocale(locale)]
+  const hrefs = languageHrefs(languageLinks, pathname)
 
   return (
     <header
@@ -197,7 +270,7 @@ export function Navbar({
           </Link>
 
           {/* Menu desktop: tampil sejajar mulai breakpoint `md`, ditutup
-              tautan ganti bahasa. */}
+              pilihan bahasa. */}
           <ul className="hidden items-center gap-1 md:flex">
             {items.map((item) => (
               <li key={item.href}>
@@ -208,15 +281,15 @@ export function Navbar({
               </li>
             ))}
             <li className="ml-1">
-              <LanguageLink locale={locale} href={languageHref} />
+              <LanguageMenu locale={locale} hrefs={hrefs} />
             </li>
           </ul>
 
-          {/* Di mobile: tautan ganti bahasa selalu kelihatan, lalu tombol
+          {/* Di mobile: pilihan bahasa selalu kelihatan, lalu tombol
               hamburger. `aria-expanded:*` menimpa warna bawaan varian `ghost`
               saat menu terbuka. */}
           <div className="flex items-center gap-1.5 md:hidden">
-            <LanguageLink locale={locale} href={languageHref} />
+            <LanguageMenu locale={locale} hrefs={hrefs} />
             <Button
               variant="ghost"
               size="icon-lg"

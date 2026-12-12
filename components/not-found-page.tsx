@@ -1,7 +1,8 @@
 /**
- * Isi halaman 404 ("halaman tidak ditemukan") untuk kedua bahasa.
+ * Isi halaman 404 ("halaman tidak ditemukan") untuk setiap bahasa.
  *
- * Dipakai `app/(id)/not-found.tsx` dan `app/(en)/en/not-found.tsx`. Halaman
+ * Dipakai `not-found.tsx` di root layout setiap bahasa, mis.
+ * `app/(id)/not-found.tsx` dan `app/(en)/en/not-found.tsx`. Halaman
  * ini dirender di dalam root layout bahasanya (Navbar, Footer, dan tombol
  * WhatsApp tetap tampil), dan Next.js otomatis menambahkan
  * `<meta name="robots" content="noindex">` agar tidak diindeks mesin pencari.
@@ -19,20 +20,44 @@ import { localized, type Locale } from "@/lib/i18n"
 import { PAGES } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 
-const TEXT = localized(
-  {
+const TEXT = localized({
+  id: {
     title: "Halaman Tidak Ditemukan",
     text: "Alamat yang Anda buka tidak ada atau sudah dipindahkan. Kembali ke beranda, atau lihat apa saja yang bisa kami cetak.",
     home: "Kembali ke Beranda",
     products: "Lihat Produk",
   },
-  {
+  en: {
     title: "Page Not Found",
     text: "The address you opened does not exist or has moved. Go back to the home page, or see what we can print.",
     home: "Back to Home",
     products: "See Products",
-  }
-)
+  },
+  ms: {
+    title: "Halaman Tidak Ditemui",
+    text: "Alamat yang anda buka tidak wujud atau telah dipindahkan. Kembali ke halaman utama, atau lihat apa yang boleh kami cetak.",
+    home: "Kembali ke Halaman Utama",
+    products: "Lihat Produk",
+  },
+  zh: {
+    title: "页面不存在",
+    text: "您打开的地址不存在或已移动。请返回首页，或看看我们能印刷哪些产品。",
+    home: "返回首页",
+    products: "查看产品",
+  },
+  ja: {
+    title: "ページが見つかりません",
+    text: "お探しのページは存在しないか、移動した可能性があります。ホームに戻るか、当店で印刷できる製品をご覧ください。",
+    home: "ホームに戻る",
+    products: "製品を見る",
+  },
+  ko: {
+    title: "페이지를 찾을 수 없습니다",
+    text: "열려고 한 주소가 없거나 다른 곳으로 옮겨졌습니다. 홈으로 돌아가거나 저희가 인쇄할 수 있는 제품을 둘러보세요.",
+    home: "홈으로 돌아가기",
+    products: "제품 보기",
+  },
+})
 
 /**
  * Judul tab sendiri, agar tidak sama dengan judul beranda (diwarisi dari
