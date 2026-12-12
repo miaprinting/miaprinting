@@ -5,7 +5,7 @@
  * Di layar lebar, judul di kiri dan kartu pemesan cepat di kanan; di HP
  * keduanya bertumpuk dengan kartu tepat di bawah judul.
  */
-import type { ComponentProps } from "react"
+import type { ComponentProps, ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Star } from "lucide-react"
@@ -23,63 +23,81 @@ import { cn } from "@/lib/utils"
 import heroBackground from "@/public/hero-background.webp"
 
 const TEXT = localized({
+  // Judul memuat "percetakan" dan lokasi (kata yang dicari orang di Google)
+  // serta menyebut reklame, bukan hanya barang cetakan. Kalimat lokasi
+  // dibuat `block` agar kalimat produk selalu mulai di baris baru.
   id: {
-    eyebrow: (area: string) => `Percetakan di ${area}`,
-    title: <>Cetak spanduk, stiker, sampai kaos. Cukup chat dari HP.</>,
-    lead: "Kirim file atau ide Anda lewat WhatsApp. Admin kami bantu memilih bahan dan ukuran, lalu mengirim harga. Pesanan siap diambil di toko.",
+    eyebrow: "Pesan lewat WhatsApp",
+    title: (area: ReactNode) => (
+      <>
+        <span className="block">Percetakan di {area}.</span> Spanduk, stiker, kaos, sampai papan nama toko.
+      </>
+    ),
+    lead: "Digital printing, offset, sablon, dan reklame di satu tempat. Kirim file atau ide Anda lewat WhatsApp, admin kami bantu memilih bahan dan ukuran, lalu mengirim harga.",
     rating: (value: string, count: string) =>
       `${value} di Google · ${count} ulasan`,
     products: "Lihat semua produk",
   },
   en: {
-    eyebrow: (area: string) => `Print shop in ${area}`,
+    eyebrow: "Order on WhatsApp",
     // "T-shirts" tidak boleh terpenggal di tanda hubungnya.
-    title: (
+    title: (area: ReactNode) => (
       <>
-        Print banners, stickers, even{" "}
-        <span className="whitespace-nowrap">T-shirts</span>. Just chat from
-        your phone.
+        <span className="block">Print shop in {area}.</span> Banners, stickers,{" "}
+        <span className="whitespace-nowrap">T-shirts</span>, even shop signs.
       </>
     ),
-    lead: "Send your file or idea on WhatsApp. Our admin helps you choose the material and size, then sends you a price. Your order is ready to collect at the shop.",
+    lead: "Digital printing, offset, screen printing and signage in one place. Send your file or idea on WhatsApp; our admin helps you choose the material and size, then sends you a price.",
     rating: (value: string, count: string) =>
       `${value} on Google · ${count} reviews`,
     products: "See all products",
   },
   ms: {
-    eyebrow: (area: string) => `Kedai percetakan di ${area}`,
-    title: (
+    eyebrow: "Tempah melalui WhatsApp",
+    title: (area: ReactNode) => (
       <>
-        Cetak kain rentang, pelekat, hingga{" "}
-        <span className="whitespace-nowrap">baju-T</span>. Cukup sembang dari
-        telefon.
+        <span className="block">Kedai percetakan di {area}.</span> Kain rentang, pelekat,{" "}
+        <span className="whitespace-nowrap">baju-T</span>, hingga papan tanda
+        kedai.
       </>
     ),
-    lead: "Hantar fail atau idea anda melalui WhatsApp. Admin kami membantu memilih bahan dan saiz, kemudian menghantar harga. Tempahan sedia diambil di kedai.",
+    lead: "Cetakan digital, offset, cetakan skrin dan papan tanda di satu tempat. Hantar fail atau idea anda melalui WhatsApp, admin kami membantu memilih bahan dan saiz, kemudian menghantar harga.",
     rating: (value: string, count: string) =>
       `${value} di Google · ${count} ulasan`,
     products: "Lihat semua produk",
   },
   zh: {
-    eyebrow: (area: string) => `${area} 的印刷店`,
-    title: <>横幅、贴纸、T 恤都能印。用手机聊天就能下单。</>,
-    lead: "通过 WhatsApp 发送文件或想法。客服会帮您选择材料和尺寸，然后报价。订单做好后到店自取。",
+    eyebrow: "通过 WhatsApp 下单",
+    title: (area: ReactNode) => (
+      <>
+        <span className="block">{area} 的印刷店。</span>横幅、贴纸、T 恤，还有店铺招牌。
+      </>
+    ),
+    lead: "数码印刷、胶印、丝网印刷和招牌制作，一站完成。通过 WhatsApp 发送文件或想法，客服会帮您选择材料和尺寸，然后报价。",
     rating: (value: string, count: string) =>
       `Google 评分 ${value} · ${count} 条评价`,
     products: "查看全部产品",
   },
   ja: {
-    eyebrow: (area: string) => `${area}の印刷店`,
-    title: <>横断幕、ステッカー、Tシャツまで。スマホのチャットで注文できます。</>,
-    lead: "ファイルやアイデアをWhatsAppで送ってください。担当者が素材とサイズ選びをお手伝いし、見積もりをお送りします。ご注文の品は店舗でお受け取りいただけます。",
+    eyebrow: "WhatsAppで注文",
+    title: (area: ReactNode) => (
+      <>
+        <span className="block">{area}の印刷店。</span>横断幕、ステッカー、Tシャツから店舗看板まで。
+      </>
+    ),
+    lead: "デジタル印刷、オフセット印刷、シルクスクリーン、看板制作をまとめてお任せください。ファイルやアイデアをWhatsAppで送っていただければ、担当者が素材とサイズ選びをお手伝いし、見積もりをお送りします。",
     rating: (value: string, count: string) =>
       `Google評価 ${value} · ${count}件のレビュー`,
     products: "すべての製品を見る",
   },
   ko: {
-    eyebrow: (area: string) => `${area}의 인쇄소`,
-    title: <>현수막, 스티커, 티셔츠까지. 휴대폰으로 채팅만 하면 됩니다.</>,
-    lead: "WhatsApp으로 파일이나 아이디어를 보내 주세요. 담당자가 재료와 크기 선택을 도와드리고 견적을 보내 드립니다. 주문품은 매장에서 받아 가시면 됩니다.",
+    eyebrow: "WhatsApp으로 주문",
+    title: (area: ReactNode) => (
+      <>
+        <span className="block">{area}의 인쇄소.</span> 현수막, 스티커, 티셔츠부터 매장 간판까지.
+      </>
+    ),
+    lead: "디지털 인쇄, 오프셋 인쇄, 실크스크린, 간판 제작을 한곳에서. WhatsApp으로 파일이나 아이디어를 보내 주시면 담당자가 재료와 크기 선택을 도와드리고 견적을 보내 드립니다.",
     rating: (value: string, count: string) =>
       `Google 평점 ${value} · 리뷰 ${count}개`,
     products: "모든 제품 보기",
@@ -143,13 +161,13 @@ export function Hero({
         <div className="flex flex-col items-start gap-6">
           <p className="flex items-center gap-3 text-sm font-medium tracking-widest text-white/75 uppercase">
             <CmykDots />
-            {text.eyebrow(area ?? "Tangerang")}
+            {text.eyebrow}
           </p>
           <h1
             id="beranda-judul"
             className="font-heading text-4xl font-bold tracking-tight text-balance text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]"
           >
-            {text.title}
+            {text.title(<Place name={area ?? "Tangerang"} />)}
           </h1>
           <p className="max-w-xl text-base text-pretty text-white/80 sm:text-xl">
             {text.lead}
@@ -195,6 +213,19 @@ export function Hero({
       </div>
     </section>
   )
+}
+
+/**
+ * Nama lokasi di judul: tiap bagian yang dipisah koma tidak terpenggal,
+ * jadi "Pasar Kemis" tidak terbelah di dua baris.
+ */
+function Place({ name }: { name: string }) {
+  return name.split(", ").map((part, index) => (
+    <span key={part}>
+      {index > 0 && ", "}
+      <span className="whitespace-nowrap">{part}</span>
+    </span>
+  ))
 }
 
 /** Empat titik warna tinta cetak (cyan, magenta, kuning, putih). */
