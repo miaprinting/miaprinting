@@ -32,7 +32,9 @@ import {
   Layers,
   MessageCircle,
   Phone,
+  Printer,
   Quote,
+  Receipt,
   Star,
   Store,
   TriangleAlert,
@@ -800,10 +802,27 @@ function getOrderSteps(locale: Locale): { title: string; text: string }[] {
 
 /** Warna nomor langkah (cyan, magenta, kuning, hitam), kontras ≥ 4,5:1. */
 const STEP_TONES = [
-  "bg-cyan-700 text-white",
-  "bg-fuchsia-600 text-white",
-  "bg-yellow-400 text-neutral-950",
-  "bg-neutral-900 text-white",
+  "bg-cyan-700 text-white shadow-cyan-700/30",
+  "bg-fuchsia-600 text-white shadow-fuchsia-600/30",
+  "bg-yellow-400 text-neutral-950 shadow-yellow-500/40",
+  "bg-neutral-900 text-white shadow-neutral-900/30",
+]
+
+/** Gradasi rel antarlangkah: dari warna langkah ini ke langkah berikutnya. */
+const STEP_RAILS = [
+  "from-cyan-700 to-fuchsia-600",
+  "from-fuchsia-600 to-yellow-400",
+  "from-yellow-400 to-neutral-900",
+]
+
+/** Ikon tiap langkah pemesanan. */
+const STEP_ICONS: IconComponent[] = [MessageCircle, Receipt, Printer, Store]
+
+const STEP_ICON_TONES = [
+  "text-cyan-700",
+  "text-fuchsia-600",
+  "text-yellow-500",
+  "text-neutral-800",
 ]
 
 /** Format file yang diterima (sama dengan tanya jawab di `content/faq.tsx`). */
@@ -1197,8 +1216,14 @@ export function HomePage({ locale }: { locale: Locale }) {
       {/* 5. Cara pesan. */}
       <section
         aria-labelledby="cara-judul"
-        className="bg-neutral-50 py-16 sm:py-24"
+        className="relative isolate overflow-hidden bg-neutral-50 py-16 sm:py-24"
       >
+        {/* Bercak tinta CMYK di belakang kartu kaca. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -top-24 -left-24 size-96 rounded-full bg-cyan-400/25 blur-3xl" />
+          <div className="absolute top-1/3 left-1/2 size-80 -translate-x-1/2 rounded-full bg-fuchsia-400/20 blur-3xl" />
+          <div className="absolute -right-24 -bottom-24 size-96 rounded-full bg-yellow-300/30 blur-3xl" />
+        </div>
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <SectionHeading
             id="cara-judul"
@@ -1206,31 +1231,89 @@ export function HomePage({ locale }: { locale: Locale }) {
             title={text.steps.title}
             description={text.steps.description}
           />
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {getOrderSteps(locale).map((step, index) => (
-              <li
-                key={step.title}
-                className="flex flex-col gap-3 rounded-3xl border border-neutral-200 bg-white p-6"
-              >
-                <span
-                  aria-hidden
-                  className={cn(
-                    "flex size-11 items-center justify-center rounded-2xl font-heading text-lg font-bold",
-                    STEP_TONES[index % STEP_TONES.length]
-                  )}
+          <ol className="relative mt-12 grid gap-0 lg:grid-cols-4 lg:gap-5">
+            {getOrderSteps(locale).map((step, index, all) => {
+              const Icon = STEP_ICONS[index % STEP_ICONS.length]
+              const last = index === all.length - 1
+              return (
+                <li
+                  key={step.title}
+                  className="group flex gap-4 lg:flex-col lg:gap-5"
                 >
-                  {index + 1}
-                </span>
-                <h3 className="font-heading text-lg font-bold">
-                  <span className="sr-only">{text.steps.step(index + 1)}</span>
-                  {step.title}
-                </h3>
-                <p className="text-[0.9375rem] text-pretty text-neutral-600">
-                  {step.text}
-                </p>
-              </li>
-            ))}
+                  {/* Rel penghubung: tegak di HP, mendatar di layar lebar. */}
+                  <div
+                    aria-hidden
+                    className="flex flex-col items-center lg:flex-row"
+                  >
+                    <span
+                      className={cn(
+                        "relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full font-heading text-lg font-bold shadow-lg ring-4 ring-white/80 transition-transform duration-300 group-hover:scale-110",
+                        STEP_TONES[index % STEP_TONES.length]
+                      )}
+                    >
+                      {index + 1}
+                    </span>
+                    {!last && (
+                      <span
+                        className={cn(
+                          "w-0.5 flex-1 rounded-full bg-linear-to-b opacity-60 lg:ml-3 lg:h-0.5 lg:w-auto lg:bg-linear-to-r",
+                          STEP_RAILS[index % STEP_RAILS.length]
+                        )}
+                      />
+                    )}
+                  </div>
+                  <div
+                    className={cn(
+                      "relative flex flex-1 flex-col overflow-hidden rounded-3xl border border-white/80 bg-white/60 p-6 shadow-xl shadow-neutral-900/5 ring-1 ring-neutral-900/5 backdrop-blur-xl transition duration-300 group-hover:-translate-y-1 group-hover:bg-white/80 group-hover:shadow-2xl",
+                      !last && "mb-6 lg:mb-0"
+                    )}
+                  >
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute -right-2 -bottom-8 font-heading text-[8rem] leading-none font-bold text-neutral-900/[0.04] select-none"
+                    >
+                      {index + 1}
+                    </span>
+                    <Icon
+                      aria-hidden
+                      className={cn(
+                        "size-7",
+                        STEP_ICON_TONES[index % STEP_ICON_TONES.length]
+                      )}
+                    />
+                    <h3 className="mt-4 font-heading text-lg font-bold text-balance">
+                      <span className="sr-only">
+                        {text.steps.step(index + 1)}
+                      </span>
+                      {step.title}
+                    </h3>
+                    <p className="relative mt-2 text-[0.9375rem] text-pretty text-neutral-600">
+                      {step.text}
+                    </p>
+                  </div>
+                </li>
+              )
+            })}
           </ol>
+          <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-3xl border border-white/80 bg-white/50 p-5 shadow-lg shadow-neutral-900/5 ring-1 ring-neutral-900/5 backdrop-blur-xl sm:flex-row sm:items-center sm:p-6">
+            <p className="max-w-xl text-pretty text-neutral-700">
+              <span className="font-heading font-bold text-neutral-950">
+                {text.location.ready}
+              </span>{" "}
+              {text.location.readyText}
+            </p>
+            <a
+              href={whatsappHref(
+                whatsappMessage(locale, (lang) => TEXT[lang].location.message)
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(whatsappButtonClass, "shrink-0")}
+            >
+              <WhatsAppIcon className="size-5" />
+              {text.location.chat}
+            </a>
+          </div>
         </div>
       </section>
 
