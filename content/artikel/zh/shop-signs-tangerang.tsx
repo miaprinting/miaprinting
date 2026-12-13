@@ -32,6 +32,7 @@ import bright from "@/public/artikel/jasa-papan-nama-toko-tangerang/bright-eyewe
 import brightDekat from "@/public/artikel/jasa-papan-nama-toko-tangerang/bright-eyewear-dekat.webp"
 import brightRangka from "@/public/artikel/jasa-papan-nama-toko-tangerang/bright-eyewear-rangka.webp"
 import fasadMalam from "@/public/artikel/jasa-papan-nama-toko-tangerang/huruf-timbul-toko-menyala-malam.webp"
+import neonBoxBpjs from "@/public/artikel/jasa-papan-nama-toko-tangerang/neon-box-bpjs-optik-joy.webp"
 import papanFasad from "@/public/artikel/jasa-papan-nama-toko-tangerang/papan-nama-toko-huruf-timbul.webp"
 import poleSign from "@/public/artikel/jasa-papan-nama-toko-tangerang/pole-sign-optik-tangsel.webp"
 import poleSignDekat from "@/public/artikel/jasa-papan-nama-toko-tangerang/pole-sign-optik-tangsel-dekat.webp"
@@ -52,7 +53,7 @@ export const article: Article = {
   category: "layanan",
   line: "reklame",
   publishedAt: "2026-12-06",
-  updatedAt: "2026-12-07",
+  updatedAt: "2026-12-13",
   readingMinutes: 3,
   // Senada dengan fasad cokelat dan huruf putih Bright Eyewear.
   sign: { wall: "cokelat", light: "putih" },
@@ -285,6 +286,21 @@ function Body() {
             title: "立柱招牌",
             text: "还要制作招牌板和立柱。",
           },
+        ]}
+      />
+      <P>
+        Optik JOY Express 的 BPJS
+        灯箱就属于中间这一种。它装在高楼层，在雨棚上方，所以我们搭了脚手架来安装。
+      </P>
+      <Photo
+        image={neonBoxBpjs}
+        alt="Mia Printing 制作的 Optik JOY Express 门面白色灯箱，写着 Melayani Peserta BPJS Kesehatan，下方是红色雨棚"
+        caption="灯箱正好占满两根柱子之间的宽度。"
+        plainOnPhone
+        points={[
+          { x: 80, y: 66, labelX: 80, labelY: 90, text: "灯箱" },
+          { x: 40, y: 85, labelX: 30, labelY: 92, text: "雨棚" },
+          { x: 4, y: 35, labelX: 11, labelY: 90, text: "柱子" },
         ]}
       />
       <P>

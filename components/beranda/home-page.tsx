@@ -23,7 +23,7 @@
  */
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
-import Image from "next/image"
+import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
 import {
   ArrowRight,
@@ -84,6 +84,8 @@ import {
 } from "@/lib/site"
 import { TESTIMONIALS } from "@/lib/testimonials"
 import { cn } from "@/lib/utils"
+
+import neonBoxWarung from "@/public/beranda/neon-box-warung-makan.webp"
 
 /**
  * Judul & deskripsi beranda memakai default dari root layout; di sini hanya
@@ -829,12 +831,15 @@ const STEP_ICON_TONES = [
 const FILE_FORMATS = ["PDF", "CDR", "AI", "PSD", "JPG / PNG"]
 
 /**
- * Foto hasil kerja asli, dari katalog produk. Yang pertama tampil besar.
- * Kartu menautkan ke artikelnya (`article`, slug Indonesia) bila sudah ada
- * dalam bahasa halaman, atau ke lininya di halaman Produk.
+ * Foto hasil kerja asli, dari katalog produk kecuali bila `image` diisi.
+ * Yang pertama tampil besar. Kartu menautkan ke artikelnya (`article`, slug
+ * Indonesia) bila sudah ada dalam bahasa halaman, atau ke lininya di halaman
+ * Produk.
  */
 const WORKS: {
   product: string
+  /** Foto proyek ini, bila katalog produknya sudah memakai foto lain. */
+  image?: StaticImageData
   title: Localized
   detail: Localized
   alt: Localized
@@ -872,6 +877,7 @@ const WORKS: {
   },
   {
     product: "neon-box",
+    image: neonBoxWarung,
     title: {
       id: "Neon box",
       en: "Neon box",
@@ -1396,7 +1402,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 )}
               >
                 <Image
-                  src={getProduct(work.product).image}
+                  src={work.image ?? getProduct(work.product).image}
                   alt={work.alt[locale]}
                   fill
                   placeholder="blur"

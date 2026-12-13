@@ -32,6 +32,7 @@ import bright from "@/public/artikel/jasa-papan-nama-toko-tangerang/bright-eyewe
 import brightDekat from "@/public/artikel/jasa-papan-nama-toko-tangerang/bright-eyewear-dekat.webp"
 import brightRangka from "@/public/artikel/jasa-papan-nama-toko-tangerang/bright-eyewear-rangka.webp"
 import fasadMalam from "@/public/artikel/jasa-papan-nama-toko-tangerang/huruf-timbul-toko-menyala-malam.webp"
+import neonBoxBpjs from "@/public/artikel/jasa-papan-nama-toko-tangerang/neon-box-bpjs-optik-joy.webp"
 import papanFasad from "@/public/artikel/jasa-papan-nama-toko-tangerang/papan-nama-toko-huruf-timbul.webp"
 import poleSign from "@/public/artikel/jasa-papan-nama-toko-tangerang/pole-sign-optik-tangsel.webp"
 import poleSignDekat from "@/public/artikel/jasa-papan-nama-toko-tangerang/pole-sign-optik-tangsel-dekat.webp"
@@ -52,7 +53,7 @@ export const article: Article = {
   category: "layanan",
   line: "reklame",
   publishedAt: "2026-12-06",
-  updatedAt: "2026-12-07",
+  updatedAt: "2026-12-13",
   readingMinutes: 3,
   // Senada dengan fasad cokelat dan huruf putih Bright Eyewear.
   sign: { wall: "cokelat", light: "putih" },
@@ -294,6 +295,21 @@ function Body() {
             title: "폴사인",
             text: "간판과 기둥도 만듭니다.",
           },
+        ]}
+      />
+      <P>
+        Optik JOY Express에 있는 BPJS 라이트박스 간판이 가운데 경우의
+        예입니다. 위층의 차양 위에 있어서 비계를 설치해 달았습니다.
+      </P>
+      <Photo
+        image={neonBoxBpjs}
+        alt="Mia Printing이 만든 Optik JOY Express 외벽의 흰색 라이트박스 간판, Melayani Peserta BPJS Kesehatan 문구, 아래에 빨간 차양"
+        caption="라이트박스 간판이 건물 기둥 사이의 폭을 꽉 채웁니다."
+        plainOnPhone
+        points={[
+          { x: 80, y: 66, labelX: 80, labelY: 90, text: "라이트박스 간판" },
+          { x: 40, y: 85, labelX: 30, labelY: 92, text: "차양" },
+          { x: 4, y: 35, labelX: 11, labelY: 90, text: "건물 기둥" },
         ]}
       />
       <P>

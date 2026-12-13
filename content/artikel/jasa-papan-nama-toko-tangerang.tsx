@@ -39,6 +39,7 @@ import bright from "@/public/artikel/jasa-papan-nama-toko-tangerang/bright-eyewe
 import brightDekat from "@/public/artikel/jasa-papan-nama-toko-tangerang/bright-eyewear-dekat.webp"
 import brightRangka from "@/public/artikel/jasa-papan-nama-toko-tangerang/bright-eyewear-rangka.webp"
 import fasadMalam from "@/public/artikel/jasa-papan-nama-toko-tangerang/huruf-timbul-toko-menyala-malam.webp"
+import neonBoxBpjs from "@/public/artikel/jasa-papan-nama-toko-tangerang/neon-box-bpjs-optik-joy.webp"
 import papanFasad from "@/public/artikel/jasa-papan-nama-toko-tangerang/papan-nama-toko-huruf-timbul.webp"
 import poleSign from "@/public/artikel/jasa-papan-nama-toko-tangerang/pole-sign-optik-tangsel.webp"
 import poleSignDekat from "@/public/artikel/jasa-papan-nama-toko-tangerang/pole-sign-optik-tangsel-dekat.webp"
@@ -59,7 +60,7 @@ export const article: Article = {
   category: "layanan",
   line: "reklame",
   publishedAt: "2026-12-06",
-  updatedAt: "2026-12-07",
+  updatedAt: "2026-12-13",
   readingMinutes: 3,
   // Senada dengan fasad cokelat dan huruf putih Bright Eyewear.
   sign: { wall: "cokelat", light: "putih" },
@@ -303,6 +304,22 @@ function Body() {
             title: "Pole sign",
             text: "Papan dan tiangnya ikut dibuat.",
           },
+        ]}
+      />
+      <P>
+        Neon box BPJS di Optik JOY Express termasuk yang di tengah. Letaknya
+        setinggi lantai dua, di atas kanopi, jadi kami pasang dengan
+        scaffolding.
+      </P>
+      <Photo
+        image={neonBoxBpjs}
+        alt="Neon box putih bertuliskan Melayani Peserta BPJS Kesehatan di fasad Optik JOY Express, buatan Mia Printing, dengan kanopi merah di bawahnya"
+        caption="Lebar neon box-nya pas dari pilar ke pilar."
+        plainOnPhone
+        points={[
+          { x: 80, y: 66, labelX: 80, labelY: 90, text: "Neon box" },
+          { x: 40, y: 85, labelX: 30, labelY: 92, text: "Kanopi" },
+          { x: 4, y: 35, labelX: 11, labelY: 90, text: "Pilar" },
         ]}
       />
       <P>

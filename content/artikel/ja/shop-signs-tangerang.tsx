@@ -32,6 +32,7 @@ import bright from "@/public/artikel/jasa-papan-nama-toko-tangerang/bright-eyewe
 import brightDekat from "@/public/artikel/jasa-papan-nama-toko-tangerang/bright-eyewear-dekat.webp"
 import brightRangka from "@/public/artikel/jasa-papan-nama-toko-tangerang/bright-eyewear-rangka.webp"
 import fasadMalam from "@/public/artikel/jasa-papan-nama-toko-tangerang/huruf-timbul-toko-menyala-malam.webp"
+import neonBoxBpjs from "@/public/artikel/jasa-papan-nama-toko-tangerang/neon-box-bpjs-optik-joy.webp"
 import papanFasad from "@/public/artikel/jasa-papan-nama-toko-tangerang/papan-nama-toko-huruf-timbul.webp"
 import poleSign from "@/public/artikel/jasa-papan-nama-toko-tangerang/pole-sign-optik-tangsel.webp"
 import poleSignDekat from "@/public/artikel/jasa-papan-nama-toko-tangerang/pole-sign-optik-tangsel-dekat.webp"
@@ -52,7 +53,7 @@ export const article: Article = {
   category: "layanan",
   line: "reklame",
   publishedAt: "2026-12-06",
-  updatedAt: "2026-12-07",
+  updatedAt: "2026-12-13",
   readingMinutes: 3,
   // Senada dengan fasad cokelat dan huruf putih Bright Eyewear.
   sign: { wall: "cokelat", light: "putih" },
@@ -287,6 +288,21 @@ function Body() {
             title: "ポールサイン",
             text: "看板とポールも製作します。",
           },
+        ]}
+      />
+      <P>
+        Optik JOY
+        ExpressにあるBPJSの電飾看板は、真ん中の例です。上の階、ひさしの上にあるので、足場を組んで取り付けました。
+      </P>
+      <Photo
+        image={neonBoxBpjs}
+        alt="Mia Printingが製作した、Optik JOY Expressの外壁の白い電飾看板。「Melayani Peserta BPJS Kesehatan」の文字。下に赤いひさし"
+        caption="電飾看板は、柱から柱までの幅いっぱいです。"
+        plainOnPhone
+        points={[
+          { x: 80, y: 66, labelX: 80, labelY: 90, text: "電飾看板" },
+          { x: 40, y: 85, labelX: 30, labelY: 92, text: "ひさし" },
+          { x: 4, y: 35, labelX: 11, labelY: 90, text: "柱" },
         ]}
       />
       <P>
