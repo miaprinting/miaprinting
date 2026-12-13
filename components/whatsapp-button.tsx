@@ -77,14 +77,28 @@ export function WhatsAppButton({
         aria-label={text.label}
         className={cn(
           // `fixed` + `z-50`: menempel di pojok kanan bawah, di atas konten lain.
-          // `#25D366` adalah warna hijau resmi WhatsApp.
-          "fixed right-4 bottom-4 z-50 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/25 transition-transform outline-none hover:scale-105 focus-visible:ring-4 focus-visible:ring-[#25D366]/50 active:scale-95 sm:right-6 sm:bottom-6",
+          "group fixed right-4 bottom-4 z-50 flex items-center rounded-full outline-none sm:right-6 sm:bottom-6",
           isArticleList && "max-sm:hidden",
           className
         )}
         {...props}
       >
-        <WhatsAppIcon className="size-7" />
+        {/* Label kaca di kiri tombol, hanya di layar lebar. */}
+        <span
+          aria-hidden
+          className="-mr-4 hidden items-center rounded-l-full border border-r-0 border-white/70 bg-white/80 py-2 pr-7 pl-4 text-sm font-semibold text-[#128C4B] shadow-lg shadow-black/10 backdrop-blur-xl transition-all duration-300 group-hover:pr-9 md:flex"
+        >
+          {text.label}
+        </span>
+        {/* `#25D366` adalah warna hijau resmi WhatsApp. */}
+        <span className="relative flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/25 transition-transform group-hover:scale-105 group-focus-visible:ring-4 group-focus-visible:ring-[#25D366]/50 group-active:scale-95">
+          {/* Gelombang berdenyut; mati bila pengguna memilih kurangi animasi. */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 rounded-full bg-[#25D366] opacity-40 motion-safe:animate-ping motion-safe:[animation-duration:2s]"
+          />
+          <WhatsAppIcon className="relative size-7" />
+        </span>
       </a>
     </>
   )
