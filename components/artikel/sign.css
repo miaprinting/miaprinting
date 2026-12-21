@@ -18,6 +18,7 @@
  *   6. Kolom baca.
  *   7. Gambar garis (biaya, pole sign, kalkulator).
  *   8. Cutting sticker (lapisan warna, cara menempel).
+ *   9. Paper bag (urutan harga).
  *
  * Saat mode berganti, yang memudar hanya latar dan garis. Warna teks langsung
  * berganti: warna diwariskan, jadi peralihan di beberapa tingkat akan saling
@@ -56,6 +57,10 @@
   --sticker-film: rgb(255 255 255 / 0.5);
   --sticker-film-line: rgb(58 40 14 / 0.34);
   --sticker-mask: rgb(255 214 130 / 0.42);
+  --bag-paper: #fff;
+  --bag-side: oklch(0.9 0.008 85);
+  --bag-inside: oklch(0.72 0.006 85);
+  --bag-rope: #138a8a;
   --band: rgb(var(--glow-day));
   color-scheme: light;
 }
@@ -85,6 +90,10 @@
   --sticker-film: rgb(255 255 255 / 0.1);
   --sticker-film-line: rgb(255 255 255 / 0.34);
   --sticker-mask: rgb(255 225 165 / 0.2);
+  --bag-paper: oklch(0.31 0 0);
+  --bag-side: oklch(0.25 0 0);
+  --bag-inside: oklch(0.45 0 0);
+  --bag-rope: #3cc4bf;
   --band: rgb(var(--glow));
   color-scheme: dark;
 }
@@ -787,6 +796,29 @@
   [data-stacked] .color-layers-apart {
     opacity: 0;
     transition-delay: 0s;
+  }
+
+  /* 9. Paper bag ---------------------------------------------------------- */
+
+  /* Isinya padat (tidak tembus pandang), supaya tas di depan menutupi garis
+     tas di belakangnya. Warna talinya dari ilustrasi tas klinik di artikel. */
+  .bag-paper {
+    fill: var(--bag-paper);
+  }
+  .bag-side {
+    fill: var(--bag-side);
+  }
+  .bag-inside {
+    fill: var(--bag-inside);
+  }
+  .bag-rope {
+    stroke: var(--bag-rope);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+  .bag-eyelet {
+    fill: var(--bag-paper);
+    stroke-width: 1.6;
   }
 
   @media (prefers-reduced-motion: reduce) {

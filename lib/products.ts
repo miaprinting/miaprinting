@@ -12,7 +12,8 @@ import type { Localized } from "@/lib/i18n"
 import type { ServiceLineId } from "@/lib/service-lines"
 // Satu file gambar per produk. Sebagian besar masih placeholder (bertuliskan
 // "CONTOH · rasio"); yang sudah foto asli: `kaos.webp`, `stiker.webp`, dan
-// semua produk Reklame kecuali `billboard.webp`. Untuk mengganti placeholder
+// semua produk Reklame kecuali `billboard.webp`. `paper-bag.webp` ilustrasi
+// buatan AI (lihat `ai` di bawah). Untuk mengganti placeholder
 // dengan foto asli, cukup timpa file dengan nama yang sama (lebar 1200px).
 // Rasio di placeholder adalah saran rasio foto pengganti agar susunan masonry
 // di halaman Produk tetap seimbang; foto yang rasionya berbeda bisa
@@ -72,6 +73,11 @@ export type Product = {
    * `{ id: "1–2 hari kerja", en: "1–2 working days" }`. Kosong = tidak tampil.
    */
   leadTime?: Localized
+  /**
+   * `true` bila gambarnya ilustrasi buatan AI, bukan foto hasil kerja.
+   * Kartunya diberi label "Ilustrasi AI".
+   */
+  ai?: boolean
 }
 
 /**
@@ -319,6 +325,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "paper-bag",
     image: paperBag,
+    ai: true,
     line: "offset",
     title: {
       id: "Paper Bag",
@@ -329,13 +336,14 @@ export const PRODUCTS: Product[] = [
       ko: "종이 쇼핑백",
     },
     description: {
-      id: "Tas kertas berlogo untuk toko dan acara.",
-      en: "Paper bags with your logo, for shops and events.",
-      ms: "Beg kertas berlogo untuk kedai dan acara.",
-      zh: "印有标志的纸袋，适合店铺和活动。",
-      ja: "ロゴ入りの紙袋。店舗やイベントに。",
-      ko: "매장과 행사용 로고 인쇄 종이 쇼핑백.",
+      id: "Tas kertas berlogo untuk klinik, toko, dan acara.",
+      en: "Paper bags with your logo, for clinics, shops and events.",
+      ms: "Beg kertas berlogo untuk klinik, kedai dan acara.",
+      zh: "印有标志的纸袋，适合诊所、店铺和活动。",
+      ja: "ロゴ入りの紙袋。クリニックや店舗、イベントに。",
+      ko: "클리닉, 매장, 행사용 로고 인쇄 종이 쇼핑백.",
     },
+    article: "cetak-paper-bag-tangerang",
   },
   {
     id: "buku",

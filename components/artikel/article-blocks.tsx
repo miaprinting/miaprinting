@@ -8,7 +8,8 @@
  * tengah, sedangkan blok ber-class `wide` melebar. Alat bantu dan gambar ada
  * di file masing-masing: `TryName`, `CostDrawing`, `PoleSignDrawing`,
  * `LetterHeightTool`, `LetterCount`, `WallFitTool`, `ColorLayers`,
- * `StickerCostDrawing`, `MaskingSteps`, `OrderForm`, `Schedule`.
+ * `StickerCostDrawing`, `MaskingSteps`, `PaperBagCostDrawing`, `OrderForm`,
+ * `Schedule`.
  */
 import type { CSSProperties, ReactNode } from "react"
 import { CircleCheck } from "@/components/icons"

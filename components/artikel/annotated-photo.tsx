@@ -8,6 +8,7 @@
 import type { CSSProperties } from "react"
 import Image, { type StaticImageData } from "next/image"
 
+import { AiBadge } from "@/components/ai-badge"
 import { PhotoZoom } from "@/components/artikel/photo-zoom"
 import { cn } from "@/lib/utils"
 
@@ -52,6 +53,12 @@ export type AnnotatedPhotoProps = {
    * bernomornya disembunyikan.
    */
   plainOnPhone?: boolean
+  /**
+   * `true` bila gambarnya ilustrasi buatan AI, bukan foto hasil kerja. Di
+   * pojok kiri atasnya tampil label "Ilustrasi AI"; sebutkan juga di `alt`
+   * dan `caption`.
+   */
+  ai?: boolean
   className?: string
 }
 
@@ -68,6 +75,7 @@ export function AnnotatedPhoto({
   imageClassName,
   listClassName,
   plainOnPhone = false,
+  ai = false,
   className,
 }: AnnotatedPhotoProps) {
   return (
@@ -120,6 +128,8 @@ export function AnnotatedPhoto({
               {index + 1}
             </span>
           ))}
+
+          {ai && <AiBadge />}
 
           {full && (
             <PhotoZoom

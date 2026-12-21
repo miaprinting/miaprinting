@@ -17,6 +17,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "@/components/icons"
 
+import { AiBadge } from "@/components/ai-badge"
 import { articleFromIdSlug, articlePath } from "@/lib/articles"
 import { localized, type Locale } from "@/lib/i18n"
 import { PRODUCTS } from "@/lib/products"
@@ -109,6 +110,8 @@ export function ProductGallery({
               // `h-auto` menjaga rasio asli gambar, kunci tampilan masonry.
               className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
             />
+
+            {product.ai && <AiBadge />}
 
             {/* Link ke artikel terkait, sebagai pil kaca di pojok kanan
                 atas agar foto (yang bisa pendek, mis. 16:9) tidak makin

@@ -154,6 +154,7 @@ export function ArticleHeader({ article }: { article: Article }) {
               full={hero.full}
               alt={hero.alt}
               points={hero.points}
+              ai={hero.ai}
               preload
               sizes="(min-width: 1152px) 760px, 100vw"
               listClassName="px-4 pb-1"

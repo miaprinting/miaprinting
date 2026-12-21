@@ -10,6 +10,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "@/components/icons"
 
+import { AiBadge } from "@/components/ai-badge"
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
 import { articlePath, type Article } from "@/lib/articles"
 import { localized, type Locale } from "@/lib/i18n"
@@ -181,7 +182,7 @@ function ArticleShop({
         href={articlePath(article)}
         className={cn("group flex w-full flex-col rounded-t-sm", focusClass)}
       >
-        <div className="aspect-video overflow-hidden border-t-12 border-(--awning)">
+        <div className="relative aspect-video overflow-hidden border-t-12 border-(--awning)">
           <Image
             src={cover.image}
             alt={cover.alt}
@@ -190,6 +191,7 @@ function ArticleShop({
             sizes={`(min-width: 1024px) ${wide ? 540 : 350}px, (min-width: 640px) 50vw, 100vw`}
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-104 motion-reduce:transition-none"
           />
+          {cover.ai && <AiBadge />}
         </div>
         <div aria-hidden className="awning" />
         <div className="shop-window -mt-4 flex flex-1 flex-col px-5 pt-9 pb-5">
@@ -292,7 +294,7 @@ export function MoreArticles({ articles }: { articles: Article[] }) {
             focusClass
           )}
         >
-          <div className="overflow-hidden">
+          <div className="relative overflow-hidden">
             <Image
               src={first.cover.image}
               alt={first.cover.alt}
@@ -300,6 +302,7 @@ export function MoreArticles({ articles }: { articles: Article[] }) {
               sizes="(min-width: 1152px) 590px, (min-width: 768px) 54vw, 100vw"
               className="aspect-video h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-104 motion-reduce:transition-none"
             />
+            {first.cover.ai && <AiBadge />}
           </div>
           <div className="flex flex-col justify-center p-6 sm:p-9">
             <h3 className="font-heading text-2xl leading-tight font-bold tracking-tight text-balance underline-offset-4 group-hover:underline">

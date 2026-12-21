@@ -40,23 +40,29 @@ import type { ServiceLineId } from "@/lib/service-lines"
 import type { LightId, WallId } from "@/lib/sign"
 import { SITE_URL } from "@/lib/site"
 import { keepTogether, lowerFirst } from "@/lib/typography"
+import { article as cetakPaperBag } from "@/content/artikel/cetak-paper-bag-tangerang"
 import { article as jasaCuttingSticker } from "@/content/artikel/jasa-cutting-sticker-tangerang"
 import { article as jasaHurufTimbul } from "@/content/artikel/jasa-huruf-timbul-led-tangerang"
 import { article as jasaPapanNamaToko } from "@/content/artikel/jasa-papan-nama-toko-tangerang"
 import { article as ledLetters } from "@/content/artikel/en/3d-led-letters-tangerang"
 import { article as cuttingSticker } from "@/content/artikel/en/cutting-sticker-tangerang"
+import { article as paperBags } from "@/content/artikel/en/paper-bag-printing-tangerang"
 import { article as shopSigns } from "@/content/artikel/en/shop-signs-tangerang"
 import { article as jaLedLetters } from "@/content/artikel/ja/3d-led-letters-tangerang"
 import { article as jaCuttingSticker } from "@/content/artikel/ja/cutting-sticker-tangerang"
+import { article as jaPaperBags } from "@/content/artikel/ja/paper-bag-printing-tangerang"
 import { article as jaShopSigns } from "@/content/artikel/ja/shop-signs-tangerang"
 import { article as koLedLetters } from "@/content/artikel/ko/3d-led-letters-tangerang"
 import { article as koCuttingSticker } from "@/content/artikel/ko/cutting-sticker-tangerang"
+import { article as koPaperBags } from "@/content/artikel/ko/paper-bag-printing-tangerang"
 import { article as koShopSigns } from "@/content/artikel/ko/shop-signs-tangerang"
+import { article as msBegKertas } from "@/content/artikel/ms/cetak-beg-kertas-tangerang"
 import { article as msCuttingSticker } from "@/content/artikel/ms/cutting-sticker-tangerang"
 import { article as msHurufTimbul } from "@/content/artikel/ms/huruf-timbul-led-tangerang"
 import { article as msPapanTanda } from "@/content/artikel/ms/papan-tanda-kedai-tangerang"
 import { article as zhLedLetters } from "@/content/artikel/zh/3d-led-letters-tangerang"
 import { article as zhCuttingSticker } from "@/content/artikel/zh/cutting-sticker-tangerang"
+import { article as zhPaperBags } from "@/content/artikel/zh/paper-bag-printing-tangerang"
 import { article as zhShopSigns } from "@/content/artikel/zh/shop-signs-tangerang"
 
 /** Satu entri daftar isi artikel: `id` heading `<h2>` dan judulnya. */
@@ -142,7 +148,8 @@ export type Article = {
   /**
    * Foto berpenanda di kepala artikel. `image` potongan yang menonjolkan
    * pekerjaannya (nama klien jangan terpotong), `full` foto utuhnya, dan
-   * `subject` nama proyek di foto itu.
+   * `subject` nama proyek di foto itu. `ai: true` bila gambarnya ilustrasi
+   * buatan AI, bukan foto hasil kerja: tampil dengan label "Ilustrasi AI".
    */
   hero: {
     image: StaticImageData
@@ -150,9 +157,10 @@ export type Article = {
     alt: string
     subject: string
     points: PhotoPoint[]
+    ai?: boolean
   }
-  /** Foto 16:9 untuk kartu artikel dan data terstruktur. */
-  cover: { image: StaticImageData; alt: string }
+  /** Foto 16:9 untuk kartu artikel dan data terstruktur. `ai` seperti di `hero`. */
+  cover: { image: StaticImageData; alt: string; ai?: boolean }
   /** Alamat gambar pratinjau 1200×630 di `public/`, mis. `/artikel/<slug>/og.jpg`. */
   ogImage: string
   /**
@@ -199,6 +207,14 @@ export type Article = {
 const ARTICLE_SETS: ({ id: Article } & Partial<
   Record<Exclude<Locale, "id">, Article>
 >)[] = [
+  {
+    id: cetakPaperBag,
+    en: paperBags,
+    ms: msBegKertas,
+    zh: zhPaperBags,
+    ja: jaPaperBags,
+    ko: koPaperBags,
+  },
   {
     id: jasaCuttingSticker,
     en: cuttingSticker,

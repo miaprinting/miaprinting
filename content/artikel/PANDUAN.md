@@ -68,6 +68,25 @@ Stiker:
 Sebutannya "cutting sticker", jangan "stiker vinyl". Pesanan ratusan lembar butuh
 waktu lebih lama. Rambu K3 di foto pesanan pabrik dengan file dari mereka.
 
+Paper bag:
+
+| Fakta                    | Paper bag                                                         |
+| ------------------------ | ----------------------------------------------------------------- |
+| Paling sering ditanyakan | Harga per pcs, minimal pesan, berapa lama                         |
+| Pernah dipesan oleh      | Klinik atau apotek, kantor untuk acara                            |
+| Kertas                   | Art carton, ivory, kraft cokelat, duplex (paling hemat)           |
+| Laminasi                 | Doff atau glossy                                                  |
+| Tali                     | Tali kur dengan ring, kertas pilin, pita atau katun, tanpa tali   |
+| Lama                     | Biasanya 3 sampai 5 hari kerja sejak desain dan harga disetujui   |
+| Ukuran                   | Bebas, sesuai pesanan                                             |
+| Pesan sedikit            | Bisa, tapi harga per pcs lebih mahal                              |
+| Sebab harga per pcs naik | Setting mesin dan pelat sama, pisau pond per ukuran, kertas plano |
+| Paling merepotkan        | Melipat dan mengelem dengan tangan, satu per satu                 |
+| Tidak disarankan untuk   | Barang berat atau basah; totebag atau plastik lebih pas           |
+
+Tali yang paling hemat: tanpa tali. Gambar paper bag klinik di artikelnya
+ilustrasi buatan AI, bukan pesanan pelanggan.
+
 Untuk semua produk: admin bantu menyiapkan desain, dan pelanggan bisa datang melihat
 contoh bahan. Produk cetak diambil di toko. Untuk perusahaan ada penawaran resmi,
 invoice, dan PO lewat email.
@@ -119,24 +138,25 @@ Ajakan chat, alamat, dan jam buka tampil otomatis di akhir halaman dari `cta` da
 
 Blok yang tersedia, semuanya di `components/artikel/`:
 
-| Blok                 | Untuk                                                   |
-| -------------------- | ------------------------------------------------------- |
-| `H2`, `P`            | Judul bagian dan paragraf                               |
-| `MarginNote`         | Catatan pendek di samping paragraf, satu per bagian     |
-| `Photo`, `PhotoPair` | Satu atau dua foto berpenanda                           |
-| `Checklist`          | Yang perlu dikirim pembaca                              |
-| `Faq`                | Tanya jawab                                             |
-| `OrderForm`          | Formulir penyusun pesan WhatsApp, isiannya dari `order` |
-| `Schedule`           | Jadwal mundur dari tanggal yang diinginkan pembaca      |
-| `TryName`            | Nama pembaca sebagai huruf timbul                       |
-| `CostDrawing`        | Papan nama toko: urutan biaya dari yang paling hemat    |
-| `PoleSignDrawing`    | Papan nama toko: kapan perlu pole sign                  |
-| `LetterHeightTool`   | Papan nama toko: tinggi huruf dari jarak baca           |
-| `LetterCount`        | Huruf timbul di kantor: jumlah huruf                    |
-| `WallFitTool`        | Huruf timbul di kantor: muat atau tidak di dindingnya   |
-| `ColorLayers`        | Cutting sticker: satu rambu dipisah per warna           |
-| `StickerCostDrawing` | Cutting sticker: urutan biaya dari yang paling hemat    |
-| `MaskingSteps`       | Cutting sticker: cara menempel sendiri                  |
+| Blok                  | Untuk                                                   |
+| --------------------- | ------------------------------------------------------- |
+| `H2`, `P`             | Judul bagian dan paragraf                               |
+| `MarginNote`          | Catatan pendek di samping paragraf, satu per bagian     |
+| `Photo`, `PhotoPair`  | Satu atau dua foto berpenanda                           |
+| `Checklist`           | Yang perlu dikirim pembaca                              |
+| `Faq`                 | Tanya jawab                                             |
+| `OrderForm`           | Formulir penyusun pesan WhatsApp, isiannya dari `order` |
+| `Schedule`            | Jadwal mundur dari tanggal yang diinginkan pembaca      |
+| `TryName`             | Nama pembaca sebagai huruf timbul                       |
+| `CostDrawing`         | Papan nama toko: urutan biaya dari yang paling hemat    |
+| `PoleSignDrawing`     | Papan nama toko: kapan perlu pole sign                  |
+| `LetterHeightTool`    | Papan nama toko: tinggi huruf dari jarak baca           |
+| `LetterCount`         | Huruf timbul di kantor: jumlah huruf                    |
+| `WallFitTool`         | Huruf timbul di kantor: muat atau tidak di dindingnya   |
+| `ColorLayers`         | Cutting sticker: satu rambu dipisah per warna           |
+| `StickerCostDrawing`  | Cutting sticker: urutan biaya dari yang paling hemat    |
+| `MaskingSteps`        | Cutting sticker: cara menempel sendiri                  |
+| `PaperBagCostDrawing` | Paper bag: urutan harga per pcs dari yang paling hemat  |
 
 Pakai alat bantu hanya kalau menjawab pertanyaan yang memang dibahas di bagian itu.
 
@@ -189,6 +209,12 @@ Dua tes untuk kalimat yang meragukan:
 - `readingMinutes` adalah jumlah kata dibagi 200.
 - Utamakan foto proses: huruf sedang dibuat, tiang didirikan, tim memasang di
   ketinggian. Foto stok dan placeholder "CONTOH" tidak dipakai.
+- Gambar buatan AI hanya dipakai kalau pemilik memintanya, dan tidak pernah
+  ditulis sebagai pesanan pelanggan. Beri `ai: true` di `hero`, `cover`, dan
+  `Photo`-nya (juga di kartu produk), supaya label "Ilustrasi AI" tampil. Sebut
+  juga di `alt`, keterangan, dan `hero.subject`, lalu jawab di tanya jawab.
+  Nomor, alamat, akun, dan kode QR karangan AI diburamkan, karena bisa saja milik
+  orang sungguhan. Contohnya artikel paper bag.
 - `cover` 1600×900, untuk kartu artikel dan Google.
 - `hero.image` potongan yang menonjolkan pekerjaannya, kira-kira dua kali lebih lebar
   dari tingginya, dan `hero.full` foto utuhnya untuk tombol perbesar. Foto isi
@@ -207,11 +233,12 @@ Dua tes untuk kalimat yang meragukan:
 Setiap artikel punya kata kunci sendiri supaya tidak berebut tempat di Google.
 Tambahkan baris setiap ada artikel baru:
 
-| Artikel                           | Kata kunci                                | Versi Inggris (`en/`)                         |
-| --------------------------------- | ----------------------------------------- | --------------------------------------------- |
-| `jasa-huruf-timbul-led-tangerang` | jasa huruf timbul LED Tangerang (kantor)  | `3d-led-letters-tangerang`: 3D LED letters    |
-| `jasa-papan-nama-toko-tangerang`  | jasa papan nama toko Tangerang, pole sign | `shop-signs-tangerang`: shop signs, pole sign |
-| `jasa-cutting-sticker-tangerang`  | jasa cutting sticker Tangerang, rambu K3  | `cutting-sticker-tangerang`: cutting sticker  |
+| Artikel                           | Kata kunci                                  | Versi Inggris (`en/`)                              |
+| --------------------------------- | ------------------------------------------- | -------------------------------------------------- |
+| `jasa-huruf-timbul-led-tangerang` | jasa huruf timbul LED Tangerang (kantor)    | `3d-led-letters-tangerang`: 3D LED letters         |
+| `jasa-papan-nama-toko-tangerang`  | jasa papan nama toko Tangerang, pole sign   | `shop-signs-tangerang`: shop signs, pole sign      |
+| `jasa-cutting-sticker-tangerang`  | jasa cutting sticker Tangerang, rambu K3    | `cutting-sticker-tangerang`: cutting sticker       |
+| `cetak-paper-bag-tangerang`       | cetak paper bag Tangerang, paper bag klinik | `paper-bag-printing-tangerang`: paper bag printing |
 
 Langkah teknisnya ada di komentar `lib/articles.ts`.
 
@@ -284,14 +311,21 @@ di situs bahasa itu.
 
 Istilah tetap di setiap bahasa:
 
-| Indonesia       | Inggris         | Melayu                     | Mandarin    | Jepang                 | Korea          |
-| --------------- | --------------- | -------------------------- | ----------- | ---------------------- | -------------- |
-| cutting sticker | cutting sticker | cutting sticker            | 刻字贴纸    | カッティングステッカー | 커팅 스티커    |
-| pole sign       | pole sign       | pole sign                  | 立柱招牌    | ポールサイン           | 폴사인         |
-| huruf timbul    | 3D letters      | huruf timbul               | 立体发光字  | 立体文字               | 입체 문자      |
-| rambu K3        | K3 safety signs | papan tanda keselamatan K3 | K3 安全标识 | 安全標識（K3）         | K3 안전 표지   |
-| admin           | admin           | admin                      | 客服        | 担当者                 | 담당자         |
-| Tangerang       | Tangerang       | Tangerang                  | 丹格朗      | タンゲラン             | 탕에랑         |
+| Indonesia       | Inggris           | Melayu                     | Mandarin    | Jepang                 | Korea        |
+| --------------- | ----------------- | -------------------------- | ----------- | ---------------------- | ------------ |
+| cutting sticker | cutting sticker   | cutting sticker            | 刻字贴纸    | カッティングステッカー | 커팅 스티커  |
+| pole sign       | pole sign         | pole sign                  | 立柱招牌    | ポールサイン           | 폴사인       |
+| huruf timbul    | 3D letters        | huruf timbul               | 立体发光字  | 立体文字               | 입체 문자    |
+| rambu K3        | K3 safety signs   | papan tanda keselamatan K3 | K3 安全标识 | 安全標識（K3）         | K3 안전 표지 |
+| admin           | admin             | admin                      | 客服        | 担当者                 | 담당자       |
+| Tangerang       | Tangerang         | Tangerang                  | 丹格朗      | タンゲラン             | 탕에랑       |
+| paper bag       | paper bags        | beg kertas                 | 纸袋        | 紙袋                   | 종이 쇼핑백  |
+| tali kur        | rope handles      | tali kord                  | 绳提手      | ロープの持ち手         | 로프 손잡이  |
+| ring logam      | metal eyelets     | cincin logam               | 金属气眼    | 金属のハトメ           | 금속 아일렛  |
+| pisau pond      | die-cutting knife | pisau die-cut              | 刀模        | 抜き型                 | 목형         |
+| art carton      | art carton        | art card                   | 铜版纸      | アートポスト           | 아트지       |
+| duplex          | duplex            | duplex                     | 灰底白板纸  | コートボール           | 마닐라지     |
+| laminasi doff   | matt lamination   | laminasi matte             | 哑膜        | マットPP               | 무광 코팅    |
 
 Jangan pernah memakai padanan "stiker vinyl" untuk cutting sticker di bahasa
 apa pun. Nama klien dan nama tempat lain (Pasar Kemis, Optik Tangsel) tidak

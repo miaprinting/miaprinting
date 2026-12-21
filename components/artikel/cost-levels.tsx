@@ -3,8 +3,8 @@
  * sengaja tidak ada; pita di bawah gambar makin tebal ke kanan menunjukkan
  * mana yang lebih mahal.
  *
- * Gambarnya dari `CostDrawing` (papan nama toko) dan `StickerCostDrawing`
- * (cutting sticker).
+ * Gambarnya dari `CostDrawing` (papan nama toko), `StickerCostDrawing`
+ * (cutting sticker), dan `PaperBagCostDrawing` (paper bag).
  */
 import type { CSSProperties, ReactNode } from "react"
 
