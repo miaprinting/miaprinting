@@ -112,10 +112,10 @@ export function Hero({
   const { area, googleRating } = CONTACT
   const text = TEXT[locale]
   const number = (value: number) => value.toLocaleString(INTL_LOCALE[locale])
-  // Pilihan di pemesan cepat: produk pilihan Beranda beserta contoh isiannya.
-  const orderOptions = FEATURED_PRODUCTS.map(({ id, example }) => ({
+  // Pilihan di pemesan cepat: produk pilihan Beranda beserta isian awalnya.
+  const orderOptions = FEATURED_PRODUCTS.map(({ id, order }) => ({
     title: getProduct(id).title[locale],
-    example: example[locale],
+    order,
     indonesian: getProduct(id).title.id,
   }))
 
@@ -151,11 +151,11 @@ export function Hero({
       />
 
       {/* `pt-28`+ memberi ruang untuk Navbar yang mengambang (fixed). */}
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pt-28 pb-14 sm:px-6 sm:pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,29rem)] lg:gap-14 lg:pt-36 lg:pb-24">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pt-28 pb-14 sm:px-6 sm:pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,35rem)] lg:pt-36 lg:pb-24">
         <div className="flex flex-col items-start gap-6">
           <h1
             id="beranda-judul"
-            className="font-heading text-4xl font-bold tracking-tight text-balance text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]"
+            className="font-heading text-4xl font-bold tracking-tight text-balance text-white sm:text-5xl lg:text-[clamp(2.375rem,3.7vw,3rem)] lg:leading-[1.08]"
           >
             {text.title(<Place name={area ?? "Tangerang"} />)}
           </h1>
@@ -195,7 +195,10 @@ export function Hero({
           </Link>
         </div>
 
-        <QuickOrder options={orderOptions} />
+        <QuickOrder
+          options={orderOptions}
+          className="max-sm:-mx-2 sm:max-lg:max-w-160"
+        />
       </div>
     </section>
   )

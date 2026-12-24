@@ -619,98 +619,147 @@ export function getProduct(id: string): Product {
   return product
 }
 
+/** Bentuk barang di gambar pemesan cepat (`SizeDrawing`). */
+export type OrderShape =
+  | "banner"
+  | "sticker"
+  | "sheet"
+  | "brochure"
+  | "shirt"
+  | "box"
+  | "lightbox"
+
+/** Isian awal pemesan cepat untuk satu produk. */
+export type OrderDefaults = {
+  shape: OrderShape
+  unit: "m" | "cm"
+  /**
+   * Lebar & tinggi; untuk `box`: panjang, lebar & tinggi; untuk `shirt`:
+   * jumlah kaos ukuran S, M, L & XL.
+   */
+  size: number[]
+  /** Jumlah pesanan. Tidak dipakai `shirt` (jumlahnya ada di `size`). */
+  quantity: number
+  /** Satuan jumlah, mis. "box". */
+  counter?: Localized
+}
+
 /**
  * Produk pilihan di Beranda, urut tampil: kartu "Produk pilihan" dan pilihan
- * di pemesan cepat. `example` adalah contoh isian jumlah & ukuran (placeholder
- * kolom isian), bukan penawaran.
+ * di pemesan cepat. `order` adalah contoh isian awal yang bisa diganti
+ * pengunjung, bukan penawaran.
  */
-export const FEATURED_PRODUCTS: { id: string; example: Localized }[] = [
+export const FEATURED_PRODUCTS: { id: string; order: OrderDefaults }[] = [
   {
     id: "spanduk",
-    example: {
-      id: "1 lembar, 3 × 1 m, bahan flexi",
-      en: "1 piece, 3 × 1 m, flexi material",
-      ms: "1 helai, 3 × 1 m, bahan flexi",
-      zh: "1 张，3 × 1 m，灯布材质",
-      ja: "1枚、3 × 1 m、ターポリン素材",
-      ko: "1장, 3 × 1 m, 타포린 원단",
+    order: {
+      shape: "banner",
+      unit: "m",
+      size: [3, 1],
+      quantity: 1,
     },
   },
   {
     id: "stiker",
-    example: {
-      id: "10 rambu K3, 30 × 20 cm, tiga warna",
-      en: "10 K3 signs, 30 × 20 cm, three colours",
-      ms: "10 papan tanda K3, 30 × 20 cm, tiga warna",
-      zh: "10 个 K3 安全标识，30 × 20 cm，三色",
-      ja: "安全標識(K3)10枚、30 × 20 cm、3色",
-      ko: "K3 안전 표지 10개, 30 × 20 cm, 3색",
+    order: {
+      shape: "sticker",
+      unit: "cm",
+      size: [30, 20],
+      quantity: 10,
     },
   },
   {
     id: "kartu-nama",
-    example: {
-      id: "2 box (2 nama), kertas art carton",
-      en: "2 boxes (2 names), art carton paper",
-      ms: "2 kotak (2 nama), kertas art card",
-      zh: "2 盒(2 个名字)，铜版卡纸",
-      ja: "2箱(2名分)、アート紙",
-      ko: "2박스(2명), 아트지",
+    order: {
+      shape: "sheet",
+      unit: "cm",
+      size: [9, 5.5],
+      quantity: 2,
+      counter: {
+        id: "box",
+        en: "boxes",
+        ms: "kotak",
+        zh: "盒",
+        ja: "箱",
+        ko: "박스",
+      },
     },
   },
   {
     id: "brosur",
-    example: {
-      id: "1.000 lembar A4, lipat 3",
-      en: "1,000 A4 sheets, folded in three",
-      ms: "1,000 helai A4, lipat tiga",
-      zh: "1,000 张 A4，三折页",
-      ja: "A4 1,000枚、三つ折り",
-      ko: "A4 1,000장, 3단 접지",
+    order: {
+      shape: "brochure",
+      unit: "cm",
+      size: [29.7, 21],
+      quantity: 1000,
     },
   },
   {
     id: "x-banner",
-    example: {
-      id: "2 set, 60 × 160 cm, dengan rangka",
-      en: "2 sets, 60 × 160 cm, with stand",
-      ms: "2 set, 60 × 160 cm, dengan rangka",
-      zh: "2 套，60 × 160 cm，含支架",
-      ja: "2セット、60 × 160 cm、スタンド付き",
-      ko: "2세트, 60 × 160 cm, 거치대 포함",
+    order: {
+      shape: "sheet",
+      unit: "cm",
+      size: [60, 160],
+      quantity: 2,
+      counter: {
+        id: "set",
+        en: "sets",
+        ms: "set",
+        zh: "套",
+        ja: "セット",
+        ko: "세트",
+      },
     },
   },
   {
     id: "kaos",
-    example: {
-      id: "24 pcs (S 6, M 10, L 8), sablon depan",
-      en: "24 pcs (S 6, M 10, L 8), printed on the front",
-      ms: "24 helai (S 6, M 10, L 8), cetakan bahagian depan",
-      zh: "24 件(S 6、M 10、L 8)，正面印刷",
-      ja: "24枚(S 6・M 10・L 8)、前面プリント",
-      ko: "24장 (S 6, M 10, L 8), 앞면 인쇄",
+    order: {
+      shape: "shirt",
+      unit: "cm",
+      size: [6, 10, 8, 0],
+      quantity: 24,
+      counter: {
+        id: "pcs",
+        en: "pcs",
+        ms: "helai",
+        zh: "件",
+        ja: "枚",
+        ko: "장",
+      },
     },
   },
   {
     id: "kemasan",
-    example: {
-      id: "500 box, 15 × 10 × 5 cm",
-      en: "500 boxes, 15 × 10 × 5 cm",
-      ms: "500 kotak, 15 × 10 × 5 cm",
-      zh: "500 个盒子，15 × 10 × 5 cm",
-      ja: "500箱、15 × 10 × 5 cm",
-      ko: "500개, 15 × 10 × 5 cm",
+    order: {
+      shape: "box",
+      unit: "cm",
+      size: [15, 10, 5],
+      quantity: 500,
+      counter: {
+        id: "box",
+        en: "boxes",
+        ms: "kotak",
+        zh: "盒",
+        ja: "箱",
+        ko: "박스",
+      },
     },
   },
   {
     id: "neon-box",
-    example: {
-      id: "1 unit 2 × 1 m untuk depan toko",
-      en: "1 unit, 2 × 1 m, for a shopfront",
-      ms: "1 unit, 2 × 1 m, untuk depan kedai",
-      zh: "1 个，2 × 1 m，用于店面",
-      ja: "1台、2 × 1 m、店頭用",
-      ko: "1개, 2 × 1 m, 매장 앞용",
+    order: {
+      shape: "lightbox",
+      unit: "m",
+      size: [2, 1],
+      quantity: 1,
+      counter: {
+        id: "unit",
+        en: "unit",
+        ms: "unit",
+        zh: "个",
+        ja: "台",
+        ko: "개",
+      },
     },
   },
 ]
