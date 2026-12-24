@@ -27,7 +27,6 @@ const TEXT = localized({
   // serta menyebut reklame, bukan hanya barang cetakan. Kalimat lokasi
   // dibuat `block` agar kalimat produk selalu mulai di baris baru.
   id: {
-    eyebrow: "Pesan lewat WhatsApp",
     title: (area: ReactNode) => (
       <>
         <span className="block">Percetakan di {area}.</span> Spanduk, stiker, kaos, sampai papan nama toko.
@@ -39,7 +38,6 @@ const TEXT = localized({
     products: "Lihat semua produk",
   },
   en: {
-    eyebrow: "Order on WhatsApp",
     // "T-shirts" tidak boleh terpenggal di tanda hubungnya.
     title: (area: ReactNode) => (
       <>
@@ -53,7 +51,6 @@ const TEXT = localized({
     products: "See all products",
   },
   ms: {
-    eyebrow: "Tempah melalui WhatsApp",
     title: (area: ReactNode) => (
       <>
         <span className="block">Kedai percetakan di {area}.</span> Kain rentang, pelekat,{" "}
@@ -67,7 +64,6 @@ const TEXT = localized({
     products: "Lihat semua produk",
   },
   zh: {
-    eyebrow: "通过 WhatsApp 下单",
     title: (area: ReactNode) => (
       <>
         <span className="block">{area} 的印刷店。</span>横幅、贴纸、T 恤，还有店铺招牌。
@@ -79,7 +75,6 @@ const TEXT = localized({
     products: "查看全部产品",
   },
   ja: {
-    eyebrow: "WhatsAppで注文",
     title: (area: ReactNode) => (
       <>
         <span className="block">{area}の印刷店。</span>横断幕、ステッカー、Tシャツから店舗看板まで。
@@ -91,7 +86,6 @@ const TEXT = localized({
     products: "すべての製品を見る",
   },
   ko: {
-    eyebrow: "WhatsApp으로 주문",
     title: (area: ReactNode) => (
       <>
         <span className="block">{area}의 인쇄소.</span> 현수막, 스티커, 티셔츠부터 매장 간판까지.
@@ -159,10 +153,6 @@ export function Hero({
       {/* `pt-28`+ memberi ruang untuk Navbar yang mengambang (fixed). */}
       <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pt-28 pb-14 sm:px-6 sm:pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,29rem)] lg:gap-14 lg:pt-36 lg:pb-24">
         <div className="flex flex-col items-start gap-6">
-          <p className="flex items-center gap-3 text-sm font-medium tracking-widest text-white/75 uppercase">
-            <CmykDots />
-            {text.eyebrow}
-          </p>
           <h1
             id="beranda-judul"
             className="font-heading text-4xl font-bold tracking-tight text-balance text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]"
@@ -222,17 +212,4 @@ function Place({ name }: { name: string }) {
       <span className="whitespace-nowrap">{part}</span>
     </span>
   ))
-}
-
-/** Empat titik warna tinta cetak (cyan, magenta, kuning, putih). */
-function CmykDots() {
-  return (
-    <span aria-hidden className="flex gap-1.5">
-      {["bg-cyan-400", "bg-fuchsia-400", "bg-yellow-400", "bg-white"].map(
-        (color) => (
-          <span key={color} className={cn("size-2 rounded-full", color)} />
-        )
-      )}
-    </span>
-  )
 }
